@@ -16,6 +16,10 @@ output/
 examples/real/dxf/
 examples/real/out/
 
+# Cartilla de laboratorio: no es una salida generada.
+!examples/real/CASA_DESPIECE_TEST_001/03_DESPIECE/cartilla_maestra.xlsx
+!examples/real/CASA_DESPIECE_TEST_001/03_DESPIECE/cartilla_maestra.csv
+
 # IDE / OS
 .idea/
 .vscode/
