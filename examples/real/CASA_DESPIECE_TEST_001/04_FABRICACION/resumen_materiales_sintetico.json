@@ -1,0 +1,25 @@
+{
+  "project_id": "CASA-DESPIECE-TEST-001",
+  "synthetic_total_length_m": 4106.2,
+  "synthetic_total_weight_kg": 2602.778,
+  "bars_by_diameter": {
+    "12": {
+      "quantity": 590,
+      "weight_kg": 1122.98680704
+    },
+    "8": {
+      "quantity": 1283,
+      "weight_kg": 488.97613864000004
+    },
+    "10": {
+      "quantity": 456,
+      "weight_kg": 990.8148940800002
+    }
+  },
+  "element_counts": {
+    "columns": 21,
+    "beams": 32,
+    "footings": 21,
+    "slab_panels": 12
+  }
+}

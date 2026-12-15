@@ -1,0 +1,130 @@
+[
+  {
+    "mark": "M001",
+    "diameter_mm": 12,
+    "figure": "00",
+    "dims_mm": {
+      "A": 3600
+    },
+    "cut_length_mm": 3600,
+    "quantity": 84,
+    "element_type": "COLUMNA",
+    "description": "Barra longitudinal de columna, 4 por columna",
+    "unit_weight_kg_m": 0.888889,
+    "cut_length_m": 3.6,
+    "total_length_m": 302.40000000000003,
+    "calculated_weight_kg": 268.80003360000006,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 84
+  },
+  {
+    "mark": "M002",
+    "diameter_mm": 8,
+    "figure": "51",
+    "dims_mm": {
+      "A": 170,
+      "B": 170
+    },
+    "cut_length_mm": 840,
+    "quantity": 483,
+    "element_type": "COLUMNA",
+    "description": "Estribo sintético de columna, 23 por columna; L = 2(A+B)+20db",
+    "unit_weight_kg_m": 0.395062,
+    "cut_length_m": 0.84,
+    "total_length_m": 405.71999999999997,
+    "calculated_weight_kg": 160.28455464,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 483
+  },
+  {
+    "mark": "M003",
+    "diameter_mm": 12,
+    "figure": "00",
+    "dims_mm": {
+      "A": 4200
+    },
+    "cut_length_mm": 4200,
+    "quantity": 128,
+    "element_type": "VIGA",
+    "description": "Barras longitudinales de viga, 4 por viga; longitud de ensayo incluye 2 anclajes de 300 mm",
+    "unit_weight_kg_m": 0.888889,
+    "cut_length_m": 4.2,
+    "total_length_m": 537.6,
+    "calculated_weight_kg": 477.86672640000006,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 128
+  },
+  {
+    "mark": "M004",
+    "diameter_mm": 8,
+    "figure": "51",
+    "dims_mm": {
+      "A": 170,
+      "B": 270
+    },
+    "cut_length_mm": 1040,
+    "quantity": 800,
+    "element_type": "VIGA",
+    "description": "Estribo sintético de viga, 25 por viga; L = 2(A+B)+20db",
+    "unit_weight_kg_m": 0.395062,
+    "cut_length_m": 1.04,
+    "total_length_m": 832.0,
+    "calculated_weight_kg": 328.69158400000003,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 800
+  },
+  {
+    "mark": "M005",
+    "diameter_mm": 12,
+    "figure": "00",
+    "dims_mm": {
+      "A": 1120
+    },
+    "cut_length_mm": 1120,
+    "quantity": 378,
+    "element_type": "ZAPATA",
+    "description": "Parrilla inferior sintética, 9 barras por dirección y zapata",
+    "unit_weight_kg_m": 0.888889,
+    "cut_length_m": 1.12,
+    "total_length_m": 423.36,
+    "calculated_weight_kg": 376.32004704,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 378
+  },
+  {
+    "mark": "M006",
+    "diameter_mm": 10,
+    "figure": "00",
+    "dims_mm": {
+      "A": 3520
+    },
+    "cut_length_mm": 3520,
+    "quantity": 228,
+    "element_type": "LOSA",
+    "description": "Refuerzo de cubierta dirección X, 19 por panel",
+    "unit_weight_kg_m": 0.617284,
+    "cut_length_m": 3.52,
+    "total_length_m": 802.5600000000001,
+    "calculated_weight_kg": 495.4074470400001,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 228
+  },
+  {
+    "mark": "M007",
+    "diameter_mm": 10,
+    "figure": "00",
+    "dims_mm": {
+      "A": 3520
+    },
+    "cut_length_mm": 3520,
+    "quantity": 228,
+    "element_type": "LOSA",
+    "description": "Refuerzo de cubierta dirección Y, 19 por panel",
+    "unit_weight_kg_m": 0.617284,
+    "cut_length_m": 3.52,
+    "total_length_m": 802.5600000000001,
+    "calculated_weight_kg": 495.4074470400001,
+    "source_rule": "REGLA SINTETICA DE ENSAYO; validar antes de cualquier uso de fabricación",
+    "quantity_from_associations": 228
+  }
+]

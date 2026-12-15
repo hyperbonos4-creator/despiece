@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Despiece — viewer CAD ↔ cartilla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/view.css?v=ws10" />
+</head>
+<body>
+  <div class="view-chrome">
+    <header class="view-top">
+      <div class="brand">
+        <a href="/" class="brand-name">Despiece</a>
+        <span class="brand-sub">estación · CAD ↔ cartilla</span>
+      </div>
+      <div class="project-facts" id="projectFacts">
+        <div class="fact"><span>Proyecto</span><strong id="factProject">—</strong></div>
+        <div class="fact"><span>Archivo</span><strong id="factFile">—</strong></div>
+        <div class="fact"><span>Unidad</span><strong id="factUnit">—</strong></div>
+        <div class="fact"><span>Estado</span><strong id="factStatus">—</strong></div>
+        <div class="fact" id="factUnlinked"><span>Marcas sin vincular</span><strong id="unlinkedCount">—</strong></div>
+        <div class="fact" id="factCad"><span>CAD sin asociar</span><strong id="cadUnassociated">—</strong></div>
+      </div>
+      <div class="view-meta" id="viewMeta" hidden>Cargando…</div>
+      <div class="view-actions">
+        <a class="btn" id="btnPlan" href="/corte">Plan de corte</a>
+        <select class="btn fit-mode" id="fitMode" aria-label="Encuadre" title="Qué encuadra el botón Fit"></select>
+        <button type="button" class="btn" id="btnFit" title="Encuadrar según la opción elegida">Fit</button>
+        <button type="button" class="btn" id="btnFitSel" disabled title="Acercar a la marca seleccionada">Fit selección</button>
+        <button type="button" class="btn" id="btnWindowZoom" aria-pressed="false" title="Arrastre un rectángulo para acercar (Esc cancela; también Mayús + arrastre)">Zoom ventana</button>
+        <button type="button" class="btn" id="btnMeasure" aria-pressed="false" title="Dos clics en el plano. La distancia usa las unidades del archivo.">Medir</button>
+        <button type="button" class="btn" id="btnDraft" hidden>Crear revisión borrador</button>
+        <span class="badge ro" id="roBadge" hidden title="Cartilla approved — sin mutación">solo lectura · approved</span>
+      </div>
+    </header>
+    <p class="work-banner" id="workBanner" hidden role="status"></p>
+  </div>
+
+  <main class="view-layout">
+    <section class="cad-pane" aria-label="Plano CAD">
+      <div class="cad-body">
+        <aside class="layer-dock" aria-label="Capas">
+          <div class="layer-tools">
+            <input type="search" id="layerFilter" placeholder="Buscar capa" />
+            <div class="layer-presets" id="layerPresets">
+              <button type="button" data-preset="all">Todas</button>
+              <button type="button" data-preset="arquitectura">Arquitectura</button>
+              <button type="button" data-preset="estructura">Estructura</button>
+              <button type="button" data-preset="cotas">Cotas</button>
+              <button type="button" data-preset="textos">Textos</button>
+              <button type="button" data-preset="topografia">Topografía</button>
+            </div>
+            <button type="button" class="btn" id="btnApplyLayers">Aplicar capas</button>
+            <button type="button" class="btn" id="btnEmptyLayers" title="Quita de la vista las capas con cero entidades. No decide qué es estructura.">Apagar vacías</button>
+            <p class="hint" id="layerCount">—</p>
+            <div class="layer-configs" aria-label="Configuraciones de capas">
+              <select id="layerConfigs" aria-label="Configuración guardada"></select>
+              <input type="text" id="layerConfigName" maxlength="40" placeholder="Nombre de la configuración" />
+              <div class="layer-config-actions">
+                <button type="button" id="btnConfigSave">Guardar</button>
+                <button type="button" id="btnConfigApply">Aplicar</button>
+                <button type="button" id="btnConfigDelete">Borrar</button>
+                <button type="button" id="btnColorsReset" title="Quita los colores elegidos">Colores</button>
+              </div>
+            </div>
+          </div>
+          <div id="layerSelect" role="listbox" aria-label="Capas"></div>
+          <div class="splitter splitter-edge" id="splitLayers" role="separator" aria-orientation="vertical" aria-label="Ancho de las capas"></div>
+        </aside>
+        <div class="cad-stage">
+          <p class="ambig-banner" id="ambigBanner" hidden role="status"></p>
+          <p class="xref-note" id="xrefNote" hidden role="status"></p>
+          <p class="fit-note" id="fitNote" hidden role="status"></p>
+          <div class="cad-canvas" id="cadCanvas" tabindex="0"></div>
+          <div class="zoom-rect" id="zoomRect" hidden></div>
+          <div class="cad-coords" id="cursorCoords" aria-hidden="true">X —  Y —</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule-pane" aria-label="Cartilla">
+      <div class="splitter splitter-edge" id="splitSchedule" role="separator" aria-orientation="vertical" aria-label="Ancho de la cartilla"></div>
+      <div class="pane-head">
+        <h1>Cartilla</h1>
+        <input type="search" id="filterMark" placeholder="Buscar marca, diámetro o elemento" />
+        <select id="schedFilter" aria-label="Filtrar cartilla">
+          <option value="all">Todas</option>
+          <option value="conflict">Con conflicto</option>
+          <option value="orphan">Sin vínculo</option>
+        </select>
+        <select id="schedSort" aria-label="Orden de la cartilla">
+          <option value="mark">Orden: marca</option>
+          <option value="diameter">Orden: diámetro</option>
+          <option value="element">Orden: elemento</option>
+        </select>
+      </div>
+      <div class="table-scroll" data-scroll-hint="Deslizar →">
+        <table class="sched" id="schedTable">
+          <thead>
+            <tr>
+              <th class="col-sticky" title="Marca">Marca</th>
+              <th class="col-priority" title="Diámetro">Ø</th>
+              <th class="col-priority" title="Vínculo con el plano">Link</th>
+              <th class="col-secondary" title="Figura de doblado">Figura</th>
+              <th class="col-secondary" title="Longitud de corte, metros">Corte m</th>
+              <th class="col-secondary" title="Cantidad">Cant.</th>
+              <th class="col-secondary" title="Peso calculado, kilogramos">Calc. kg</th>
+              <th class="col-secondary" title="Peso declarado, kilogramos">Decl. kg</th>
+              <th class="col-secondary" title="Elemento">Elemento</th>
+            </tr>
+          </thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+      <div class="orphans" id="orphansBox">
+        <div id="discrepancyPanel">—</div>
+        <p class="assoc-note" id="assocNote" hidden>
+          No hay propuestas automáticas. Este plano no trae filas de cartilla.
+          Las marcas siguen sin vínculo hasta un plano estructural o una cartilla de obra.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="detail-drawer is-collapsed" id="detailDrawer" aria-label="Detalle de marca">
+    <div class="splitter splitter-row" id="splitDetail" role="separator" aria-orientation="horizontal" aria-label="Alto del inspector"></div>
+    <button type="button" class="detail-toggle" id="btnDetailToggle" aria-expanded="false" aria-controls="detailBody">
+      <span id="detailTitle">Detalle</span>
+      <span class="detail-chevron" aria-hidden="true"></span>
+    </button>
+    <div id="detailBody" class="detail-body">Seleccione una marca o entidad.</div>
+  </aside>
+
+  <script src="/static/barshape.js?v=ws10"></script>
+  <script src="/static/view.js?v=ws10"></script>
+</body>
+</html>

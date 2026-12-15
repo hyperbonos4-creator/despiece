@@ -1,0 +1,757 @@
+[
+  {
+    "element_id": "C01",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C01",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C02",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C02",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C03",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C03",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C04",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C04",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C05",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C05",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C06",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C06",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C07",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C07",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C08",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C08",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C09",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C09",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C10",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C10",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C11",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C11",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C12",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C12",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C13",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C13",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C14",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C14",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C15",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C15",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C16",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C16",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C17",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C17",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C18",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C18",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C19",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C19",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C20",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C20",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "C21",
+    "mark": "M001",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "C21",
+    "mark": "M002",
+    "quantity_per_element": 23
+  },
+  {
+    "element_id": "V01",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V01",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V02",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V02",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V03",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V03",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V04",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V04",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V05",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V05",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V06",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V06",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V07",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V07",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V08",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V08",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V09",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V09",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V10",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V10",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V11",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V11",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V12",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V12",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V13",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V13",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V14",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V14",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V15",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V15",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V16",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V16",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V17",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V17",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V18",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V18",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V19",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V19",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V20",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V20",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V21",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V21",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V22",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V22",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V23",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V23",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V24",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V24",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V25",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V25",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V26",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V26",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V27",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V27",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V28",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V28",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V29",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V29",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V30",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V30",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V31",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V31",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "V32",
+    "mark": "M003",
+    "quantity_per_element": 4
+  },
+  {
+    "element_id": "V32",
+    "mark": "M004",
+    "quantity_per_element": 25
+  },
+  {
+    "element_id": "Z01",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z02",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z03",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z04",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z05",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z06",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z07",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z08",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z09",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z10",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z11",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z12",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z13",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z14",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z15",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z16",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z17",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z18",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z19",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z20",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "Z21",
+    "mark": "M005",
+    "quantity_per_element": 18
+  },
+  {
+    "element_id": "L01",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L01",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L02",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L02",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L03",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L03",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L04",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L04",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L05",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L05",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L06",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L06",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L07",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L07",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L08",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L08",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L09",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L09",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L10",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L10",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L11",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L11",
+    "mark": "M007",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L12",
+    "mark": "M006",
+    "quantity_per_element": 19
+  },
+  {
+    "element_id": "L12",
+    "mark": "M007",
+    "quantity_per_element": 19
+  }
+]

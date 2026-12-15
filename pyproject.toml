@@ -1,0 +1,49 @@
+[project]
+name = "despiece"
+version = "0.1.0"
+description = "Automatización, cuantificación, verificación y gestión de acero de refuerzo: CAD/SDI → cartilla verificada → pedido"
+readme = "README.md"
+authors = [
+    { name = "hyperbonos4-creator", email = "hyperbonos4@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ezdxf>=1.4.0",
+    "fastapi>=0.165.0",
+    "fpdf2>=2.9.0",
+    "jinja2>=3.1.6",
+    "numpy>=2.0.0",
+    "openpyxl>=3.1.0",
+    "pydantic>=2.0.0",
+    "python-multipart>=0.0.34",
+    "rich>=13.0.0",
+    "typer>=0.12.0",
+    "uvicorn>=0.55.0",
+    "xlrd>=2.0.2",
+]
+
+[project.scripts]
+despiece = "despiece.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "playwright>=1.49.0",
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

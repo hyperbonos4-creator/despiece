@@ -1,0 +1,39 @@
+{
+  "project_name": "Edificio Ejemplo — Cimentación",
+  "project_code": "EJ-001",
+  "building": "Sótanos",
+  "level_or_zone": "Zapata Z-1",
+  "supplier": "Pendiente",
+  "prepared_by": "Ingeniero",
+  "bars": [
+    {
+      "diameter": "#6",
+      "figure_code": "01",
+      "A": 2.90,
+      "quantity": 380,
+      "element_id": "Z-1",
+      "element_type": "zapata",
+      "notes": "Malla inferior — ejemplo agrupación masiva"
+    },
+    {
+      "diameter": "#4",
+      "figure_code": "11",
+      "A": 1.20,
+      "B": 0.85,
+      "quantity": 24,
+      "element_id": "Z-1",
+      "element_type": "zapata",
+      "notes": "Arranques en L"
+    },
+    {
+      "diameter": "#3",
+      "figure_code": "41",
+      "A": 0.30,
+      "B": 0.30,
+      "quantity": 48,
+      "element_id": "P-1",
+      "element_type": "pedestal",
+      "notes": "Estribos pedestal"
+    }
+  ]
+}

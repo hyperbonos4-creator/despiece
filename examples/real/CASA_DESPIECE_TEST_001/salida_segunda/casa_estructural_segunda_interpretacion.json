@@ -1,0 +1,5009 @@
+{
+  "project_name": "CASA estructural segunda",
+  "proposals": [
+    {
+      "element_id": "V-01",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V01",
+      "source_refs": [
+        "TEXT-21"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "4D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-02",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V02",
+      "source_refs": [
+        "TEXT-23"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "4F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-03",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V03",
+      "source_refs": [
+        "TEXT-25"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "51"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-04",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V04",
+      "source_refs": [
+        "TEXT-27"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "53"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-05",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V05",
+      "source_refs": [
+        "TEXT-29"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "55"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-06",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V06",
+      "source_refs": [
+        "TEXT-31"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "57"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-07",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V07",
+      "source_refs": [
+        "TEXT-33"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "59"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-08",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V08",
+      "source_refs": [
+        "TEXT-35"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "5B"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-09",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V09",
+      "source_refs": [
+        "TEXT-37"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "5D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-10",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V10",
+      "source_refs": [
+        "TEXT-39"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "5F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-11",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V11",
+      "source_refs": [
+        "TEXT-41"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "61"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-12",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V12",
+      "source_refs": [
+        "TEXT-43"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "63"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-13",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V13",
+      "source_refs": [
+        "TEXT-45"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "65"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-14",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V14",
+      "source_refs": [
+        "TEXT-47"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "67"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-15",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V15",
+      "source_refs": [
+        "TEXT-49"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "69"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-16",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V16",
+      "source_refs": [
+        "TEXT-51"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "6B"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-17",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V17",
+      "source_refs": [
+        "TEXT-53"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "6D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-18",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V18",
+      "source_refs": [
+        "TEXT-55"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "6F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-19",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V19",
+      "source_refs": [
+        "TEXT-57"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "71"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-20",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V20",
+      "source_refs": [
+        "TEXT-59"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "73"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-21",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V21",
+      "source_refs": [
+        "TEXT-61"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "75"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-22",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V22",
+      "source_refs": [
+        "TEXT-63"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "77"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-23",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V23",
+      "source_refs": [
+        "TEXT-65"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "79"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-24",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V24",
+      "source_refs": [
+        "TEXT-67"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "7B"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-25",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V25",
+      "source_refs": [
+        "TEXT-69"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "7D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-26",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V26",
+      "source_refs": [
+        "TEXT-71"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "7F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-27",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V27",
+      "source_refs": [
+        "TEXT-73"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "81"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-28",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V28",
+      "source_refs": [
+        "TEXT-75"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "83"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-29",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V29",
+      "source_refs": [
+        "TEXT-77"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "85"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-30",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V30",
+      "source_refs": [
+        "TEXT-79"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "87"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-31",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V31",
+      "source_refs": [
+        "TEXT-81"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "89"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-32",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "V32",
+      "source_refs": [
+        "TEXT-83"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "section_suggested_0.30x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección (b x h) en el texto. Se sugiere 0.30x0.40 m solo como borrador; confirmar antes de aprobar.",
+          "field": "section"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.3,
+        "suggested_height_m": 0.4,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "8B"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-01",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C01",
+      "source_refs": [
+        "TEXT-85"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "8D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-02",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C02",
+      "source_refs": [
+        "TEXT-87"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "8F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-03",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C03",
+      "source_refs": [
+        "TEXT-89"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "91"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-04",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C04",
+      "source_refs": [
+        "TEXT-91"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "93"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-05",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C05",
+      "source_refs": [
+        "TEXT-93"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "95"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-06",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C06",
+      "source_refs": [
+        "TEXT-95"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "97"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-07",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C07",
+      "source_refs": [
+        "TEXT-97"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "99"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-08",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C08",
+      "source_refs": [
+        "TEXT-99"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "9B"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-09",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C09",
+      "source_refs": [
+        "TEXT-101"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "9D"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-10",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C10",
+      "source_refs": [
+        "TEXT-103"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "9F"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-11",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C11",
+      "source_refs": [
+        "TEXT-105"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "A1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-12",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C12",
+      "source_refs": [
+        "TEXT-107"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "A3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-13",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C13",
+      "source_refs": [
+        "TEXT-109"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "A5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-14",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C14",
+      "source_refs": [
+        "TEXT-111"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "A7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-15",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C15",
+      "source_refs": [
+        "TEXT-113"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "A9"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-16",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C16",
+      "source_refs": [
+        "TEXT-115"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "AB"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-17",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C17",
+      "source_refs": [
+        "TEXT-117"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "AD"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-18",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C18",
+      "source_refs": [
+        "TEXT-119"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "AF"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-19",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C19",
+      "source_refs": [
+        "TEXT-121"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "B1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-20",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C20",
+      "source_refs": [
+        "TEXT-123"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "B3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "C-21",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "C21",
+      "source_refs": [
+        "TEXT-125"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8",
+        "section_suggested_0.40x0.40"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_section",
+          "message": "Falta sección de columna; se sugiere 0.40x0.40 m. Confirmar.",
+          "field": "section"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectaron longitudinales en el texto de la columna.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": null,
+        "depth_m": null,
+        "height_m": null,
+        "suggested_width_m": 0.4,
+        "suggested_depth_m": 0.4,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "needs_review": true,
+        "source_handles": [
+          "B5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-01",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z01",
+      "source_refs": [
+        "TEXT-127"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "B7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-02",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z02",
+      "source_refs": [
+        "TEXT-129"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "B9"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-03",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z03",
+      "source_refs": [
+        "TEXT-131"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "BB"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-04",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z04",
+      "source_refs": [
+        "TEXT-133"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "BD"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-05",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z05",
+      "source_refs": [
+        "TEXT-135"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "BF"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-06",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z06",
+      "source_refs": [
+        "TEXT-137"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "C1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-07",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z07",
+      "source_refs": [
+        "TEXT-139"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "C3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-08",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z08",
+      "source_refs": [
+        "TEXT-141"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "C5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-09",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z09",
+      "source_refs": [
+        "TEXT-143"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "C7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-10",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z10",
+      "source_refs": [
+        "TEXT-145"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "C9"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-11",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z11",
+      "source_refs": [
+        "TEXT-147"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "CB"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-12",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z12",
+      "source_refs": [
+        "TEXT-149"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "CD"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-13",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z13",
+      "source_refs": [
+        "TEXT-151"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "CF"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-14",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z14",
+      "source_refs": [
+        "TEXT-153"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "D1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-15",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z15",
+      "source_refs": [
+        "TEXT-155"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "D3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-16",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z16",
+      "source_refs": [
+        "TEXT-157"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "D5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-17",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z17",
+      "source_refs": [
+        "TEXT-159"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "D7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-18",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z18",
+      "source_refs": [
+        "TEXT-161"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "D9"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-19",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z19",
+      "source_refs": [
+        "TEXT-163"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "DB"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-20",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z20",
+      "source_refs": [
+        "TEXT-165"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "DD"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-21",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "Z21",
+      "source_refs": [
+        "TEXT-167"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "footing_suggested_2.5x2.5",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de zapata; se sugiere 2.5x2.5 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": null,
+        "b_m": null,
+        "suggested_a_m": 2.5,
+        "suggested_b_m": 2.5,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "DF"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-01",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L01",
+      "source_refs": [
+        "TEXT-169"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "E1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-02",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L02",
+      "source_refs": [
+        "TEXT-171"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "E3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-03",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L03",
+      "source_refs": [
+        "TEXT-173"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "E5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-04",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L04",
+      "source_refs": [
+        "TEXT-175"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "E7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-05",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L05",
+      "source_refs": [
+        "TEXT-177"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "E9"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-06",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L06",
+      "source_refs": [
+        "TEXT-179"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "EB"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-07",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L07",
+      "source_refs": [
+        "TEXT-181"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "ED"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-08",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L08",
+      "source_refs": [
+        "TEXT-183"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "EF"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-09",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L09",
+      "source_refs": [
+        "TEXT-185"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "F1"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-10",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L10",
+      "source_refs": [
+        "TEXT-187"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "F3"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-11",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L11",
+      "source_refs": [
+        "TEXT-189"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "F5"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "L-12",
+      "element_type": "losa",
+      "level": "",
+      "source_text": "L12",
+      "source_refs": [
+        "TEXT-191"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "plan_suggested_5.0x4.0",
+        "both_ways_suggested"
+      ],
+      "warnings": [
+        {
+          "code": "missing_section",
+          "message": "Faltan dimensiones de losa; se sugiere 5.0x4.0 m como borrador. No se crea malla con esa medida.",
+          "field": "plan"
+        },
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó malla (#Ø @sep) en la anotación de losa.",
+          "field": "mesh"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "length_m": null,
+        "width_m": null,
+        "suggested_length_m": 5.0,
+        "suggested_width_m": 4.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "F7"
+        ],
+        "recognized": [],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    }
+  ],
+  "unmatched_texts": [
+    "A",
+    "B",
+    "C",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "CASA PATRON - PLANTA ESTRUCTURAL SINTETICA (UNIDADES: mm)",
+    "NO APTO PARA CONSTRUCCION - SIN CALCULO ESTRUCTURAL NI ESTUDIO DE SUELOS"
+  ],
+  "notes": "Interpretación asistida (vigas/columnas/losas/zapatas) a partir de textos CAD. Requiere revisión del ingeniero. Unidad original: mm; factor a mm: 1; origen: $INSUNITS; fiable: sí."
+}

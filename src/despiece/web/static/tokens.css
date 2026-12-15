@@ -1,0 +1,37 @@
+/* Engineering Workstation — tokens compartidos (app + viewer) */
+:root {
+  --bg: #dde1e7;
+  --pane: #f1f2f4;
+  --pane-head: #e4e7ec;
+  --ink: #14171c;
+  --muted: #4a5260;
+  --line: #b8bec8;
+  --line-strong: #7a8494;
+  --ok: #0f5c4a;
+  --ok-bg: #d8ebe4;
+  --hi: #9a4a08;
+  --hi-bg: #f3e0cc;
+  --warn: #6e5608;
+  --warn-bg: #f0e6c4;
+  --blocked: #8f2f2f;
+  --focus: #2f4f6f;
+  --surface: #ffffff;
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --display: var(--font);
+  --radius: 2px;
+  /* Sticky móvil: width ≡ left acumulado (box-sizing: border-box) */
+  --sticky-app-1: 72px;
+  --sticky-app-2: 96px;
+  --sticky-app-3: 128px;
+  --sticky-app-2-left: 72px;
+  --sticky-app-3-left: 168px; /* 72 + 96 */
+  /* ≥1100: scroll horizontal en 390–900; desktop no usa este min */
+  --table-app-min: 1100px;
+  --sticky-view-1: 48px;
+  --sticky-view-2: 52px;
+  --sticky-view-3: 72px;
+  --sticky-view-2-left: 48px;
+  --sticky-view-3-left: 100px; /* 48 + 52 */
+  --table-view-min: 1100px;
+}

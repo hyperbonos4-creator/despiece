@@ -1,0 +1,75 @@
+{
+  "project_id": "CASA-DESPIECE-TEST-001",
+  "status": "GENERADO - PENDIENTE DE EJECUCION EN DESPIECE",
+  "dxf_files": 8,
+  "dxf_audit_errors": 0,
+  "elements": 86,
+  "element_bar_associations": 151,
+  "cartilla_marks": 7,
+  "all_association_quantities_reconcile": true,
+  "each_element_has_dxf_label_and_geometry_handle": true,
+  "synthetic_total_weight_kg": 2602.778,
+  "notes": [
+    "La validación se refiere a la consistencia interna del expediente generado, no a resultados obtenidos por DESPIECE.",
+    "La información estructural es sintética y no es apta para construir ni fabricar.",
+    "Los casos de prueba aún deben ejecutarse dentro de DESPIECE."
+  ],
+  "dxf_audit": [
+    {
+      "file": "01_ARQUITECTURA/planta_arquitectonica_m.dxf",
+      "insunits": 6,
+      "entities": 142,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "02_ESTRUCTURA/detalles_refuerzo_sinteticos_mm.dxf",
+      "insunits": 4,
+      "entities": 38,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "02_ESTRUCTURA/planta_estructural_mm.dxf",
+      "insunits": 4,
+      "entities": 194,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "06_VARIANTES_UNIDADES/test_units_cm.dxf",
+      "insunits": 5,
+      "entities": 4,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "06_VARIANTES_UNIDADES/test_units_in.dxf",
+      "insunits": 1,
+      "entities": 4,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "06_VARIANTES_UNIDADES/test_units_m.dxf",
+      "insunits": 6,
+      "entities": 4,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "06_VARIANTES_UNIDADES/test_units_mm.dxf",
+      "insunits": 4,
+      "entities": 4,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "06_VARIANTES_UNIDADES/test_units_sin_unidades.dxf",
+      "insunits": 0,
+      "entities": 4,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    }
+  ]
+}

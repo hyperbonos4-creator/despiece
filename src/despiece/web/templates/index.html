@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Despiece — acero figurado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Despiece</p>
+        <p class="brand-sub">estación de ingeniería · CAD → cartilla → pedido</p>
+      </div>
+    </div>
+    <div class="top-meta" id="sessionMeta">Sin sesión</div>
+  </header>
+
+  <main class="workspace">
+    <aside class="rail">
+      <section class="panel">
+        <h2>1. Plano</h2>
+        <p class="hint">DXF recomendado. El motor propone; el ingeniero aprueba.</p>
+        <form id="uploadForm" class="upload">
+          <label class="file-drop" id="dropZone">
+            <input type="file" id="fileInput" accept=".dxf,.dwg" required />
+            <span id="fileLabel">Soltar DXF o elegir archivo</span>
+          </label>
+          <label class="field">
+            <span>Proyecto</span>
+            <input type="text" id="projectName" placeholder="Nombre del proyecto" />
+          </label>
+          <label class="field">
+            <span>Revisor</span>
+            <input type="text" id="reviewer" placeholder="Ingeniero responsable" />
+          </label>
+          <button type="submit" class="btn primary" id="btnInterpret">Interpretar plano</button>
+        </form>
+        <p class="status" id="statusMsg"></p>
+      </section>
+
+      <section class="panel">
+        <h2>2. Revisión</h2>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnAcceptSafe" disabled title="Solo sin supuestos">Aceptar seguros</button>
+          <button type="button" class="btn" id="btnAcceptAll" disabled title="Confirma supuestos explícitamente">Confirmar todos</button>
+          <button type="button" class="btn primary" id="btnApply" disabled>Generar pedido</button>
+        </div>
+        <div class="btn-row downloads" id="downloads" hidden>
+          <a class="btn ghost" id="dlPropuesta" href="#">Cartilla</a>
+          <a class="btn ghost" id="dlAprobada" href="#">Aprobada</a>
+          <a class="btn ghost" id="dlProveedor" href="#">Proveedor</a>
+        </div>
+        <a class="workspace-link" id="openViewer" href="/view" hidden>Abrir viewer CAD ↔ cartilla</a>
+      </section>
+
+      <section class="panel stats" id="statsPanel" hidden>
+        <div><span>Elementos</span><strong id="statElements">0</strong></div>
+        <div><span>Barras</span><strong id="statBars">0</strong></div>
+        <div><span>Peso</span><strong id="statWeight">0 kg</strong></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-header">
+        <h2>Propuestas</h2>
+        <p id="stageHint">Suba un plano para comenzar el despiece asistido.</p>
+        <p id="identityNotice" class="hint" hidden></p>
+      </div>
+
+      <div class="table-wrap" data-scroll-hint="Deslizar →">
+        <table class="data" id="proposalsTable">
+          <thead>
+            <tr>
+              <th class="col-sticky">Elemento</th>
+              <th class="col-priority">Estado</th>
+              <th class="col-priority">Advertencias</th>
+              <th class="col-secondary">Tipo</th>
+              <th class="col-secondary">Confianza</th>
+              <th class="col-secondary">Barras</th>
+              <th class="col-secondary">Revisión</th>
+            </tr>
+          </thead>
+          <tbody id="proposalsBody">
+            <tr class="empty"><td colspan="7">Sin datos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stage-header secondary">
+        <h2>Cartilla</h2>
+        <p id="cartillaHint">Aparece tras interpretar o aprobar.</p>
+      </div>
+
+      <div class="table-wrap" data-scroll-hint="Deslizar →">
+        <table class="data compact" id="cartillaTable">
+          <thead>
+            <tr>
+              <th class="col-sticky">Marca</th>
+              <th class="col-priority">Ø</th>
+              <th class="col-priority">Cant</th>
+              <th class="col-priority">Peso</th>
+              <th class="col-secondary">Fig</th>
+              <th class="col-secondary">Corte</th>
+              <th class="col-secondary">Elementos</th>
+            </tr>
+          </thead>
+          <tbody id="cartillaBody">
+            <tr class="empty"><td colspan="7">Sin cartilla</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>El sistema no inventa refuerzo estructural. Toda cartilla requiere validación profesional.</span>
+  </footer>
+
+  <script src="/static/app.js?v=ws13"></script>
+</body>
+</html>

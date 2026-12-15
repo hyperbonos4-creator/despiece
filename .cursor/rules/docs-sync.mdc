@@ -1,0 +1,16 @@
+---
+description: Mantener toda la documentación (.md) sincronizada con cada cambio de DESPIECE
+alwaysApply: true
+---
+
+# Documentación siempre sincronizada
+
+Cada cambio de código, comportamiento, pruebas o contrato se documenta en el mismo trabajo, en todos los `.md` afectados. Detalle y tabla de "qué cambia → qué documento" en `AGENTS.md`.
+
+- Módulo nuevo o con otro rol → `docs/MODULES.md` + árbol de `docs/ARCHITECTURE.md`.
+- Ruta o campo del view-model → `docs/API.md` (+ `docs/CLI.md`).
+- Test nuevo o resultado de la suite → `docs/TESTING.md` (inventario y contador).
+- Alcance o estado de fase → `docs/ROADMAP.md`, `PHASE_*_SPEC.md`, `README.md`.
+- Interfaz del visor → `docs/DESIGN_SYSTEM.md` y subir `?v=wsN` en `view.html`.
+- El contador "N passed" es el real de la última suite y coincide en README, ROADMAP, TESTING, PHASE_2_DELIVERY y DESIGN_SYSTEM.
+- Al terminar: suite completa, corregir lo que señale `tests/test_docs_sync.py`, reconstruir el ZIP y listar en la respuesta los documentos tocados.

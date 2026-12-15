@@ -1,0 +1,209 @@
+{
+  "project_name": "CASA detalles refuerzo",
+  "proposals": [
+    {
+      "element_id": "C-1",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "DETALLE COLUMNA C1 - 250x250 mm",
+      "source_refs": [
+        "TEXT-6"
+      ],
+      "confidence": "medium",
+      "assumptions": [
+        "height_suggested_2.8",
+        "hooks_suggested_both"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar.",
+          "field": "height_m"
+        },
+        {
+          "code": "assumed_hooks",
+          "message": "Ganchos de longitudinales no están en el texto; se sugiere: both. Confirmar.",
+          "field": "hooks"
+        }
+      ],
+      "bars": [
+        {
+          "diameter_code": "250mm",
+          "figure": {
+            "code": "03",
+            "legs": {
+              "A": 2.8
+            },
+            "bend_angles_deg": [],
+            "hook_start_deg": 90.0,
+            "hook_end_deg": 90.0,
+            "description": "Barra con ganchos en ambos extremos"
+          },
+          "quantity": 250,
+          "element_id": "C-1",
+          "element_type": "columna",
+          "level": "",
+          "source_ref": "TEXT-6",
+          "notes": "longitudinal",
+          "cut_length_m": null,
+          "original_mark": "",
+          "original_shape": "",
+          "weight_cut_kg": null,
+          "cad_handle": "",
+          "location_xy": null
+        }
+      ],
+      "metadata": {
+        "width_m": 2.5,
+        "depth_m": 2.5,
+        "height_m": 2.8,
+        "stirrup_spacing_m": null,
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-1",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "DETALLE VIGA V1 - 250x350 mm",
+      "source_refs": [
+        "TEXT-15"
+      ],
+      "confidence": "low",
+      "assumptions": [],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "ambiguous_text",
+          "message": "Barras sin etiqueta inf/sup; se asignan por orden (1ª inferior, 2ª superior).",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": 2.5,
+        "height_m": 3.5,
+        "length_m": null,
+        "stirrup_spacing_m": null,
+        "needs_review": false,
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-1",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "ZAPATA Z1 - 1200x1200x300 mm (ilustrativa)",
+      "source_refs": [
+        "TEXT-35"
+      ],
+      "confidence": "medium",
+      "assumptions": [
+        "both_ways_suggested",
+        "dowel_L_suggested_1.20x0.50"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_both_ways",
+          "message": "El texto no indica 'ambos sentidos'; se sugiere malla bidireccional. Confirmar.",
+          "field": "both_ways"
+        },
+        {
+          "code": "assumed_dimension",
+          "message": "Arranques sugeridos como L 1.20x0.50 m (no hay medida en el texto). Confirmar.",
+          "field": "dowels"
+        }
+      ],
+      "bars": [
+        {
+          "diameter_code": "300mm",
+          "figure": {
+            "code": "11",
+            "legs": {
+              "A": 1.2,
+              "B": 0.5
+            },
+            "bend_angles_deg": [],
+            "hook_start_deg": null,
+            "hook_end_deg": null,
+            "description": "Figura en L"
+          },
+          "quantity": 1200,
+          "element_id": "Z-1",
+          "element_type": "zapata",
+          "level": "",
+          "source_ref": "TEXT-35",
+          "notes": "arranque L",
+          "cut_length_m": null,
+          "original_mark": "",
+          "original_shape": "",
+          "weight_cut_kg": null,
+          "cad_handle": "",
+          "location_xy": null
+        }
+      ],
+      "metadata": {
+        "a_m": 12.0,
+        "b_m": 12.0,
+        "thickness_m": null,
+        "both_ways": true,
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    }
+  ],
+  "unmatched_texts": [
+    "MODELO SINTETICO PARA VALIDACION DE SOFTWARE - NO FABRICAR",
+    "4 barras longitudinales M001 Ø12 (sintetico)",
+    "Estribo M002 Ø8 @150 mm (sintetico)",
+    "4 barras longitudinales M003 Ø12",
+    "Estribo M004 Ø8 @150 mm (sintetico)",
+    "Parrilla inferior M005 Ø12 - 9 barras por direccion"
+  ],
+  "notes": "Interpretación asistida (vigas/columnas/losas/zapatas) a partir de textos CAD. Requiere revisión del ingeniero. Unidad original: mm; factor a mm: 1; origen: $INSUNITS; fiable: sí."
+}

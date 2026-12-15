@@ -1,0 +1,112 @@
+{
+  "project_id": "CASA-DESPIECE-TEST-001",
+  "name": "Casa patrón DESPIECE - una planta",
+  "status": "MODELO SINTETICO DE VALIDACION - NO APTO PARA CONSTRUCCION",
+  "units_master": "mm",
+  "architectural_file_units": "m",
+  "footprint_m": {
+    "width": 7.2,
+    "length": 21.6,
+    "area": 155.52
+  },
+  "assumptions": [
+    "Vivienda hipotética de un solo piso.",
+    "Lote de referencia hipotético: 8.0 m x 24.0 m; implantación y retiros no verificados.",
+    "Huella de prueba: 7.2 m x 21.6 m.",
+    "Altura libre/nivel estructural de referencia: 3.0 m.",
+    "Sistema estructural ilustrativo de pórticos de concreto reforzado sobre retícula de 3.6 m.",
+    "Las secciones, diámetros, cantidades, longitudes, anclajes, ganchos y reglas de corte son datos sintéticos para probar software.",
+    "No existe estudio geotécnico, análisis de cargas, cálculo sísmico, diseño estructural firmado ni revisión normativa.",
+    "No usar este paquete para construir, comprar acero ni fabricar barras."
+  ],
+  "distribution": [
+    {
+      "id": "Z-SOCIAL",
+      "name": "Sala-comedor-cocina integrada",
+      "bounds_m": [
+        0,
+        0,
+        7.2,
+        6.4
+      ],
+      "area_m2": 46.08
+    },
+    {
+      "id": "B-SOCIAL",
+      "name": "Baño social",
+      "bounds_m": [
+        4.8,
+        4.0,
+        7.2,
+        6.4
+      ],
+      "area_m2": 5.76
+    },
+    {
+      "id": "HALL",
+      "name": "Circulación lateral",
+      "bounds_m": [
+        6.0,
+        6.4,
+        7.2,
+        18.6
+      ],
+      "area_m2": 14.64
+    },
+    {
+      "id": "HAB-3",
+      "name": "Habitación 3",
+      "bounds_m": [
+        0,
+        6.4,
+        6.0,
+        10.0
+      ],
+      "area_m2": 21.6
+    },
+    {
+      "id": "HAB-2",
+      "name": "Habitación 2",
+      "bounds_m": [
+        0,
+        10.0,
+        6.0,
+        13.8
+      ],
+      "area_m2": 22.8
+    },
+    {
+      "id": "HAB-P",
+      "name": "Habitación principal",
+      "bounds_m": [
+        0,
+        13.8,
+        6.0,
+        18.6
+      ],
+      "area_m2": 28.8
+    },
+    {
+      "id": "B-PRIV",
+      "name": "Baño privado principal",
+      "bounds_m": [
+        3.8,
+        16.0,
+        6.0,
+        18.6
+      ],
+      "area_m2": 5.72
+    },
+    {
+      "id": "ROPAS",
+      "name": "Zona de ropas al fondo",
+      "bounds_m": [
+        0,
+        18.6,
+        7.2,
+        21.6
+      ],
+      "area_m2": 21.6
+    }
+  ]
+}

@@ -1,0 +1,1540 @@
+[
+  {
+    "element_id": "C01",
+    "type": "COLUMNA",
+    "grid": "A-1",
+    "x_m": 0.0,
+    "y_m": 0.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "8D",
+    "dxf_geometry_handle": "8C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C02",
+    "type": "COLUMNA",
+    "grid": "B-1",
+    "x_m": 3.6,
+    "y_m": 0.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "8F",
+    "dxf_geometry_handle": "8E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C03",
+    "type": "COLUMNA",
+    "grid": "C-1",
+    "x_m": 7.2,
+    "y_m": 0.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "91",
+    "dxf_geometry_handle": "90",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C04",
+    "type": "COLUMNA",
+    "grid": "A-2",
+    "x_m": 0.0,
+    "y_m": 3.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "93",
+    "dxf_geometry_handle": "92",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C05",
+    "type": "COLUMNA",
+    "grid": "B-2",
+    "x_m": 3.6,
+    "y_m": 3.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "95",
+    "dxf_geometry_handle": "94",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C06",
+    "type": "COLUMNA",
+    "grid": "C-2",
+    "x_m": 7.2,
+    "y_m": 3.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "97",
+    "dxf_geometry_handle": "96",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C07",
+    "type": "COLUMNA",
+    "grid": "A-3",
+    "x_m": 0.0,
+    "y_m": 7.2,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "99",
+    "dxf_geometry_handle": "98",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C08",
+    "type": "COLUMNA",
+    "grid": "B-3",
+    "x_m": 3.6,
+    "y_m": 7.2,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "9B",
+    "dxf_geometry_handle": "9A",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C09",
+    "type": "COLUMNA",
+    "grid": "C-3",
+    "x_m": 7.2,
+    "y_m": 7.2,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "9D",
+    "dxf_geometry_handle": "9C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C10",
+    "type": "COLUMNA",
+    "grid": "A-4",
+    "x_m": 0.0,
+    "y_m": 10.8,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "9F",
+    "dxf_geometry_handle": "9E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C11",
+    "type": "COLUMNA",
+    "grid": "B-4",
+    "x_m": 3.6,
+    "y_m": 10.8,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "A1",
+    "dxf_geometry_handle": "A0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C12",
+    "type": "COLUMNA",
+    "grid": "C-4",
+    "x_m": 7.2,
+    "y_m": 10.8,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "A3",
+    "dxf_geometry_handle": "A2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C13",
+    "type": "COLUMNA",
+    "grid": "A-5",
+    "x_m": 0.0,
+    "y_m": 14.4,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "A5",
+    "dxf_geometry_handle": "A4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C14",
+    "type": "COLUMNA",
+    "grid": "B-5",
+    "x_m": 3.6,
+    "y_m": 14.4,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "A7",
+    "dxf_geometry_handle": "A6",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C15",
+    "type": "COLUMNA",
+    "grid": "C-5",
+    "x_m": 7.2,
+    "y_m": 14.4,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "A9",
+    "dxf_geometry_handle": "A8",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C16",
+    "type": "COLUMNA",
+    "grid": "A-6",
+    "x_m": 0.0,
+    "y_m": 18.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "AB",
+    "dxf_geometry_handle": "AA",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C17",
+    "type": "COLUMNA",
+    "grid": "B-6",
+    "x_m": 3.6,
+    "y_m": 18.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "AD",
+    "dxf_geometry_handle": "AC",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C18",
+    "type": "COLUMNA",
+    "grid": "C-6",
+    "x_m": 7.2,
+    "y_m": 18.0,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "AF",
+    "dxf_geometry_handle": "AE",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C19",
+    "type": "COLUMNA",
+    "grid": "A-7",
+    "x_m": 0.0,
+    "y_m": 21.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "B1",
+    "dxf_geometry_handle": "B0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C20",
+    "type": "COLUMNA",
+    "grid": "B-7",
+    "x_m": 3.6,
+    "y_m": 21.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "B3",
+    "dxf_geometry_handle": "B2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "C21",
+    "type": "COLUMNA",
+    "grid": "C-7",
+    "x_m": 7.2,
+    "y_m": 21.6,
+    "section_mm": "250x250",
+    "level": "Cimentacion a cubierta",
+    "source_layer": "S-COLUMNAS",
+    "source_entity": "COLUMN_BLOCK",
+    "expected_marks": [
+      "M001",
+      "M002"
+    ],
+    "dxf_label_handle": "B5",
+    "dxf_geometry_handle": "B4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V01",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-1/2",
+    "x1_m": 0.0,
+    "y1_m": 0.0,
+    "x2_m": 0.0,
+    "y2_m": 3.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "4D",
+    "dxf_geometry_handle": "4C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V02",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-2/3",
+    "x1_m": 0.0,
+    "y1_m": 3.6,
+    "x2_m": 0.0,
+    "y2_m": 7.2,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "4F",
+    "dxf_geometry_handle": "4E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V03",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-3/4",
+    "x1_m": 0.0,
+    "y1_m": 7.2,
+    "x2_m": 0.0,
+    "y2_m": 10.8,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "51",
+    "dxf_geometry_handle": "50",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V04",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-4/5",
+    "x1_m": 0.0,
+    "y1_m": 10.8,
+    "x2_m": 0.0,
+    "y2_m": 14.4,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "53",
+    "dxf_geometry_handle": "52",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V05",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-5/6",
+    "x1_m": 0.0,
+    "y1_m": 14.4,
+    "x2_m": 0.0,
+    "y2_m": 18.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "55",
+    "dxf_geometry_handle": "54",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V06",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "A-6/7",
+    "x1_m": 0.0,
+    "y1_m": 18.0,
+    "x2_m": 0.0,
+    "y2_m": 21.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "57",
+    "dxf_geometry_handle": "56",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V07",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-1/2",
+    "x1_m": 3.6,
+    "y1_m": 0.0,
+    "x2_m": 3.6,
+    "y2_m": 3.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "59",
+    "dxf_geometry_handle": "58",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V08",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-2/3",
+    "x1_m": 3.6,
+    "y1_m": 3.6,
+    "x2_m": 3.6,
+    "y2_m": 7.2,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "5B",
+    "dxf_geometry_handle": "5A",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V09",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-3/4",
+    "x1_m": 3.6,
+    "y1_m": 7.2,
+    "x2_m": 3.6,
+    "y2_m": 10.8,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "5D",
+    "dxf_geometry_handle": "5C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V10",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-4/5",
+    "x1_m": 3.6,
+    "y1_m": 10.8,
+    "x2_m": 3.6,
+    "y2_m": 14.4,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "5F",
+    "dxf_geometry_handle": "5E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V11",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-5/6",
+    "x1_m": 3.6,
+    "y1_m": 14.4,
+    "x2_m": 3.6,
+    "y2_m": 18.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "61",
+    "dxf_geometry_handle": "60",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V12",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "B-6/7",
+    "x1_m": 3.6,
+    "y1_m": 18.0,
+    "x2_m": 3.6,
+    "y2_m": 21.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "63",
+    "dxf_geometry_handle": "62",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V13",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-1/2",
+    "x1_m": 7.2,
+    "y1_m": 0.0,
+    "x2_m": 7.2,
+    "y2_m": 3.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "65",
+    "dxf_geometry_handle": "64",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V14",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-2/3",
+    "x1_m": 7.2,
+    "y1_m": 3.6,
+    "x2_m": 7.2,
+    "y2_m": 7.2,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "67",
+    "dxf_geometry_handle": "66",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V15",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-3/4",
+    "x1_m": 7.2,
+    "y1_m": 7.2,
+    "x2_m": 7.2,
+    "y2_m": 10.8,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "69",
+    "dxf_geometry_handle": "68",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V16",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-4/5",
+    "x1_m": 7.2,
+    "y1_m": 10.8,
+    "x2_m": 7.2,
+    "y2_m": 14.4,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "6B",
+    "dxf_geometry_handle": "6A",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V17",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-5/6",
+    "x1_m": 7.2,
+    "y1_m": 14.4,
+    "x2_m": 7.2,
+    "y2_m": 18.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "6D",
+    "dxf_geometry_handle": "6C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V18",
+    "type": "VIGA_LONGITUDINAL",
+    "grid": "C-6/7",
+    "x1_m": 7.2,
+    "y1_m": 18.0,
+    "x2_m": 7.2,
+    "y2_m": 21.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "6F",
+    "dxf_geometry_handle": "6E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V19",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-1/B-1",
+    "x1_m": 0.0,
+    "y1_m": 0.0,
+    "x2_m": 3.6,
+    "y2_m": 0.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "71",
+    "dxf_geometry_handle": "70",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V20",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-1/C-1",
+    "x1_m": 3.6,
+    "y1_m": 0.0,
+    "x2_m": 7.2,
+    "y2_m": 0.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "73",
+    "dxf_geometry_handle": "72",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V21",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-2/B-2",
+    "x1_m": 0.0,
+    "y1_m": 3.6,
+    "x2_m": 3.6,
+    "y2_m": 3.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "75",
+    "dxf_geometry_handle": "74",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V22",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-2/C-2",
+    "x1_m": 3.6,
+    "y1_m": 3.6,
+    "x2_m": 7.2,
+    "y2_m": 3.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "77",
+    "dxf_geometry_handle": "76",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V23",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-3/B-3",
+    "x1_m": 0.0,
+    "y1_m": 7.2,
+    "x2_m": 3.6,
+    "y2_m": 7.2,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "79",
+    "dxf_geometry_handle": "78",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V24",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-3/C-3",
+    "x1_m": 3.6,
+    "y1_m": 7.2,
+    "x2_m": 7.2,
+    "y2_m": 7.2,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "7B",
+    "dxf_geometry_handle": "7A",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V25",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-4/B-4",
+    "x1_m": 0.0,
+    "y1_m": 10.8,
+    "x2_m": 3.6,
+    "y2_m": 10.8,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "7D",
+    "dxf_geometry_handle": "7C",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V26",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-4/C-4",
+    "x1_m": 3.6,
+    "y1_m": 10.8,
+    "x2_m": 7.2,
+    "y2_m": 10.8,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "7F",
+    "dxf_geometry_handle": "7E",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V27",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-5/B-5",
+    "x1_m": 0.0,
+    "y1_m": 14.4,
+    "x2_m": 3.6,
+    "y2_m": 14.4,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "81",
+    "dxf_geometry_handle": "80",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V28",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-5/C-5",
+    "x1_m": 3.6,
+    "y1_m": 14.4,
+    "x2_m": 7.2,
+    "y2_m": 14.4,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "83",
+    "dxf_geometry_handle": "82",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V29",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-6/B-6",
+    "x1_m": 0.0,
+    "y1_m": 18.0,
+    "x2_m": 3.6,
+    "y2_m": 18.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "85",
+    "dxf_geometry_handle": "84",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V30",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-6/C-6",
+    "x1_m": 3.6,
+    "y1_m": 18.0,
+    "x2_m": 7.2,
+    "y2_m": 18.0,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "87",
+    "dxf_geometry_handle": "86",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V31",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "A-7/B-7",
+    "x1_m": 0.0,
+    "y1_m": 21.6,
+    "x2_m": 3.6,
+    "y2_m": 21.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "89",
+    "dxf_geometry_handle": "88",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "V32",
+    "type": "VIGA_TRANSVERSAL",
+    "grid": "B-7/C-7",
+    "x1_m": 3.6,
+    "y1_m": 21.6,
+    "x2_m": 7.2,
+    "y2_m": 21.6,
+    "section_mm": "250x350",
+    "source_layer": "S-VIGAS",
+    "source_entity": "BEAM_CENTERLINE",
+    "expected_marks": [
+      "M003",
+      "M004"
+    ],
+    "dxf_label_handle": "8B",
+    "dxf_geometry_handle": "8A",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z01",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C01",
+    "x_m": 0.0,
+    "y_m": 0.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "B7",
+    "dxf_geometry_handle": "B6",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z02",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C02",
+    "x_m": 3.6,
+    "y_m": 0.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "B9",
+    "dxf_geometry_handle": "B8",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z03",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C03",
+    "x_m": 7.2,
+    "y_m": 0.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "BB",
+    "dxf_geometry_handle": "BA",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z04",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C04",
+    "x_m": 0.0,
+    "y_m": 3.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "BD",
+    "dxf_geometry_handle": "BC",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z05",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C05",
+    "x_m": 3.6,
+    "y_m": 3.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "BF",
+    "dxf_geometry_handle": "BE",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z06",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C06",
+    "x_m": 7.2,
+    "y_m": 3.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "C1",
+    "dxf_geometry_handle": "C0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z07",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C07",
+    "x_m": 0.0,
+    "y_m": 7.2,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "C3",
+    "dxf_geometry_handle": "C2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z08",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C08",
+    "x_m": 3.6,
+    "y_m": 7.2,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "C5",
+    "dxf_geometry_handle": "C4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z09",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C09",
+    "x_m": 7.2,
+    "y_m": 7.2,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "C7",
+    "dxf_geometry_handle": "C6",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z10",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C10",
+    "x_m": 0.0,
+    "y_m": 10.8,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "C9",
+    "dxf_geometry_handle": "C8",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z11",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C11",
+    "x_m": 3.6,
+    "y_m": 10.8,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "CB",
+    "dxf_geometry_handle": "CA",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z12",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C12",
+    "x_m": 7.2,
+    "y_m": 10.8,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "CD",
+    "dxf_geometry_handle": "CC",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z13",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C13",
+    "x_m": 0.0,
+    "y_m": 14.4,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "CF",
+    "dxf_geometry_handle": "CE",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z14",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C14",
+    "x_m": 3.6,
+    "y_m": 14.4,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "D1",
+    "dxf_geometry_handle": "D0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z15",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C15",
+    "x_m": 7.2,
+    "y_m": 14.4,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "D3",
+    "dxf_geometry_handle": "D2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z16",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C16",
+    "x_m": 0.0,
+    "y_m": 18.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "D5",
+    "dxf_geometry_handle": "D4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z17",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C17",
+    "x_m": 3.6,
+    "y_m": 18.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "D7",
+    "dxf_geometry_handle": "D6",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z18",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C18",
+    "x_m": 7.2,
+    "y_m": 18.0,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "D9",
+    "dxf_geometry_handle": "D8",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z19",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C19",
+    "x_m": 0.0,
+    "y_m": 21.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "DB",
+    "dxf_geometry_handle": "DA",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z20",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C20",
+    "x_m": 3.6,
+    "y_m": 21.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "DD",
+    "dxf_geometry_handle": "DC",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "Z21",
+    "type": "ZAPATA_AISLADA",
+    "supports": "C21",
+    "x_m": 7.2,
+    "y_m": 21.6,
+    "dimensions_mm": "1200x1200x300",
+    "source_layer": "S-ZAPATAS",
+    "source_entity": "FOOTING_OUTLINE",
+    "expected_marks": [
+      "M005"
+    ],
+    "dxf_label_handle": "DF",
+    "dxf_geometry_handle": "DE",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L01",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 0.0,
+    "x2_m": 3.6,
+    "y2_m": 3.6,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "E1",
+    "dxf_geometry_handle": "E0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L02",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 0.0,
+    "x2_m": 7.2,
+    "y2_m": 3.6,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "E3",
+    "dxf_geometry_handle": "E2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L03",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 3.6,
+    "x2_m": 3.6,
+    "y2_m": 7.2,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "E5",
+    "dxf_geometry_handle": "E4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L04",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 3.6,
+    "x2_m": 7.2,
+    "y2_m": 7.2,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "E7",
+    "dxf_geometry_handle": "E6",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L05",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 7.2,
+    "x2_m": 3.6,
+    "y2_m": 10.8,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "E9",
+    "dxf_geometry_handle": "E8",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L06",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 7.2,
+    "x2_m": 7.2,
+    "y2_m": 10.8,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "EB",
+    "dxf_geometry_handle": "EA",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L07",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 10.8,
+    "x2_m": 3.6,
+    "y2_m": 14.4,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "ED",
+    "dxf_geometry_handle": "EC",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L08",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 10.8,
+    "x2_m": 7.2,
+    "y2_m": 14.4,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "EF",
+    "dxf_geometry_handle": "EE",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L09",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 14.4,
+    "x2_m": 3.6,
+    "y2_m": 18.0,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "F1",
+    "dxf_geometry_handle": "F0",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L10",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 14.4,
+    "x2_m": 7.2,
+    "y2_m": 18.0,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "F3",
+    "dxf_geometry_handle": "F2",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L11",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 0.0,
+    "y1_m": 18.0,
+    "x2_m": 3.6,
+    "y2_m": 21.6,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "F5",
+    "dxf_geometry_handle": "F4",
+    "dxf_geometry_distance_mm": 0.0
+  },
+  {
+    "element_id": "L12",
+    "type": "PANEL_LOSA_CUBIERTA",
+    "x1_m": 3.6,
+    "y1_m": 18.0,
+    "x2_m": 7.2,
+    "y2_m": 21.6,
+    "thickness_mm": 120,
+    "source_layer": "S-LOSAS",
+    "source_entity": "SLAB_PANEL",
+    "expected_marks": [
+      "M006",
+      "M007"
+    ],
+    "dxf_label_handle": "F7",
+    "dxf_geometry_handle": "F6",
+    "dxf_geometry_distance_mm": 0.0
+  }
+]

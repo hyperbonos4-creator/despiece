@@ -1,0 +1,4214 @@
+{
+  "source_path": "C:\\Users\\Hide\\Desktop\\despiece\\examples\\real\\CASA_DESPIECE_TEST_001\\01_ARQUITECTURA\\planta_arquitectonica_m.dxf",
+  "source_format": "dxf",
+  "imported_at": "2026-12-13T21:29:08.229047Z",
+  "units_hint": "m",
+  "unit_scale": {
+    "original_unit": "m",
+    "factor_to_mm": 1000.0,
+    "source": "$INSUNITS",
+    "reliable": true,
+    "insunits": 6
+  },
+  "layers": [
+    {
+      "name": "0",
+      "on": true,
+      "color": 7,
+      "entity_count": 0
+    },
+    {
+      "name": "Defpoints",
+      "on": true,
+      "color": 7,
+      "entity_count": 0
+    },
+    {
+      "name": "A-WALL-EXT",
+      "on": true,
+      "color": 7,
+      "entity_count": 28
+    },
+    {
+      "name": "A-WALL-INT",
+      "on": true,
+      "color": 8,
+      "entity_count": 32
+    },
+    {
+      "name": "A-DOOR",
+      "on": true,
+      "color": 3,
+      "entity_count": 14
+    },
+    {
+      "name": "A-WINDOW",
+      "on": true,
+      "color": 4,
+      "entity_count": 16
+    },
+    {
+      "name": "A-FURNITURE",
+      "on": true,
+      "color": 2,
+      "entity_count": 13
+    },
+    {
+      "name": "A-FIXTURE",
+      "on": true,
+      "color": 5,
+      "entity_count": 7
+    },
+    {
+      "name": "A-TEXT",
+      "on": true,
+      "color": 7,
+      "entity_count": 23
+    },
+    {
+      "name": "A-DIMS",
+      "on": true,
+      "color": 6,
+      "entity_count": 2
+    },
+    {
+      "name": "A-ROOMS",
+      "on": true,
+      "color": 1,
+      "entity_count": 7
+    },
+    {
+      "name": "A-REFERENCE",
+      "on": true,
+      "color": 9,
+      "entity_count": 0
+    }
+  ],
+  "entities": [
+    {
+      "id": "LWPOLYLINE-0",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          4.0,
+          0.5,
+          0.0
+        ],
+        [
+          6.8,
+          0.5,
+          0.0
+        ],
+        [
+          6.8,
+          1.15,
+          0.0
+        ],
+        [
+          4.0,
+          1.15,
+          0.0
+        ],
+        [
+          4.0,
+          0.5,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "45",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-1",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.25,
+          0.78,
+          0.0
+        ]
+      ],
+      "text": "MESON COCINA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "46",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-2",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          4.2,
+          1.45,
+          0.0
+        ],
+        [
+          6.6,
+          1.45,
+          0.0
+        ],
+        [
+          6.6,
+          2.15,
+          0.0
+        ],
+        [
+          4.2,
+          2.15,
+          0.0
+        ],
+        [
+          4.2,
+          1.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "47",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-3",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.15,
+          1.78,
+          0.0
+        ]
+      ],
+      "text": "ISLA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "48",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-4",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          2.0,
+          3.0,
+          0.0
+        ],
+        [
+          4.4,
+          3.0,
+          0.0
+        ],
+        [
+          4.4,
+          4.5,
+          0.0
+        ],
+        [
+          2.0,
+          4.5,
+          0.0
+        ],
+        [
+          2.0,
+          3.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "49",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-5",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.55,
+          3.7,
+          0.0
+        ]
+      ],
+      "text": "COMEDOR",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4A",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-6",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.5,
+          1.0,
+          0.0
+        ],
+        [
+          2.6,
+          1.0,
+          0.0
+        ],
+        [
+          2.6,
+          2.2,
+          0.0
+        ],
+        [
+          0.5,
+          2.2,
+          0.0
+        ],
+        [
+          0.5,
+          1.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "4B",
+        "closed": true
+      }
+    },
+    {
+      "id": "LWPOLYLINE-7",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.5,
+          2.35,
+          0.0
+        ],
+        [
+          2.6,
+          2.35,
+          0.0
+        ],
+        [
+          2.6,
+          2.8,
+          0.0
+        ],
+        [
+          0.5,
+          2.8,
+          0.0
+        ],
+        [
+          0.5,
+          2.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "4C",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-8",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          1.1,
+          5.0,
+          0.0
+        ]
+      ],
+      "text": "SALA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4D",
+        "height": 0.24,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-9",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          5.05,
+          4.25,
+          0.0
+        ],
+        [
+          5.85,
+          4.25,
+          0.0
+        ],
+        [
+          5.85,
+          5.45,
+          0.0
+        ],
+        [
+          5.05,
+          5.45,
+          0.0
+        ],
+        [
+          5.05,
+          4.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "4E",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-10",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.15,
+          4.8,
+          0.0
+        ]
+      ],
+      "text": "DUCHA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4F",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-11",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          6.15,
+          4.25,
+          0.0
+        ],
+        [
+          6.8,
+          4.25,
+          0.0
+        ],
+        [
+          6.8,
+          4.8,
+          0.0
+        ],
+        [
+          6.15,
+          4.8,
+          0.0
+        ],
+        [
+          6.15,
+          4.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "50",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-12",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          6.22,
+          4.48,
+          0.0
+        ]
+      ],
+      "text": "WC",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "51",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-13",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          6.1,
+          5.15,
+          0.0
+        ],
+        [
+          6.75,
+          5.15,
+          0.0
+        ],
+        [
+          6.75,
+          5.75,
+          0.0
+        ],
+        [
+          6.1,
+          5.75,
+          0.0
+        ],
+        [
+          6.1,
+          5.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "52",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-14",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          6.3,
+          5.4,
+          0.0
+        ]
+      ],
+      "text": "LAV",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "53",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-15",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.6,
+          7.1,
+          0.0
+        ],
+        [
+          2.3,
+          7.1,
+          0.0
+        ],
+        [
+          2.3,
+          9.1,
+          0.0
+        ],
+        [
+          0.6,
+          9.1,
+          0.0
+        ],
+        [
+          0.6,
+          7.1,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "54",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-16",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          7.85,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "55",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-17",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          5.15,
+          7.0,
+          0.0
+        ],
+        [
+          5.65,
+          7.0,
+          0.0
+        ],
+        [
+          5.65,
+          9.549999999999999,
+          0.0
+        ],
+        [
+          5.15,
+          9.549999999999999,
+          0.0
+        ],
+        [
+          5.15,
+          7.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "56",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-18",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.180000000000001,
+          7.949999999999999,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "57",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-19",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          9.5,
+          0.0
+        ]
+      ],
+      "text": "HABITACION 3",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "58",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-20",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.6,
+          10.700000000000001,
+          0.0
+        ],
+        [
+          2.3,
+          10.700000000000001,
+          0.0
+        ],
+        [
+          2.3,
+          12.700000000000001,
+          0.0
+        ],
+        [
+          0.6,
+          12.700000000000001,
+          0.0
+        ],
+        [
+          0.6,
+          10.700000000000001,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "59",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-21",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          11.450000000000001,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5A",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-22",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          5.15,
+          10.6,
+          0.0
+        ],
+        [
+          5.65,
+          10.6,
+          0.0
+        ],
+        [
+          5.65,
+          13.35,
+          0.0
+        ],
+        [
+          5.15,
+          13.35,
+          0.0
+        ],
+        [
+          5.15,
+          10.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "5B",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-23",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.180000000000001,
+          11.55,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5C",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-24",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          13.3,
+          0.0
+        ]
+      ],
+      "text": "HABITACION 2",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5D",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-25",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.6,
+          14.5,
+          0.0
+        ],
+        [
+          2.091,
+          14.5,
+          0.0
+        ],
+        [
+          2.091,
+          16.5,
+          0.0
+        ],
+        [
+          0.6,
+          16.5,
+          0.0
+        ],
+        [
+          0.6,
+          14.5,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "5E",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-26",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          15.25,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5F",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-27",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          2.95,
+          14.399999999999999,
+          0.0
+        ],
+        [
+          3.45,
+          14.399999999999999,
+          0.0
+        ],
+        [
+          3.45,
+          18.05,
+          0.0
+        ],
+        [
+          2.95,
+          18.05,
+          0.0
+        ],
+        [
+          2.95,
+          14.399999999999999,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "60",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-28",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.9800000000000004,
+          15.35,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "61",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-29",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          18.0,
+          0.0
+        ]
+      ],
+      "text": "HABITACION PRINCIPAL",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "62",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-30",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          4.0,
+          16.25,
+          0.0
+        ],
+        [
+          4.9,
+          16.25,
+          0.0
+        ],
+        [
+          4.9,
+          17.45,
+          0.0
+        ],
+        [
+          4.0,
+          17.45,
+          0.0
+        ],
+        [
+          4.0,
+          16.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "63",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-31",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.05,
+          16.8,
+          0.0
+        ]
+      ],
+      "text": "DUCHA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "64",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-32",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          5.1,
+          16.25,
+          0.0
+        ],
+        [
+          5.75,
+          16.25,
+          0.0
+        ],
+        [
+          5.75,
+          16.85,
+          0.0
+        ],
+        [
+          5.1,
+          16.85,
+          0.0
+        ],
+        [
+          5.1,
+          16.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "65",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-33",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.18,
+          16.48,
+          0.0
+        ]
+      ],
+      "text": "WC",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "66",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-34",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          5.0,
+          17.15,
+          0.0
+        ],
+        [
+          5.75,
+          17.15,
+          0.0
+        ],
+        [
+          5.75,
+          17.95,
+          0.0
+        ],
+        [
+          5.0,
+          17.95,
+          0.0
+        ],
+        [
+          5.0,
+          17.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "67",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-35",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.2,
+          17.45,
+          0.0
+        ]
+      ],
+      "text": "LAV",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "68",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-36",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.1,
+          18.15,
+          0.0
+        ]
+      ],
+      "text": "BANO PRIVADO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "69",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-37",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          0.45,
+          19.0,
+          0.0
+        ],
+        [
+          1.35,
+          19.0,
+          0.0
+        ],
+        [
+          1.35,
+          20.0,
+          0.0
+        ],
+        [
+          0.45,
+          20.0,
+          0.0
+        ],
+        [
+          0.45,
+          19.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "6A",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-38",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.48,
+          19.42,
+          0.0
+        ]
+      ],
+      "text": "LAVADORA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6B",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-39",
+      "kind": "polyline",
+      "layer": "A-FIXTURE",
+      "points": [
+        [
+          1.65,
+          19.0,
+          0.0
+        ],
+        [
+          3.4,
+          19.0,
+          0.0
+        ],
+        [
+          3.4,
+          19.75,
+          0.0
+        ],
+        [
+          1.65,
+          19.75,
+          0.0
+        ],
+        [
+          1.65,
+          19.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "6C",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-40",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.0,
+          19.3,
+          0.0
+        ]
+      ],
+      "text": "LAVADERO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6D",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-41",
+      "kind": "polyline",
+      "layer": "A-FURNITURE",
+      "points": [
+        [
+          4.0,
+          19.0,
+          0.0
+        ],
+        [
+          6.5,
+          19.0,
+          0.0
+        ],
+        [
+          6.5,
+          19.8,
+          0.0
+        ],
+        [
+          4.0,
+          19.8,
+          0.0
+        ],
+        [
+          4.0,
+          19.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "handle": "6E",
+        "closed": true
+      }
+    },
+    {
+      "id": "TEXT-42",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.15,
+          19.3,
+          0.0
+        ]
+      ],
+      "text": "ALMACENAMIENTO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6F",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-43",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          2.5,
+          21.0,
+          0.0
+        ]
+      ],
+      "text": "ZONA DE ROPAS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "70",
+        "height": 0.24,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-44",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          5.0,
+          5.95,
+          0.0
+        ]
+      ],
+      "text": "BANO SOCIAL",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "71",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-45",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          6.1,
+          12.0,
+          0.0
+        ]
+      ],
+      "text": "CIRCULACION",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "72",
+        "height": 0.14,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-46",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "text": "SALA - COMEDOR - COCINA INTEGRADOS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "73",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-47",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          22.2,
+          0.0
+        ]
+      ],
+      "text": "CASA PATRON - PLANTA ARQUITECTONICA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "94",
+        "height": 0.28,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-48",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          21.95,
+          0.0
+        ]
+      ],
+      "text": "UNA PLANTA | HUELLA 7.20 x 21.60 m | AREA 155.52 m2",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "95",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-49",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          -0.75,
+          0.0
+        ]
+      ],
+      "text": "ORDEN: ZONA SOCIAL > BANO SOCIAL > HAB. 3 > HAB. 2 > HAB. PRINCIPAL + BANO > ROPAS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "96",
+        "height": 0.13,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-50",
+      "kind": "text",
+      "layer": "A-DIMS",
+      "points": [
+        [
+          3.2,
+          -0.45,
+          0.0
+        ]
+      ],
+      "text": "7.20 m",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "97",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-51",
+      "kind": "text",
+      "layer": "A-DIMS",
+      "points": [
+        [
+          7.45,
+          10.5,
+          0.0
+        ]
+      ],
+      "text": "21.60 m",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "98",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LINE-52",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "9C",
+        "length": 0.6,
+        "length_mm": 600.0
+      }
+    },
+    {
+      "id": "LINE-53",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          1.9,
+          0.0,
+          0.0
+        ],
+        [
+          2.4,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "9D",
+        "length": 0.5,
+        "length_mm": 500.0
+      }
+    },
+    {
+      "id": "LINE-54",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          3.35,
+          0.0,
+          0.0
+        ],
+        [
+          4.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "9E",
+        "length": 1.35,
+        "length_mm": 1350.0
+      }
+    },
+    {
+      "id": "LINE-55",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          6.1,
+          0.0,
+          0.0
+        ],
+        [
+          7.2,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "9F",
+        "length": 1.1000000000000005,
+        "length_mm": 1100.0000000000005
+      }
+    },
+    {
+      "id": "LINE-56",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          0.15,
+          0.0
+        ],
+        [
+          0.6,
+          0.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A0",
+        "length": 0.6,
+        "length_mm": 600.0
+      }
+    },
+    {
+      "id": "LINE-57",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          1.9,
+          0.15,
+          0.0
+        ],
+        [
+          2.4,
+          0.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A1",
+        "length": 0.5,
+        "length_mm": 500.0
+      }
+    },
+    {
+      "id": "LINE-58",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          3.35,
+          0.15,
+          0.0
+        ],
+        [
+          4.7,
+          0.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A2",
+        "length": 1.35,
+        "length_mm": 1350.0
+      }
+    },
+    {
+      "id": "LINE-59",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          6.1,
+          0.15,
+          0.0
+        ],
+        [
+          7.2,
+          0.15,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A3",
+        "length": 1.1000000000000005,
+        "length_mm": 1100.0000000000005
+      }
+    },
+    {
+      "id": "LINE-60",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          21.6,
+          0.0
+        ],
+        [
+          3.0,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A4",
+        "length": 3.0,
+        "length_mm": 3000.0
+      }
+    },
+    {
+      "id": "LINE-61",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          3.9,
+          21.6,
+          0.0
+        ],
+        [
+          4.6,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A5",
+        "length": 0.6999999999999997,
+        "length_mm": 699.9999999999998
+      }
+    },
+    {
+      "id": "LINE-62",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          6.1,
+          21.6,
+          0.0
+        ],
+        [
+          7.2,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A6",
+        "length": 1.1000000000000005,
+        "length_mm": 1100.0000000000005
+      }
+    },
+    {
+      "id": "LINE-63",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          21.45,
+          0.0
+        ],
+        [
+          3.0,
+          21.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A7",
+        "length": 3.0,
+        "length_mm": 3000.0
+      }
+    },
+    {
+      "id": "LINE-64",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          3.9,
+          21.45,
+          0.0
+        ],
+        [
+          4.6,
+          21.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A8",
+        "length": 0.6999999999999997,
+        "length_mm": 699.9999999999998
+      }
+    },
+    {
+      "id": "LINE-65",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          6.1,
+          21.45,
+          0.0
+        ],
+        [
+          7.2,
+          21.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "A9",
+        "length": 1.1000000000000005,
+        "length_mm": 1100.0000000000005
+      }
+    },
+    {
+      "id": "LINE-66",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AA",
+        "length": 7.2,
+        "length_mm": 7200.0
+      }
+    },
+    {
+      "id": "LINE-67",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          8.4,
+          0.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AB",
+        "length": 2.5999999999999996,
+        "length_mm": 2599.9999999999995
+      }
+    },
+    {
+      "id": "LINE-68",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          12.2,
+          0.0
+        ],
+        [
+          0.0,
+          14.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AC",
+        "length": 2.4000000000000004,
+        "length_mm": 2400.0000000000005
+      }
+    },
+    {
+      "id": "LINE-69",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.0,
+          15.8,
+          0.0
+        ],
+        [
+          0.0,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AD",
+        "length": 5.800000000000001,
+        "length_mm": 5800.000000000001
+      }
+    },
+    {
+      "id": "LINE-70",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.15,
+          0.0,
+          0.0
+        ],
+        [
+          0.15,
+          7.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AE",
+        "length": 7.2,
+        "length_mm": 7200.0
+      }
+    },
+    {
+      "id": "LINE-71",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.15,
+          8.4,
+          0.0
+        ],
+        [
+          0.15,
+          11.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "AF",
+        "length": 2.5999999999999996,
+        "length_mm": 2599.9999999999995
+      }
+    },
+    {
+      "id": "LINE-72",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.15,
+          12.2,
+          0.0
+        ],
+        [
+          0.15,
+          14.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B0",
+        "length": 2.4000000000000004,
+        "length_mm": 2400.0000000000005
+      }
+    },
+    {
+      "id": "LINE-73",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          0.15,
+          15.8,
+          0.0
+        ],
+        [
+          0.15,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B1",
+        "length": 5.800000000000001,
+        "length_mm": 5800.000000000001
+      }
+    },
+    {
+      "id": "LINE-74",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.2,
+          0.0,
+          0.0
+        ],
+        [
+          7.2,
+          4.5,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B2",
+        "length": 4.5,
+        "length_mm": 4500.0
+      }
+    },
+    {
+      "id": "LINE-75",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.2,
+          5.7,
+          0.0
+        ],
+        [
+          7.2,
+          19.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B3",
+        "length": 13.5,
+        "length_mm": 13500.0
+      }
+    },
+    {
+      "id": "LINE-76",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.2,
+          20.4,
+          0.0
+        ],
+        [
+          7.2,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B4",
+        "length": 1.2000000000000028,
+        "length_mm": 1200.0000000000027
+      }
+    },
+    {
+      "id": "LINE-77",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.05,
+          0.0,
+          0.0
+        ],
+        [
+          7.05,
+          4.5,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B5",
+        "length": 4.5,
+        "length_mm": 4500.0
+      }
+    },
+    {
+      "id": "LINE-78",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.05,
+          5.7,
+          0.0
+        ],
+        [
+          7.05,
+          19.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B6",
+        "length": 13.5,
+        "length_mm": 13500.0
+      }
+    },
+    {
+      "id": "LINE-79",
+      "kind": "line",
+      "layer": "A-WALL-EXT",
+      "points": [
+        [
+          7.05,
+          20.4,
+          0.0
+        ],
+        [
+          7.05,
+          21.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B7",
+        "length": 1.2000000000000028,
+        "length_mm": 1200.0000000000027
+      }
+    },
+    {
+      "id": "LINE-80",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          6.4,
+          0.0
+        ],
+        [
+          6.0,
+          6.4,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B8",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-81",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          6.25,
+          0.0
+        ],
+        [
+          5.05,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "B9",
+        "length": 4.8999999999999995,
+        "length_mm": 4899.999999999999
+      }
+    },
+    {
+      "id": "LINE-82",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.95,
+          6.25,
+          0.0
+        ],
+        [
+          6.0,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BA",
+        "length": 0.04999999999999982,
+        "length_mm": 49.99999999999982
+      }
+    },
+    {
+      "id": "LINE-83",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.0,
+          6.4,
+          0.0
+        ],
+        [
+          6.0,
+          7.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BB",
+        "length": 0.9499999999999993,
+        "length_mm": 949.9999999999993
+      }
+    },
+    {
+      "id": "LINE-84",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.0,
+          8.2,
+          0.0
+        ],
+        [
+          6.0,
+          11.05,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BC",
+        "length": 2.8500000000000014,
+        "length_mm": 2850.0000000000014
+      }
+    },
+    {
+      "id": "LINE-85",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.0,
+          11.9,
+          0.0
+        ],
+        [
+          6.0,
+          14.65,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BD",
+        "length": 2.75,
+        "length_mm": 2750.0
+      }
+    },
+    {
+      "id": "LINE-86",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.0,
+          15.5,
+          0.0
+        ],
+        [
+          6.0,
+          18.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BE",
+        "length": 3.1000000000000014,
+        "length_mm": 3100.0000000000014
+      }
+    },
+    {
+      "id": "LINE-87",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.85,
+          6.4,
+          0.0
+        ],
+        [
+          5.85,
+          7.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "BF",
+        "length": 0.9499999999999993,
+        "length_mm": 949.9999999999993
+      }
+    },
+    {
+      "id": "LINE-88",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.85,
+          8.2,
+          0.0
+        ],
+        [
+          5.85,
+          11.05,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C0",
+        "length": 2.8500000000000014,
+        "length_mm": 2850.0000000000014
+      }
+    },
+    {
+      "id": "LINE-89",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.85,
+          11.9,
+          0.0
+        ],
+        [
+          5.85,
+          14.65,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C1",
+        "length": 2.75,
+        "length_mm": 2750.0
+      }
+    },
+    {
+      "id": "LINE-90",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.85,
+          15.5,
+          0.0
+        ],
+        [
+          5.85,
+          18.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C2",
+        "length": 3.1000000000000014,
+        "length_mm": 3100.0000000000014
+      }
+    },
+    {
+      "id": "LINE-91",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          10.0,
+          0.0
+        ],
+        [
+          6.0,
+          10.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C3",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-92",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          9.85,
+          0.0
+        ],
+        [
+          6.0,
+          9.85,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C4",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-93",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          13.8,
+          0.0
+        ],
+        [
+          6.0,
+          13.8,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C5",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-94",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          13.65,
+          0.0
+        ],
+        [
+          6.0,
+          13.65,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C6",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-95",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          18.6,
+          0.0
+        ],
+        [
+          6.0,
+          18.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C7",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-96",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.9,
+          18.6,
+          0.0
+        ],
+        [
+          7.05,
+          18.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C8",
+        "length": 0.14999999999999947,
+        "length_mm": 149.99999999999946
+      }
+    },
+    {
+      "id": "LINE-97",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          0.15,
+          18.45,
+          0.0
+        ],
+        [
+          6.0,
+          18.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "C9",
+        "length": 5.85,
+        "length_mm": 5850.0
+      }
+    },
+    {
+      "id": "LINE-98",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          6.9,
+          18.45,
+          0.0
+        ],
+        [
+          7.05,
+          18.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CA",
+        "length": 0.14999999999999947,
+        "length_mm": 149.99999999999946
+      }
+    },
+    {
+      "id": "LINE-99",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.8,
+          4.0,
+          0.0
+        ],
+        [
+          4.8,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CB",
+        "length": 2.25,
+        "length_mm": 2250.0
+      }
+    },
+    {
+      "id": "LINE-100",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.95,
+          4.0,
+          0.0
+        ],
+        [
+          4.95,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CC",
+        "length": 2.25,
+        "length_mm": 2250.0
+      }
+    },
+    {
+      "id": "LINE-101",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.8,
+          4.0,
+          0.0
+        ],
+        [
+          7.05,
+          4.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CD",
+        "length": 2.25,
+        "length_mm": 2250.0
+      }
+    },
+    {
+      "id": "LINE-102",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.8,
+          6.25,
+          0.0
+        ],
+        [
+          5.05,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CE",
+        "length": 0.25,
+        "length_mm": 250.0
+      }
+    },
+    {
+      "id": "LINE-103",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          5.95,
+          6.25,
+          0.0
+        ],
+        [
+          7.05,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "CF",
+        "length": 1.0999999999999996,
+        "length_mm": 1099.9999999999995
+      }
+    },
+    {
+      "id": "LINE-104",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.8,
+          16.0,
+          0.0
+        ],
+        [
+          4.05,
+          16.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D0",
+        "length": 0.25,
+        "length_mm": 250.0
+      }
+    },
+    {
+      "id": "LINE-105",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.95,
+          16.0,
+          0.0
+        ],
+        [
+          6.0,
+          16.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D1",
+        "length": 1.0499999999999998,
+        "length_mm": 1049.9999999999998
+      }
+    },
+    {
+      "id": "LINE-106",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.8,
+          15.85,
+          0.0
+        ],
+        [
+          4.05,
+          15.85,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D2",
+        "length": 0.25,
+        "length_mm": 250.0
+      }
+    },
+    {
+      "id": "LINE-107",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          4.95,
+          15.85,
+          0.0
+        ],
+        [
+          6.0,
+          15.85,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D3",
+        "length": 1.0499999999999998,
+        "length_mm": 1049.9999999999998
+      }
+    },
+    {
+      "id": "LINE-108",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.8,
+          16.0,
+          0.0
+        ],
+        [
+          3.8,
+          17.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D4",
+        "length": 1.0,
+        "length_mm": 1000.0
+      }
+    },
+    {
+      "id": "LINE-109",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.8,
+          17.85,
+          0.0
+        ],
+        [
+          3.8,
+          18.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D5",
+        "length": 0.5999999999999979,
+        "length_mm": 599.9999999999978
+      }
+    },
+    {
+      "id": "LINE-110",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.95,
+          16.0,
+          0.0
+        ],
+        [
+          3.95,
+          17.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D6",
+        "length": 1.0,
+        "length_mm": 1000.0
+      }
+    },
+    {
+      "id": "LINE-111",
+      "kind": "line",
+      "layer": "A-WALL-INT",
+      "points": [
+        [
+          3.95,
+          17.85,
+          0.0
+        ],
+        [
+          3.95,
+          18.45,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D7",
+        "length": 0.5999999999999979,
+        "length_mm": 599.9999999999978
+      }
+    },
+    {
+      "id": "LINE-112",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          2.4,
+          0.0,
+          0.0
+        ],
+        [
+          2.4,
+          0.95,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "D8",
+        "length": 0.95,
+        "length_mm": 950.0
+      }
+    },
+    {
+      "id": "ARC-113",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          2.4,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "D9",
+        "radius": 0.95,
+        "start_angle": 0.0,
+        "end_angle": 90.0,
+        "radius_mm": 950.0
+      }
+    },
+    {
+      "id": "LINE-114",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          7.35,
+          0.0
+        ],
+        [
+          5.15,
+          7.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "DA",
+        "length": 0.8499999999999996,
+        "length_mm": 849.9999999999997
+      }
+    },
+    {
+      "id": "ARC-115",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          7.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "DB",
+        "radius": 0.85,
+        "start_angle": 90.0,
+        "end_angle": 180.0,
+        "radius_mm": 850.0
+      }
+    },
+    {
+      "id": "LINE-116",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          11.05,
+          0.0
+        ],
+        [
+          5.15,
+          11.05,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "DC",
+        "length": 0.8499999999999996,
+        "length_mm": 849.9999999999997
+      }
+    },
+    {
+      "id": "ARC-117",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          11.05,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "DD",
+        "radius": 0.85,
+        "start_angle": 90.0,
+        "end_angle": 180.0,
+        "radius_mm": 850.0
+      }
+    },
+    {
+      "id": "LINE-118",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          14.65,
+          0.0
+        ],
+        [
+          5.15,
+          14.65,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "DE",
+        "length": 0.8499999999999996,
+        "length_mm": 849.9999999999997
+      }
+    },
+    {
+      "id": "ARC-119",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          14.65,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "DF",
+        "radius": 0.85,
+        "start_angle": 90.0,
+        "end_angle": 180.0,
+        "radius_mm": 850.0
+      }
+    },
+    {
+      "id": "LINE-120",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          5.05,
+          6.25,
+          0.0
+        ],
+        [
+          5.05,
+          5.35,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E0",
+        "length": 0.9000000000000004,
+        "length_mm": 900.0000000000003
+      }
+    },
+    {
+      "id": "ARC-121",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          5.05,
+          6.25,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "E1",
+        "radius": 0.9,
+        "start_angle": 180.0,
+        "end_angle": 270.0,
+        "radius_mm": 900.0
+      }
+    },
+    {
+      "id": "LINE-122",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          4.05,
+          16.0,
+          0.0
+        ],
+        [
+          4.05,
+          16.85,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E2",
+        "length": 0.8500000000000014,
+        "length_mm": 850.0000000000014
+      }
+    },
+    {
+      "id": "ARC-123",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          4.05,
+          16.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "E3",
+        "radius": 0.85,
+        "start_angle": 0.0,
+        "end_angle": 90.0,
+        "radius_mm": 850.0
+      }
+    },
+    {
+      "id": "LINE-124",
+      "kind": "line",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          18.6,
+          0.0
+        ],
+        [
+          6.0,
+          19.5,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E4",
+        "length": 0.8999999999999986,
+        "length_mm": 899.9999999999986
+      }
+    },
+    {
+      "id": "ARC-125",
+      "kind": "arc",
+      "layer": "A-DOOR",
+      "points": [
+        [
+          6.0,
+          18.6,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "ARC",
+        "handle": "E5",
+        "radius": 0.9,
+        "start_angle": 90.0,
+        "end_angle": 180.0,
+        "radius_mm": 900.0
+      }
+    },
+    {
+      "id": "LINE-126",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.6,
+          0.02,
+          0.0
+        ],
+        [
+          1.9,
+          0.02,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E6",
+        "length": 1.2999999999999998,
+        "length_mm": 1299.9999999999998
+      }
+    },
+    {
+      "id": "LINE-127",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.6,
+          0.1,
+          0.0
+        ],
+        [
+          1.9,
+          0.1,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E7",
+        "length": 1.2999999999999998,
+        "length_mm": 1299.9999999999998
+      }
+    },
+    {
+      "id": "LINE-128",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          4.7,
+          0.02,
+          0.0
+        ],
+        [
+          6.1,
+          0.02,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E8",
+        "length": 1.3999999999999995,
+        "length_mm": 1399.9999999999995
+      }
+    },
+    {
+      "id": "LINE-129",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          4.7,
+          0.1,
+          0.0
+        ],
+        [
+          6.1,
+          0.1,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "E9",
+        "length": 1.3999999999999995,
+        "length_mm": 1399.9999999999995
+      }
+    },
+    {
+      "id": "LINE-130",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          4.6,
+          21.54,
+          0.0
+        ],
+        [
+          6.1,
+          21.54,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "EA",
+        "length": 1.5,
+        "length_mm": 1500.0
+      }
+    },
+    {
+      "id": "LINE-131",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          4.6,
+          21.619999999999997,
+          0.0
+        ],
+        [
+          6.1,
+          21.619999999999997,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "EB",
+        "length": 1.5,
+        "length_mm": 1500.0
+      }
+    },
+    {
+      "id": "LINE-132",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.02,
+          7.2,
+          0.0
+        ],
+        [
+          0.02,
+          8.4,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "EC",
+        "length": 1.2000000000000002,
+        "length_mm": 1200.0000000000002
+      }
+    },
+    {
+      "id": "LINE-133",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.1,
+          7.2,
+          0.0
+        ],
+        [
+          0.1,
+          8.4,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "ED",
+        "length": 1.2000000000000002,
+        "length_mm": 1200.0000000000002
+      }
+    },
+    {
+      "id": "LINE-134",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.02,
+          11.0,
+          0.0
+        ],
+        [
+          0.02,
+          12.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "EE",
+        "length": 1.1999999999999993,
+        "length_mm": 1199.9999999999993
+      }
+    },
+    {
+      "id": "LINE-135",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.1,
+          11.0,
+          0.0
+        ],
+        [
+          0.1,
+          12.2,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "EF",
+        "length": 1.1999999999999993,
+        "length_mm": 1199.9999999999993
+      }
+    },
+    {
+      "id": "LINE-136",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.02,
+          14.6,
+          0.0
+        ],
+        [
+          0.02,
+          15.8,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F0",
+        "length": 1.200000000000001,
+        "length_mm": 1200.0000000000011
+      }
+    },
+    {
+      "id": "LINE-137",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          0.1,
+          14.6,
+          0.0
+        ],
+        [
+          0.1,
+          15.8,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F1",
+        "length": 1.200000000000001,
+        "length_mm": 1200.0000000000011
+      }
+    },
+    {
+      "id": "LINE-138",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          7.05,
+          4.5,
+          0.0
+        ],
+        [
+          7.05,
+          5.7,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F2",
+        "length": 1.2000000000000002,
+        "length_mm": 1200.0000000000002
+      }
+    },
+    {
+      "id": "LINE-139",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          7.13,
+          4.5,
+          0.0
+        ],
+        [
+          7.13,
+          5.7,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F3",
+        "length": 1.2000000000000002,
+        "length_mm": 1200.0000000000002
+      }
+    },
+    {
+      "id": "LINE-140",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          7.05,
+          20.4,
+          0.0
+        ],
+        [
+          7.05,
+          21.4,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F4",
+        "length": 1.0,
+        "length_mm": 1000.0
+      }
+    },
+    {
+      "id": "LINE-141",
+      "kind": "line",
+      "layer": "A-WINDOW",
+      "points": [
+        [
+          7.13,
+          20.4,
+          0.0
+        ],
+        [
+          7.13,
+          21.4,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "handle": "F5",
+        "length": 1.0,
+        "length_mm": 1000.0
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "TEXT-1",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.25,
+          0.78,
+          0.0
+        ]
+      ],
+      "text": "MESON COCINA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "46",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-3",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.15,
+          1.78,
+          0.0
+        ]
+      ],
+      "text": "ISLA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "48",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-5",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.55,
+          3.7,
+          0.0
+        ]
+      ],
+      "text": "COMEDOR",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4A",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-8",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          1.1,
+          5.0,
+          0.0
+        ]
+      ],
+      "text": "SALA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4D",
+        "height": 0.24,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-10",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.15,
+          4.8,
+          0.0
+        ]
+      ],
+      "text": "DUCHA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "4F",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-12",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          6.22,
+          4.48,
+          0.0
+        ]
+      ],
+      "text": "WC",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "51",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-14",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          6.3,
+          5.4,
+          0.0
+        ]
+      ],
+      "text": "LAV",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "53",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-16",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          7.85,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "55",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-18",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.180000000000001,
+          7.949999999999999,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "57",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-19",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          9.5,
+          0.0
+        ]
+      ],
+      "text": "HABITACION 3",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "58",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-21",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          11.450000000000001,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5A",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-23",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.180000000000001,
+          11.55,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5C",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-24",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          13.3,
+          0.0
+        ]
+      ],
+      "text": "HABITACION 2",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5D",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-26",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.8,
+          15.25,
+          0.0
+        ]
+      ],
+      "text": "CAMA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "5F",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-28",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.9800000000000004,
+          15.35,
+          0.0
+        ]
+      ],
+      "text": "ARMARIO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "61",
+        "height": 0.11,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-29",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.75,
+          18.0,
+          0.0
+        ]
+      ],
+      "text": "HABITACION PRINCIPAL",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "62",
+        "height": 0.22,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-31",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.05,
+          16.8,
+          0.0
+        ]
+      ],
+      "text": "DUCHA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "64",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-33",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.18,
+          16.48,
+          0.0
+        ]
+      ],
+      "text": "WC",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "66",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-35",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          5.2,
+          17.45,
+          0.0
+        ]
+      ],
+      "text": "LAV",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "68",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-36",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.1,
+          18.15,
+          0.0
+        ]
+      ],
+      "text": "BANO PRIVADO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "69",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-38",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.48,
+          19.42,
+          0.0
+        ]
+      ],
+      "text": "LAVADORA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6B",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-40",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          2.0,
+          19.3,
+          0.0
+        ]
+      ],
+      "text": "LAVADERO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6D",
+        "height": 0.14,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-42",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          4.15,
+          19.3,
+          0.0
+        ]
+      ],
+      "text": "ALMACENAMIENTO",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "6F",
+        "height": 0.12,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-43",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          2.5,
+          21.0,
+          0.0
+        ]
+      ],
+      "text": "ZONA DE ROPAS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "70",
+        "height": 0.24,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-44",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          5.0,
+          5.95,
+          0.0
+        ]
+      ],
+      "text": "BANO SOCIAL",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "71",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-45",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          6.1,
+          12.0,
+          0.0
+        ]
+      ],
+      "text": "CIRCULACION",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "72",
+        "height": 0.14,
+        "rotation": 90.0
+      }
+    },
+    {
+      "id": "TEXT-46",
+      "kind": "text",
+      "layer": "A-ROOMS",
+      "points": [
+        [
+          1.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "text": "SALA - COMEDOR - COCINA INTEGRADOS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "73",
+        "height": 0.15,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-47",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          22.2,
+          0.0
+        ]
+      ],
+      "text": "CASA PATRON - PLANTA ARQUITECTONICA",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "94",
+        "height": 0.28,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-48",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          21.95,
+          0.0
+        ]
+      ],
+      "text": "UNA PLANTA | HUELLA 7.20 x 21.60 m | AREA 155.52 m2",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "95",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-49",
+      "kind": "text",
+      "layer": "A-TEXT",
+      "points": [
+        [
+          0.0,
+          -0.75,
+          0.0
+        ]
+      ],
+      "text": "ORDEN: ZONA SOCIAL > BANO SOCIAL > HAB. 3 > HAB. 2 > HAB. PRINCIPAL + BANO > ROPAS",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "96",
+        "height": 0.13,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-50",
+      "kind": "text",
+      "layer": "A-DIMS",
+      "points": [
+        [
+          3.2,
+          -0.45,
+          0.0
+        ]
+      ],
+      "text": "7.20 m",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "97",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-51",
+      "kind": "text",
+      "layer": "A-DIMS",
+      "points": [
+        [
+          7.45,
+          10.5,
+          0.0
+        ]
+      ],
+      "text": "21.60 m",
+      "attributes": {
+        "dxftype": "TEXT",
+        "handle": "98",
+        "height": 0.16,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "dimensions": [],
+  "stats": {
+    "polyline": 20,
+    "text": 32,
+    "line": 83,
+    "arc": 7
+  },
+  "xrefs": []
+}

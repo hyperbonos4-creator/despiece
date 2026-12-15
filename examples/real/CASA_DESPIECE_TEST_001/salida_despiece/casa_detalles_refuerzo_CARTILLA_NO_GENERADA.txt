@@ -1,0 +1,5 @@
+DESPIECE interpretó el detalle y no pudo escribir la cartilla.
+Error real de schedule_from_interpretation: Diámetro desconocido: '250mm'
+Por eso no hay casa_detalles_refuerzo_propuesta.xlsx ni .json.
+La interpretación sí está en casa_detalles_refuerzo_interpretacion.json.
+No se inventó una cartilla para saltar el diámetro desconocido.

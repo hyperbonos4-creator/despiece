@@ -1,0 +1,117 @@
+[
+  {
+    "path": "01_ARQUITECTURA/planta_arquitectonica.png",
+    "bytes": 66850,
+    "sha256": "2944ca5fd43816feeeb18046da9052870f8dec7d6381afe6e620203cc284549c"
+  },
+  {
+    "path": "01_ARQUITECTURA/planta_arquitectonica_m.dxf",
+    "bytes": 35004,
+    "sha256": "bbd2618100c7e3c6bd3f461b58a0086725a0e561a62c0e75ae61d9fa12a7ddc2"
+  },
+  {
+    "path": "02_ESTRUCTURA/detalles_refuerzo_sinteticos_mm.dxf",
+    "bytes": 21042,
+    "sha256": "b0f20eded0f93feafae327817c4f2681779ffb642aa4a51d1df7604ce1f0ea0c"
+  },
+  {
+    "path": "02_ESTRUCTURA/planta_estructural.png",
+    "bytes": 57181,
+    "sha256": "d1edbadcd67621f2acfd22b07532dc21a154cb69a118aaef624774ae970bff29"
+  },
+  {
+    "path": "02_ESTRUCTURA/planta_estructural_mm.dxf",
+    "bytes": 44682,
+    "sha256": "22eabe60970fd60d7f4852de870c183bfa13f7e3538a2001d5b5c6a09e4f1afe"
+  },
+  {
+    "path": "03_DESPIECE/cartilla_maestra.csv",
+    "bytes": 1052,
+    "sha256": "b932f81e2d58a3bad6339dc2bbbd0ffbf04dc42a51fc16e79565fb7a7a277534"
+  },
+  {
+    "path": "03_DESPIECE/cartilla_maestra.json",
+    "bytes": 3852,
+    "sha256": "fed7aabf46ad21b2fb3c18bed47fcadb4706de734a2889550419368534a64f8b"
+  },
+  {
+    "path": "03_DESPIECE/cartilla_maestra.xlsx",
+    "bytes": 19833,
+    "sha256": "b4897dac2d92d1047d5edb7d9c6f6157cc293ae9b5f13b49104a54598cb3b518"
+  },
+  {
+    "path": "04_FABRICACION/resumen_materiales_sintetico.json",
+    "bytes": 490,
+    "sha256": "e9283609b4bb8072d783502d1d68bfd2b2c92c631845b5ea80214b72d0ea6a20"
+  },
+  {
+    "path": "05_VALIDACION/VERIFICACION_EXPEDIENTE.json",
+    "bytes": 2000,
+    "sha256": "fe17ab9ad378700df3ece85f75511cc4a617be14719ca20ce1e661b9b04b16c3"
+  },
+  {
+    "path": "05_VALIDACION/casos_prueba.json",
+    "bytes": 1984,
+    "sha256": "89833bba8b9a135ccc104efb0a583dde28df106df108499bc6164541eb02f824"
+  },
+  {
+    "path": "05_VALIDACION/gold_truth_element_bars.csv",
+    "bytes": 1951,
+    "sha256": "6c98a6346cb5979b30871b77b336850825b14c54b08f20ed45b6f50e468e59d5"
+  },
+  {
+    "path": "05_VALIDACION/gold_truth_element_bars.json",
+    "bytes": 12784,
+    "sha256": "99ecff31eaea4663ae61751194891349e0a842085c34d85a4b8d9982cfe199f3"
+  },
+  {
+    "path": "05_VALIDACION/gold_truth_elements.csv",
+    "bytes": 7844,
+    "sha256": "fae6a0c38d61b67aa9ba6db5ce0512a106be7a2a203828e1bc7171920fb91613"
+  },
+  {
+    "path": "05_VALIDACION/gold_truth_elements.json",
+    "bytes": 34244,
+    "sha256": "0b59a0a288f41195a6555abde81b1c54c82432c3b6143b2f8b83a54fd5abe1ac"
+  },
+  {
+    "path": "06_VARIANTES_UNIDADES/test_units_cm.dxf",
+    "bytes": 16015,
+    "sha256": "b2e886b8d7bcc46e42950dde761a2e152df6f471eb2ba1ae78d2769815c02238"
+  },
+  {
+    "path": "06_VARIANTES_UNIDADES/test_units_in.dxf",
+    "bytes": 16027,
+    "sha256": "2d28e6acceb370d958e9ba66989752612e73d0bd63430cf9dfcea103e722baa6"
+  },
+  {
+    "path": "06_VARIANTES_UNIDADES/test_units_m.dxf",
+    "bytes": 16028,
+    "sha256": "7693da33716e195f75c688992d09a0d0d9317e2995f236038f3f34ccc2210868"
+  },
+  {
+    "path": "06_VARIANTES_UNIDADES/test_units_mm.dxf",
+    "bytes": 16015,
+    "sha256": "aa408ed50d59ed814da935a89f6b5f4623534e2b76fcb29c741634237b0ea52b"
+  },
+  {
+    "path": "06_VARIANTES_UNIDADES/test_units_sin_unidades.dxf",
+    "bytes": 16021,
+    "sha256": "80191cf729481e5a64a86f09c0f26f41fdcb97e539e310a1a69cec98b201a03b"
+  },
+  {
+    "path": "CASA_DESPIECE_TEST_001_planos_y_ficha.pdf",
+    "bytes": 171088,
+    "sha256": "5227e2589449c8d077b961c627d1c1576164698005e3053336cba01e2e8197bb"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2330,
+    "sha256": "8f2d90a47d91b41c382d4cb8acda84774f3999cea0e32b72b5271fb76bcdf2f8"
+  },
+  {
+    "path": "project.json",
+    "bytes": 2431,
+    "sha256": "088c4a5e58fc4092adc82b7af54204d11f121a127c740cf5b8fe768824a2ecfd"
+  }
+]

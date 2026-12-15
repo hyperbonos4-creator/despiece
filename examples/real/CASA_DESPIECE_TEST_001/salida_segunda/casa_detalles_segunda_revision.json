@@ -1,0 +1,46 @@
+{
+  "project_name": "CASA detalles segunda",
+  "created_at": "2026-12-13T21:29:06.311926Z",
+  "reviewed_by": "",
+  "reviewed_at": null,
+  "interpretation_path": "examples\\real\\CASA_DESPIECE_TEST_001\\salida_segunda\\casa_detalles_segunda_interpretacion.json",
+  "decisions": [
+    {
+      "element_id": "C-1",
+      "element_type": "columna",
+      "status": "pending",
+      "reviewer_note": "",
+      "acknowledge_assumptions": false,
+      "acknowledged_codes": [],
+      "bars_override": null,
+      "bar_patches": [],
+      "source_text": "DETALLE COLUMNA C1 - 250x250 mm | 4 barras longitudinales M001 Ø12 (sintetico) | Estribo M002 Ø8 @150 mm (sintetico)",
+      "confidence": "low"
+    },
+    {
+      "element_id": "V-1",
+      "element_type": "viga",
+      "status": "pending",
+      "reviewer_note": "",
+      "acknowledge_assumptions": false,
+      "acknowledged_codes": [],
+      "bars_override": null,
+      "bar_patches": [],
+      "source_text": "DETALLE VIGA V1 - 250x350 mm | 4 barras longitudinales M003 Ø12 | Estribo M004 Ø8 @150 mm (sintetico)",
+      "confidence": "low"
+    },
+    {
+      "element_id": "Z-1",
+      "element_type": "zapata",
+      "status": "pending",
+      "reviewer_note": "",
+      "acknowledge_assumptions": false,
+      "acknowledged_codes": [],
+      "bars_override": null,
+      "bar_patches": [],
+      "source_text": "ZAPATA Z1 - 1200x1200x300 mm (ilustrativa) | Parrilla inferior M005 Ø12 - 9 barras por direccion",
+      "confidence": "low"
+    }
+  ],
+  "notes": "Edite status: pending | accepted | rejected | corrected. Si accepted y hay supuestos, ponga acknowledge_assumptions=true. corrected exige bars_override o bar_patches reales."
+}

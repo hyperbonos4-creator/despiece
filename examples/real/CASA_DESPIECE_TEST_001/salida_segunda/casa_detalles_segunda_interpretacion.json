@@ -1,0 +1,236 @@
+{
+  "project_name": "CASA detalles segunda",
+  "proposals": [
+    {
+      "element_id": "C-1",
+      "element_type": "columna",
+      "level": "",
+      "source_text": "DETALLE COLUMNA C1 - 250x250 mm | 4 barras longitudinales M001 Ø12 (sintetico) | Estribo M002 Ø8 @150 mm (sintetico)",
+      "source_refs": [
+        "TEXT-6",
+        "TEXT-7",
+        "TEXT-8"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "height_suggested_2.8"
+      ],
+      "warnings": [
+        {
+          "code": "assumed_height",
+          "message": "No se encontró H=; se sugiere altura 2.8 m. Confirmar. No se crea una barra con esa altura.",
+          "field": "height_m"
+        },
+        {
+          "code": "missing_length",
+          "message": "Hay longitudinales en el texto, pero no hay altura medida; no se crea la barra.",
+          "field": "height_m"
+        },
+        {
+          "code": "needs_review",
+          "message": "Hay estribos en el texto, pero falta la altura o la sección medida; no se genera el estribo.",
+          "field": "stirrups"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": 0.25,
+        "depth_m": 0.25,
+        "height_m": null,
+        "suggested_width_m": null,
+        "suggested_depth_m": null,
+        "suggested_height_m": 2.8,
+        "stirrup_spacing_m": 0.15,
+        "needs_review": true,
+        "source_handles": [
+          "3A",
+          "3B",
+          "3C"
+        ],
+        "recognized": [
+          {
+            "mark": "M001",
+            "quantity": 4,
+            "diameter_code": "12mm",
+            "role": "longitudinal",
+            "spacing_m": null,
+            "per_direction": false,
+            "source_text": "4 barras longitudinales M001 Ø12"
+          },
+          {
+            "mark": "M002",
+            "quantity": null,
+            "diameter_code": "8mm",
+            "role": "estribo",
+            "spacing_m": 0.15,
+            "per_direction": false,
+            "source_text": "Estribo M002 Ø8 @150 mm"
+          }
+        ],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "V-1",
+      "element_type": "viga",
+      "level": "",
+      "source_text": "DETALLE VIGA V1 - 250x350 mm | 4 barras longitudinales M003 Ø12 | Estribo M004 Ø8 @150 mm (sintetico)",
+      "source_refs": [
+        "TEXT-15",
+        "TEXT-16",
+        "TEXT-17"
+      ],
+      "confidence": "low",
+      "assumptions": [],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+          "field": "length_m"
+        },
+        {
+          "code": "ambiguous_text",
+          "message": "Barras sin etiqueta inf/sup; se asignan por orden (1ª inferior, 2ª superior).",
+          "field": "bars"
+        },
+        {
+          "code": "needs_review",
+          "message": "Hay estribos en el texto pero falta longitud para calcular cantidad.",
+          "field": "stirrups"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "width_m": 0.25,
+        "height_m": 0.35,
+        "suggested_width_m": null,
+        "suggested_height_m": null,
+        "length_m": null,
+        "stirrup_spacing_m": 0.15,
+        "needs_review": true,
+        "source_handles": [
+          "43",
+          "44",
+          "45"
+        ],
+        "recognized": [
+          {
+            "mark": "M003",
+            "quantity": 4,
+            "diameter_code": "12mm",
+            "role": "longitudinal",
+            "spacing_m": null,
+            "per_direction": false,
+            "source_text": "4 barras longitudinales M003 Ø12"
+          },
+          {
+            "mark": "M004",
+            "quantity": null,
+            "diameter_code": "8mm",
+            "role": "estribo",
+            "spacing_m": 0.15,
+            "per_direction": false,
+            "source_text": "Estribo M004 Ø8 @150 mm"
+          }
+        ],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    },
+    {
+      "element_id": "Z-1",
+      "element_type": "zapata",
+      "level": "",
+      "source_text": "ZAPATA Z1 - 1200x1200x300 mm (ilustrativa) | Parrilla inferior M005 Ø12 - 9 barras por direccion",
+      "source_refs": [
+        "TEXT-35",
+        "TEXT-36"
+      ],
+      "confidence": "low",
+      "assumptions": [],
+      "warnings": [
+        {
+          "code": "missing_length",
+          "message": "Parrilla M005: 9 barras por dirección, diámetro 12mm. El texto no trae la longitud de corte; no se crea la barra.",
+          "field": "bars"
+        },
+        {
+          "code": "needs_review",
+          "message": "No se detectó refuerzo en la anotación de zapata.",
+          "field": "bars"
+        }
+      ],
+      "bars": [],
+      "metadata": {
+        "a_m": 1.2,
+        "b_m": 1.2,
+        "suggested_a_m": null,
+        "suggested_b_m": null,
+        "thickness_m": 0.3,
+        "both_ways": true,
+        "needs_review": true,
+        "source_handles": [
+          "57",
+          "58"
+        ],
+        "recognized": [
+          {
+            "mark": "M005",
+            "quantity": 9,
+            "diameter_code": "12mm",
+            "role": "inferior",
+            "spacing_m": null,
+            "per_direction": true,
+            "source_text": "Parrilla inferior M005 Ø12 - 9 barras por direccion"
+          }
+        ],
+        "length_source": "missing",
+        "length_link": "none",
+        "link_evidence": "",
+        "linked_entity": "",
+        "unit_original": "mm",
+        "unit_factor_to_mm": 1.0,
+        "unit_source": "$INSUNITS",
+        "unit_reliable": true,
+        "candidate_count": 0,
+        "candidate_length_m": null,
+        "candidate_distance_mm": null,
+        "candidate_entities": "",
+        "candidate_layers": "",
+        "claimed_by": "",
+        "candidate_overlap": false
+      }
+    }
+  ],
+  "unmatched_texts": [
+    "MODELO SINTETICO PARA VALIDACION DE SOFTWARE - NO FABRICAR"
+  ],
+  "notes": "Interpretación asistida (vigas/columnas/losas/zapatas) a partir de textos CAD. Requiere revisión del ingeniero. Unidad original: mm; factor a mm: 1; origen: $INSUNITS; fiable: sí."
+}

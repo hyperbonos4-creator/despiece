@@ -1,0 +1,62 @@
+[
+  {
+    "id": "UT-01",
+    "scenario": "Geometria equivalente declarada en mm",
+    "input": "test_units_mm.dxf",
+    "expected": "length_mm=5800; needs_review=false si no hay otra ambiguedad"
+  },
+  {
+    "id": "UT-02",
+    "scenario": "Geometria equivalente declarada en cm",
+    "input": "test_units_cm.dxf",
+    "expected": "length_mm=5800; needs_review=false si no hay otra ambiguedad"
+  },
+  {
+    "id": "UT-03",
+    "scenario": "Geometria equivalente declarada en m",
+    "input": "test_units_m.dxf",
+    "expected": "length_mm=5800; needs_review=false si no hay otra ambiguedad"
+  },
+  {
+    "id": "UT-04",
+    "scenario": "Geometria equivalente declarada en pulgadas",
+    "input": "test_units_in.dxf",
+    "expected": "length_mm=5800 dentro de tolerancia"
+  },
+  {
+    "id": "UT-05",
+    "scenario": "Geometria numericamente 5.8 sin unidades",
+    "input": "test_units_sin_unidades.dxf",
+    "expected": "no inferir 5800 mm; no length_mm geométrico; needs_review=true"
+  },
+  {
+    "id": "AS-01",
+    "scenario": "Una única línea cercana sin líder ni contexto estructural",
+    "input": "fixture de asociación pendiente",
+    "expected": "candidata, no vínculo aprobado solo por proximidad"
+  },
+  {
+    "id": "AS-02",
+    "scenario": "Dos líneas cercanas a un texto",
+    "input": "fixture de asociación ambigua",
+    "expected": "ninguna longitud asignada; needs_review=true"
+  },
+  {
+    "id": "AS-03",
+    "scenario": "Líder conectado a una geometría",
+    "input": "fixture con líder",
+    "expected": "vínculo respaldado por entidad líder y trazabilidad"
+  },
+  {
+    "id": "TR-01",
+    "scenario": "Cartilla de verdad-terreno",
+    "input": "cartilla_maestra.xlsx",
+    "expected": "7 marcas y 106 elementos con asociaciones de cantidades coherentes"
+  },
+  {
+    "id": "TR-02",
+    "scenario": "Preservación de cartilla aprobada",
+    "input": "fixture approved + sello",
+    "expected": "estado y sello idénticos tras lectura/interpretación"
+  }
+]

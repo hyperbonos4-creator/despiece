@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+}
+.cut-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--pane);
+  border-bottom: 1px solid var(--line-strong);
+}
+.brand { font-weight: 600; color: var(--ink); text-decoration: none; }
+.cut-top nav { display: flex; gap: 0.4rem; }
+.cut-top a {
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+}
+.cut-top a.is-on { background: var(--ink); color: #fff; }
+.cut-banner {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  background: #f6d5d2;
+  color: #6d1a16;
+  border-bottom: 2px solid #9a2f28;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.cut-note, .cut-summary {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.78rem;
+  background: var(--pane);
+}
+.cut-summary { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; font-family: var(--mono); }
+.cut-summary strong { display: block; font-size: 0.95rem; }
+.cut-canvas {
+  padding: 0.6rem 0.8rem 1.2rem;
+  background: var(--surface);
+}
+.plan-svg { width: 100%; height: auto; display: block; }

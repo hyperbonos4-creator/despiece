@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Despiece — plan de corte</title>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/corte.css?v=ws2" />
+</head>
+<body>
+  <header class="cut-top">
+    <a href="/" class="brand">Despiece</a>
+    <nav>
+      <a id="backToView" href="/view">Volver al plano</a>
+    </nav>
+  </header>
+  <p class="cut-banner" role="status">__BANNER__</p>
+  <p class="cut-note">Este gráfico lee el plan ya calculado. No vuelve a ejecutar el optimizador.</p>
+  <section class="cut-summary">__SUMMARY__</section>
+  <section class="cut-canvas">__SVG__</section>
+  <script>
+    const session = new URLSearchParams(location.search).get("session") || "";
+    if (session) {
+      document.getElementById("backToView").href =
+        `/view?session=${encodeURIComponent(session)}`;
+    }
+  </script>
+</body>
+</html>

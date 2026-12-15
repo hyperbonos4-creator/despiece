@@ -1,0 +1,1090 @@
+{
+  "source_path": "C:\\Users\\Hide\\Desktop\\despiece\\examples\\real\\CASA_DESPIECE_TEST_001\\02_ESTRUCTURA\\detalles_refuerzo_sinteticos_mm.dxf",
+  "source_format": "dxf",
+  "imported_at": "2026-12-13T20:06:15.847212Z",
+  "units_hint": "mm",
+  "unit_scale": {
+    "original_unit": "mm",
+    "factor_to_mm": 1.0,
+    "source": "$INSUNITS",
+    "reliable": true,
+    "insunits": 4
+  },
+  "layers": [
+    {
+      "name": "0",
+      "on": true,
+      "color": 7,
+      "entity_count": 0
+    },
+    {
+      "name": "Defpoints",
+      "on": true,
+      "color": 7,
+      "entity_count": 0
+    },
+    {
+      "name": "D-CONCRETO",
+      "on": true,
+      "color": 8,
+      "entity_count": 3
+    },
+    {
+      "name": "D-ACERO",
+      "on": true,
+      "color": 1,
+      "entity_count": 26
+    },
+    {
+      "name": "D-COTAS",
+      "on": true,
+      "color": 6,
+      "entity_count": 0
+    },
+    {
+      "name": "D-TEXTO",
+      "on": true,
+      "color": 7,
+      "entity_count": 8
+    },
+    {
+      "name": "D-AVISO",
+      "on": true,
+      "color": 30,
+      "entity_count": 1
+    }
+  ],
+  "entities": [
+    {
+      "id": "LWPOLYLINE-0",
+      "kind": "polyline",
+      "layer": "D-CONCRETO",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          250.0,
+          0.0,
+          0.0
+        ],
+        [
+          250.0,
+          250.0,
+          0.0
+        ],
+        [
+          0.0,
+          250.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "closed": true
+      }
+    },
+    {
+      "id": "LWPOLYLINE-1",
+      "kind": "polyline",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          40.0,
+          40.0,
+          0.0
+        ],
+        [
+          210.0,
+          40.0,
+          0.0
+        ],
+        [
+          210.0,
+          210.0,
+          0.0
+        ],
+        [
+          40.0,
+          210.0,
+          0.0
+        ],
+        [
+          40.0,
+          40.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "closed": true
+      }
+    },
+    {
+      "id": "CIRCLE-2",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          60.0,
+          60.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-3",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          190.0,
+          60.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-4",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          60.0,
+          190.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-5",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          190.0,
+          190.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "TEXT-6",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          340.0,
+          0.0
+        ]
+      ],
+      "text": "DETALLE COLUMNA C1 - 250x250 mm",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-7",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "4 barras longitudinales M001 Ø12 (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-8",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          -190.0,
+          0.0
+        ]
+      ],
+      "text": "Estribo M002 Ø8 @150 mm (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-9",
+      "kind": "polyline",
+      "layer": "D-CONCRETO",
+      "points": [
+        [
+          1000.0,
+          0.0,
+          0.0
+        ],
+        [
+          1350.0,
+          0.0,
+          0.0
+        ],
+        [
+          1350.0,
+          250.0,
+          0.0
+        ],
+        [
+          1000.0,
+          250.0,
+          0.0
+        ],
+        [
+          1000.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "closed": true
+      }
+    },
+    {
+      "id": "LWPOLYLINE-10",
+      "kind": "polyline",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          1040.0,
+          40.0,
+          0.0
+        ],
+        [
+          1310.0,
+          40.0,
+          0.0
+        ],
+        [
+          1310.0,
+          210.0,
+          0.0
+        ],
+        [
+          1040.0,
+          210.0,
+          0.0
+        ],
+        [
+          1040.0,
+          40.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "closed": true
+      }
+    },
+    {
+      "id": "CIRCLE-11",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          1060.0,
+          60.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-12",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          1290.0,
+          60.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-13",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          1060.0,
+          190.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "CIRCLE-14",
+      "kind": "circle",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          1290.0,
+          190.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "CIRCLE",
+        "radius": 8.0,
+        "radius_mm": 8.0
+      }
+    },
+    {
+      "id": "TEXT-15",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          340.0,
+          0.0
+        ]
+      ],
+      "text": "DETALLE VIGA V1 - 250x350 mm",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-16",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "4 barras longitudinales M003 Ø12",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-17",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          -190.0,
+          0.0
+        ]
+      ],
+      "text": "Estribo M004 Ø8 @150 mm (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "LWPOLYLINE-18",
+      "kind": "polyline",
+      "layer": "D-CONCRETO",
+      "points": [
+        [
+          2000.0,
+          0.0,
+          0.0
+        ],
+        [
+          3200.0,
+          0.0,
+          0.0
+        ],
+        [
+          3200.0,
+          1200.0,
+          0.0
+        ],
+        [
+          2000.0,
+          1200.0,
+          0.0
+        ],
+        [
+          2000.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LWPOLYLINE",
+        "closed": true
+      }
+    },
+    {
+      "id": "LINE-19",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2060.0,
+          40.0,
+          0.0
+        ],
+        [
+          2060.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-20",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2200.0,
+          40.0,
+          0.0
+        ],
+        [
+          2200.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-21",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2340.0,
+          40.0,
+          0.0
+        ],
+        [
+          2340.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-22",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2480.0,
+          40.0,
+          0.0
+        ],
+        [
+          2480.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-23",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2620.0,
+          40.0,
+          0.0
+        ],
+        [
+          2620.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-24",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2760.0,
+          40.0,
+          0.0
+        ],
+        [
+          2760.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-25",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2900.0,
+          40.0,
+          0.0
+        ],
+        [
+          2900.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-26",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          3040.0,
+          40.0,
+          0.0
+        ],
+        [
+          3040.0,
+          1160.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-27",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          60.0,
+          0.0
+        ],
+        [
+          3160.0,
+          60.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-28",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          200.0,
+          0.0
+        ],
+        [
+          3160.0,
+          200.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-29",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          340.0,
+          0.0
+        ],
+        [
+          3160.0,
+          340.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-30",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          480.0,
+          0.0
+        ],
+        [
+          3160.0,
+          480.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-31",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          620.0,
+          0.0
+        ],
+        [
+          3160.0,
+          620.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-32",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          760.0,
+          0.0
+        ],
+        [
+          3160.0,
+          760.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-33",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          900.0,
+          0.0
+        ],
+        [
+          3160.0,
+          900.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "LINE-34",
+      "kind": "line",
+      "layer": "D-ACERO",
+      "points": [
+        [
+          2040.0,
+          1040.0,
+          0.0
+        ],
+        [
+          3160.0,
+          1040.0,
+          0.0
+        ]
+      ],
+      "text": null,
+      "attributes": {
+        "dxftype": "LINE",
+        "length": 1120.0,
+        "length_mm": 1120.0
+      }
+    },
+    {
+      "id": "TEXT-35",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          2000.0,
+          1360.0,
+          0.0
+        ]
+      ],
+      "text": "ZAPATA Z1 - 1200x1200x300 mm (ilustrativa)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-36",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          2000.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "Parrilla inferior M005 Ø12 - 9 barras por direccion",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-37",
+      "kind": "text",
+      "layer": "D-AVISO",
+      "points": [
+        [
+          0.0,
+          1900.0,
+          0.0
+        ]
+      ],
+      "text": "MODELO SINTETICO PARA VALIDACION DE SOFTWARE - NO FABRICAR",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 70.0,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "TEXT-6",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          340.0,
+          0.0
+        ]
+      ],
+      "text": "DETALLE COLUMNA C1 - 250x250 mm",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-7",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "4 barras longitudinales M001 Ø12 (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-8",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          0.0,
+          -190.0,
+          0.0
+        ]
+      ],
+      "text": "Estribo M002 Ø8 @150 mm (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-15",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          340.0,
+          0.0
+        ]
+      ],
+      "text": "DETALLE VIGA V1 - 250x350 mm",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-16",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "4 barras longitudinales M003 Ø12",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-17",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          1000.0,
+          -190.0,
+          0.0
+        ]
+      ],
+      "text": "Estribo M004 Ø8 @150 mm (sintetico)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-35",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          2000.0,
+          1360.0,
+          0.0
+        ]
+      ],
+      "text": "ZAPATA Z1 - 1200x1200x300 mm (ilustrativa)",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 55.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-36",
+      "kind": "text",
+      "layer": "D-TEXTO",
+      "points": [
+        [
+          2000.0,
+          -140.0,
+          0.0
+        ]
+      ],
+      "text": "Parrilla inferior M005 Ø12 - 9 barras por direccion",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 35.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "TEXT-37",
+      "kind": "text",
+      "layer": "D-AVISO",
+      "points": [
+        [
+          0.0,
+          1900.0,
+          0.0
+        ]
+      ],
+      "text": "MODELO SINTETICO PARA VALIDACION DE SOFTWARE - NO FABRICAR",
+      "attributes": {
+        "dxftype": "TEXT",
+        "height": 70.0,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "dimensions": [],
+  "stats": {
+    "polyline": 5,
+    "circle": 8,
+    "text": 9,
+    "line": 16
+  },
+  "xrefs": []
+}
