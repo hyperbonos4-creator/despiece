@@ -412,3 +412,136 @@ def test_import_bbs_dwg_without_oda_does_not_traceback(tmp_path: Path):
     assert "Traceback" not in output
     assert "typer.exceptions.Exit" not in output
     assert output.strip()
+
+
+def _resolved_casa(project_name: str):
+    schedule = schedule_from_rows(
+        load_bbs_rows(CASA_JSON),
+        project_name=project_name,
+        project_code="CASA",
+    )
+    for mark in ("M002", "M004"):
+        accept_cut_length(
+            schedule,
+            mark,
+            reviewer=REVIEWER,
+            reason="Acepto la longitud de corte de esta cartilla",
+        )
+    return schedule
+
+
+def test_resolution_does_not_travel_to_another_schedule():
+    original = _resolved_casa("CASA")
+    other = schedule_from_rows(
+        load_bbs_rows(CASA_JSON),
+        project_name="OTRO PROYECTO DISTINTO",
+        project_code="CASA",
+    )
+    other.geometry_resolutions = list(original.geometry_resolutions)
+    report = verify_schedule(other, acknowledge_warnings=True)
+    with pytest.raises(ReviewValidationError, match="GEOMETRY_REVIEW_REQUIRED"):
+        mark_schedule_approved(other, reviewed_by=REVIEWER, verification=report)
+    same = schedule_from_rows(
+        load_bbs_rows(CASA_JSON), project_name="CASA", project_code="CASA"
+    )
+    same.geometry_resolutions = list(original.geometry_resolutions)
+    again = verify_schedule(same, acknowledge_warnings=True)
+    with pytest.raises(ReviewValidationError, match="GEOMETRY_REVIEW_REQUIRED"):
+        mark_schedule_approved(same, reviewed_by=REVIEWER, verification=again)
+
+
+def test_copied_resolution_blocked_on_cli_web_and_plan(tmp_path, monkeypatch):
+    original = _resolved_casa("CASA")
+    other = schedule_from_rows(
+        load_bbs_rows(CASA_JSON),
+        project_name="OTRO PROYECTO DISTINTO",
+        project_code="CASA",
+    )
+    other.geometry_resolutions = list(original.geometry_resolutions)
+    path = export_schedule_json(other, tmp_path / "otro.json")
+    cli = RUNNER.invoke(
+        cli_app,
+        [
+            "aprobar-bbs",
+            str(path),
+            "--by",
+            REVIEWER,
+            "--acknowledge-warnings",
+            "-o",
+            str(tmp_path / "no"),
+        ],
+    )
+    assert cli.exit_code != 0
+    assert "Traceback" not in cli.output
+    assert "GEOMETRY_REVIEW_REQUIRED" in cli.output
+    assert RUNNER.invoke(
+        cli_app, ["plan-corte", str(path), "-o", str(tmp_path / "plan")]
+    ).exit_code != 0
+
+    import despiece.web.app as web
+    import despiece.web.session_store as store_mod
+
+    monkeypatch.setattr(store_mod, "ROOT", tmp_path / "ws")
+    monkeypatch.setattr(web, "store", store_mod.SessionStore())
+    session = web.store.create(project_name="otro", source_filename="otro.json")
+    session.schedule = other
+    web.store.save(session)
+    client = TestClient(web.app)
+    refused = client.post(
+        f"/api/sessions/{session.id}/approve-bbs",
+        data={"reviewed_by": REVIEWER, "acknowledge_warnings": "true"},
+    )
+    assert refused.status_code == 400
+    assert "GEOMETRY_REVIEW_REQUIRED" in refused.text
+    assert client.post(f"/api/sessions/{session.id}/plan-corte").status_code == 409
+
+
+def test_source_weight_edit_breaks_provenance_binding():
+    schedule = schedule_from_rows(
+        load_bbs_rows(CASA_JSON), project_name="CASA", project_code="CASA"
+    )
+    for mark in ("M002", "M004"):
+        accept_cut_length(
+            schedule,
+            mark,
+            reviewer=REVIEWER,
+            reason="Acepto la longitud de corte de esta cartilla",
+        )
+    schedule.source_file_weight_kg = round(float(schedule.total_weight_kg), 6)
+    schedule.building = "nave-b"
+    schedule.marks[0].cad_handles = ["H-EXTRA"]
+    schedule.marks[0].source_refs = ["origen-extra"]
+    report = verify_schedule(schedule, acknowledge_warnings=True)
+    with pytest.raises(ReviewValidationError, match="PROVENANCE_TAMPERED"):
+        mark_schedule_approved(schedule, reviewed_by=REVIEWER, verification=report)
+
+
+def test_source_weight_edit_blocked_on_cli(tmp_path: Path):
+    schedule = schedule_from_rows(
+        load_bbs_rows(CASA_JSON), project_name="CASA", project_code="CASA"
+    )
+    for mark in ("M002", "M004"):
+        accept_cut_length(
+            schedule,
+            mark,
+            reviewer=REVIEWER,
+            reason="Acepto la longitud de corte de esta cartilla",
+        )
+    schedule.source_file_weight_kg = round(float(schedule.total_weight_kg), 6)
+    schedule.building = "nave-b"
+    path = export_schedule_json(schedule, tmp_path / "peso.json")
+    cli = RUNNER.invoke(
+        cli_app,
+        [
+            "aprobar-bbs",
+            str(path),
+            "--by",
+            REVIEWER,
+            "--acknowledge-warnings",
+            "-o",
+            str(tmp_path / "no"),
+        ],
+    )
+    assert cli.exit_code != 0
+    assert "PROVENANCE_TAMPERED" in cli.output
+    assert "Traceback" not in cli.output

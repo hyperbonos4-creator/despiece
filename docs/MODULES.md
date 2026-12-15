@@ -92,8 +92,8 @@ Contrato de cada unidad: **función**, **entradas**, **salidas**, **dependencias
 - `weight_reconciliation()`, huellas de aprobación:
   - `approval_content_hash`, `approval_verification_hash`
   - `approval_seal` (HMAC-SHA256). Sin manifiesto sigue `despiece.approval_seal.v2`. Con manifiesto, `despiece.approval_seal.v3`
-  - `origin_type` y `provenance`: registro firmado de procedencia, fuera de las notas
-  - `geometry_resolutions`: aceptación explícita de una longitud de corte ya escrita
+  - `origin_type` y `provenance`: registro firmado de procedencia, fuera de las notas; la huella ata peso de origen, handles y referencias
+  - `geometry_resolutions`: aceptación de una longitud de corte ya escrita, firmada contra la cartilla de origen
   - `reconciliation_manifest`, `approval_seal_schema`
   - `reviewed_by`, `approved_at`, `approval_engine_version`
 - **Estados de cartilla (`status` string):** `draft` \| `reviewed` \| `approved` \| `sent` — **distinto** del estado de verificación.

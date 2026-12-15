@@ -34,11 +34,24 @@ def _norm_legs_mm(legs: dict[str, Any] | None) -> dict[str, float]:
     return dict(sorted(found.items()))
 
 
+def _opt_kg(value: Any) -> float | None:
+    if value is None:
+        return None
+    return round(float(value), 6)
+
+
+def _locations(points: Any) -> list[list[float]]:
+    found = []
+    for pair in points or []:
+        found.append([round(float(pair[0]), 6), round(float(pair[1]), 6)])
+    return found
+
+
 def schedule_content_binding(schedule: Any) -> str:
     """Huella de la cartilla a la que pertenece el registro.
 
-    No incluye notas ni tramos: un traslado del registro a otro archivo
-    deja de coincidir, y un ajuste de tramos no reescribe el origen.
+    Incluye el peso de origen y la traza (handles, referencias, edificio).
+    No incluye notas ni tramos: resolver una figura 51 no reescribe el origen.
     """
     rows = []
     for mark in schedule.marks:
@@ -50,13 +63,26 @@ def schedule_content_binding(schedule: Any) -> str:
                 "cut_length_m": round(float(mark.cut_length_m), 6),
                 "quantity": int(mark.quantity),
                 "elements": sorted(mark.element_ids or []),
+                "declared_weight_kg": _opt_kg(mark.declared_weight_kg),
+                "cad_handles": list(mark.cad_handles or []),
+                "source_refs": list(mark.source_refs or []),
+                "locations_xy": _locations(mark.locations_xy),
             }
         )
-    rows.sort(key=lambda row: (row["mark"], row["diameter"], row["cut_length_m"], row["quantity"]))
+    rows.sort(
+        key=lambda row: (
+            row["mark"],
+            row["diameter"],
+            row["cut_length_m"],
+            row["quantity"],
+        )
+    )
     raw = json.dumps(
         {
             "project_name": schedule.project_name or "",
             "project_code": schedule.project_code or "",
+            "building": schedule.building or "",
+            "source_file_weight_kg": _opt_kg(schedule.source_file_weight_kg),
             "marks": rows,
         },
         sort_keys=True,

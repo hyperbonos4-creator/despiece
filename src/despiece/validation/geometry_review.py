@@ -98,12 +98,21 @@ def _norm_legs(legs: dict[str, Any] | None) -> dict[str, float]:
     return dict(sorted(found.items()))
 
 
-def _resolution_payload(item: dict[str, Any]) -> dict[str, Any]:
+def _schedule_identity(schedule: Any) -> dict[str, str]:
+    """Identidad tomada de la cartilla, no del JSON de la resolución."""
+    provenance = schedule.provenance or {}
+    return {
+        "original_schedule_id": str(provenance.get("original_schedule_id") or ""),
+        "content_binding": str(provenance.get("content_binding") or ""),
+    }
+
+
+def _resolution_payload(item: dict[str, Any], schedule: Any) -> dict[str, Any]:
     try:
         cut = round(float(item.get("cut_length_m") or 0), 6)
     except (TypeError, ValueError):
         cut = 0.0
-    return {
+    payload = {
         "mark": str(item.get("mark") or ""),
         "action": str(item.get("action") or ""),
         "reviewer": str(item.get("reviewer") or ""),
@@ -113,15 +122,17 @@ def _resolution_payload(item: dict[str, Any]) -> dict[str, Any]:
         "legs_mm": _norm_legs(item.get("legs_mm") or {}),
         "cut_length_m": cut,
     }
+    payload.update(_schedule_identity(schedule))
+    return payload
 
 
-def sign_resolution(item: dict[str, Any]) -> str:
-    """HMAC de la resolución. Un registro escrito a mano no verifica."""
+def sign_resolution(item: dict[str, Any], schedule: Any) -> str:
+    """HMAC de la resolución para esta cartilla. No vale en otra."""
     from despiece.validation.approval_seal import require_approval_secret
 
     secret = require_approval_secret().encode("utf-8")
     raw = json.dumps(
-        _resolution_payload(item),
+        _resolution_payload(item, schedule),
         sort_keys=True,
         ensure_ascii=False,
         separators=(",", ":"),
@@ -129,12 +140,12 @@ def sign_resolution(item: dict[str, Any]) -> str:
     return hmac.new(secret, raw.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
-def _resolution_seal_ok(item: dict[str, Any]) -> bool:
+def _resolution_seal_ok(item: dict[str, Any], schedule: Any) -> bool:
     seal = str(item.get("seal") or "").strip().lower()
     if len(seal) != 64:
         return False
     try:
-        expected = sign_resolution(item)
+        expected = sign_resolution(item, schedule)
     except Exception:  # noqa: BLE001
         return False
     return hmac.compare_digest(seal, expected)
@@ -180,8 +191,8 @@ def mark_requires_resolution(schedule: Any, mark: Any) -> bool:
     return len(current["legs_mm"]) < 4
 
 
-def _resolution_matches(item: dict[str, Any], mark: Any) -> bool:
-    if not _accepted(item) or not _resolution_seal_ok(item):
+def _resolution_matches(item: dict[str, Any], mark: Any, schedule: Any) -> bool:
+    if not _accepted(item) or not _resolution_seal_ok(item, schedule):
         return False
     return _same_snapshot(item, figure_snapshot(mark))
 
@@ -193,7 +204,7 @@ def pending_geometry_marks(schedule: Any) -> list[str]:
         if not mark_requires_resolution(schedule, mark):
             continue
         item = resolved.get(mark.mark)
-        if item is None or not _resolution_matches(item, mark):
+        if item is None or not _resolution_matches(item, mark, schedule):
             pending.append(mark.mark)
     return pending
 
@@ -249,7 +260,7 @@ def accept_cut_length(
         "legs_mm": snapshot["legs_mm"],
         "cut_length_m": snapshot["cut_length_m"],
     }
-    record["seal"] = sign_resolution(record)
+    record["seal"] = sign_resolution(record, schedule)
     kept = [
         item
         for item in (schedule.geometry_resolutions or [])

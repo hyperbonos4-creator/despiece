@@ -132,7 +132,7 @@ No añadir la herramienta a `pyproject.toml` / runtime.
 - [x] Suite Windows 147 passed (referencia del cierre UX 1d)
 
 **Congelado:** no modificar anchos sticky salvo regresión real.  
-La suite posterior a ese cierre está en **377 passed** (cámara, Fase 3, visor, estación de trabajo, unidades CAD, asociación geométrica, interpretación de la casa, integridad técnica de la conciliación y procedencia firmada). Eso no reabre los anchos.
+La suite posterior a ese cierre está en **381 passed** (cámara, Fase 3, visor, estación de trabajo, unidades CAD, asociación geométrica, interpretación de la casa, integridad técnica de la conciliación y procedencia firmada). Eso no reabre los anchos.
 
 ### Controles de la estación en `/view` (sin tocar los anchos sticky)
 

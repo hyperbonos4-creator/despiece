@@ -2,7 +2,7 @@
 
 Master estaba en `fdf3850`, el mismo árbol que el snapshot auditado (solo cambian los finales de línea). No había un H4 previo que rehacer. La verdad-terreno y las cartillas históricas no se modificaron.
 
-La suite pasa de 312 a **377 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
+La suite pasa de 312 a **381 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
 
 | # | Defecto | Causa | Corrección | Prueba |
 |---|---|---|---|---|
@@ -39,6 +39,11 @@ La prueba que construía un sello v2 con `build_schedule` sin procedencia (`test
 1. El HMAC de procedencia ahora incluye `content_binding` (marca, diámetro, figura, corte, cantidad y elementos; no las notas ni los tramos) y `geometry_baseline` (foto de cada figura 51 al crear la cartilla). Copiar el registro de un BBS válido sobre una cartilla derivada no verifica: la huella no es la de esas marcas. Vaciar el manifiesto no salta la conciliación si el origen firmado sigue siendo derivado. No hace falta un registro fuera del JSON: `aprobar-bbs` recibe un solo archivo, y la atadura viaja dentro de la firma. La sesión puede volver a firmar al guardar el id, pero no cambia el origen ni la foto de los tramos.
 2. Añadir C y D a una figura 51 después de importarla no la vuelve completa. Si los tramos no son los de la foto de origen, hace falta resolución. Los tramos que ya traía la cartilla, si eran los cuatro, no se vuelven a pedir.
 3. Cada resolución lleva HMAC con la clave de aprobación. Un registro escrito a mano, aunque copie figura, tramos y corte, no verifica. Solo `resolver-geometria` y `POST /resolve-geometry` lo firman.
+
+## Cuarta pasada
+
+1. La resolución de geometría firma también `original_schedule_id` y `content_binding` de la cartilla en la que se creó. Copiarla a otro proyecto, o a una segunda importación del mismo archivo, no verifica.
+2. La huella de procedencia incluye edificio, peso de archivo, peso declarado por marca, handles CAD, referencias de origen y ubicaciones. Cambiar el peso de origen ya no deja sellar, aunque el aviso de peso se reconozca. `resolver-geometria` no toca esos campos, así que la resolución sigue valiendo en la misma cartilla.
 
 ## Pendiente
 
