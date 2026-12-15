@@ -367,6 +367,8 @@ def schedule_content_hash(schedule: Schedule) -> str:
         payload["provenance"] = schedule.provenance or {}
     if schedule.geometry_resolutions:
         payload["geometry_resolutions"] = list(schedule.geometry_resolutions)
+    if schedule.geometry_corrections:
+        payload["geometry_corrections"] = list(schedule.geometry_corrections)
     if schedule.reconciliation_manifest:
         payload["reconciliation_manifest"] = schedule.reconciliation_manifest
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)

@@ -183,7 +183,9 @@ async def create_session(
         raise HTTPException(400, f"No se pudo interpretar el plano: {exc}") from exc
 
     try:
-        schedule = schedule_from_interpretation(result, prepared_by="despiece-web")
+        schedule = schedule_from_interpretation(
+            result, prepared_by="despiece-web", source_file=str(dest)
+        )
         from despiece.validation.origin import stamp_session
 
         stamp_session(schedule, session.id)
@@ -246,7 +248,12 @@ async def import_bbs_session(
     dest.write_bytes(await file.read())
     try:
         rows = load_bbs_rows(dest)
-        schedule = schedule_from_rows(rows, project_name=name, project_code=Path(filename).stem)
+        schedule = schedule_from_rows(
+            rows,
+            project_name=name,
+            project_code=Path(filename).stem,
+            source_file=dest,
+        )
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     from despiece.validation.origin import stamp_session
@@ -266,9 +273,18 @@ async def import_bbs_session(
 
 
 class GeometryResolutionPayload(BaseModel):
-    mark: str
+    mark: str = ""
+    row_id: str = ""
     reviewer: str
     reason: str
+
+
+class GeometryCorrectionPayload(BaseModel):
+    mark: str = ""
+    row_id: str = ""
+    reviewer: str
+    reason: str
+    evidence: str
 
 
 @app.post("/api/sessions/{session_id}/resolve-geometry")
@@ -291,6 +307,39 @@ def resolve_geometry(session_id: str, payload: GeometryResolutionPayload) -> dic
             payload.mark,
             reviewer=payload.reviewer,
             reason=payload.reason,
+            row_id=payload.row_id,
+        )
+    except ReviewValidationError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    json_path = export_schedule_json(schedule, session.dir() / "propuesta.json")
+    session.files["propuesta_json"] = str(json_path)
+    session.schedule = schedule
+    store.save(session)
+    return _session_payload(session)
+
+
+@app.post("/api/sessions/{session_id}/correct-geometry")
+def correct_geometry_session(session_id: str, payload: GeometryCorrectionPayload) -> dict:
+    """Registra una corrección geométrica. No reescribe la foto importada."""
+    from despiece.validation.geometry_review import correct_geometry
+
+    try:
+        session = store.load(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Sesión no encontrada") from exc
+    schedule = session.schedule
+    if schedule is None:
+        raise HTTPException(400, "La sesión no tiene cartilla.")
+    if session.approved_schedule is not None:
+        raise HTTPException(400, "La cartilla aprobada no se modifica. Abra un borrador.")
+    try:
+        correct_geometry(
+            schedule,
+            payload.mark,
+            reviewer=payload.reviewer,
+            reason=payload.reason,
+            evidence=payload.evidence,
+            row_id=payload.row_id,
         )
     except ReviewValidationError as exc:
         raise HTTPException(400, str(exc)) from exc
@@ -549,6 +598,7 @@ def apply_session_review(
         approved,
         prepared_by=reviewer,
         status="draft",
+        source_file=session.drawing_path or None,
     )
     from despiece.validation.origin import stamp_session
 

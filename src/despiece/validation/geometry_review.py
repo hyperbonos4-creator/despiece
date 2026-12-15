@@ -30,9 +30,11 @@ def _resolutions(schedule: Any) -> dict[str, dict[str, Any]]:
     for item in schedule.geometry_resolutions or []:
         if not isinstance(item, dict):
             continue
+        row_id = str(item.get("row_id") or "").strip()
         mark = str(item.get("mark") or "").strip()
-        if mark:
-            found[mark] = item
+        key = row_id or mark
+        if key:
+            found[key] = item
     return found
 
 
@@ -61,13 +63,18 @@ def _positive_legs(mark: Any) -> dict[str, float]:
     return found
 
 
-def figure_snapshot(mark: Any) -> dict[str, Any]:
-    """Huella de la figura real. No usa las notas."""
-    legs = {key: round(value * 1000.0, 3) for key, value in sorted(_positive_legs(mark).items())}
+def figure_snapshot(mark: Any, index: int) -> dict[str, Any]:
+    """Geometría canónica de la fila. No usa las notas."""
+    from despiece.models.reconciliation import canonical_mark_record, geometry_part
+
+    row = canonical_mark_record(mark, index)
+    part = geometry_part(row)
     return {
-        "figure": _figure_code(mark),
-        "legs_mm": legs,
-        "cut_length_m": round(float(mark.cut_length_m), 6),
+        "row_id": row["row_id"],
+        "mark": row["mark"],
+        "figure": part["geometry"]["figure"],
+        "cut_length_m": part["cut_length_m"],
+        "geometry": part["geometry"],
     }
 
 
@@ -87,17 +94,6 @@ def mark_geometry_incomplete(mark: Any) -> bool:
     return len(_positive_legs(mark)) < 4
 
 
-def _norm_legs(legs: dict[str, Any] | None) -> dict[str, float]:
-    found: dict[str, float] = {}
-    for key, value in (legs or {}).items():
-        try:
-            number = float(value)
-        except (TypeError, ValueError):
-            continue
-        found[str(key)] = round(number, 3)
-    return dict(sorted(found.items()))
-
-
 def _schedule_identity(schedule: Any) -> dict[str, str]:
     """Identidad tomada de la cartilla, no del JSON de la resolución."""
     provenance = schedule.provenance or {}
@@ -107,20 +103,29 @@ def _schedule_identity(schedule: Any) -> dict[str, str]:
     }
 
 
+def _geometry_from_item(item: dict[str, Any]) -> dict[str, Any]:
+    from despiece.models.reconciliation import geometry_part
+
+    return geometry_part(
+        {
+            "cut_length_m": item.get("cut_length_m"),
+            "geometry": item.get("geometry") or {},
+        }
+    )
+
+
 def _resolution_payload(item: dict[str, Any], schedule: Any) -> dict[str, Any]:
-    try:
-        cut = round(float(item.get("cut_length_m") or 0), 6)
-    except (TypeError, ValueError):
-        cut = 0.0
+    part = _geometry_from_item(item)
     payload = {
+        "row_id": str(item.get("row_id") or ""),
         "mark": str(item.get("mark") or ""),
         "action": str(item.get("action") or ""),
         "reviewer": str(item.get("reviewer") or ""),
         "reason": str(item.get("reason") or ""),
         "timestamp": str(item.get("timestamp") or ""),
-        "figure": str(item.get("figure") or ""),
-        "legs_mm": _norm_legs(item.get("legs_mm") or {}),
-        "cut_length_m": cut,
+        "figure": str(item.get("figure") or part["geometry"].get("figure") or ""),
+        "cut_length_m": part["cut_length_m"],
+        "geometry": part["geometry"],
     }
     payload.update(_schedule_identity(schedule))
     return payload
@@ -152,30 +157,34 @@ def _resolution_seal_ok(item: dict[str, Any], schedule: Any) -> bool:
 
 
 def _same_snapshot(recorded: dict[str, Any], current: dict[str, Any]) -> bool:
-    if str(recorded.get("figure") or "") != current["figure"]:
+    if str(recorded.get("row_id") or "") != str(current.get("row_id") or ""):
         return False
-    if _norm_legs(recorded.get("legs_mm") or {}) != current["legs_mm"]:
+    if str(recorded.get("figure") or "") != str(current.get("figure") or ""):
         return False
-    try:
-        cut = float(recorded.get("cut_length_m"))
-    except (TypeError, ValueError):
-        return False
-    return abs(cut - current["cut_length_m"]) <= 1e-6
+    return _geometry_from_item(recorded) == _geometry_from_item(current)
 
 
-def _baseline_for(schedule: Any, mark_name: str) -> dict[str, Any] | None:
-    rows = (schedule.provenance or {}).get("geometry_baseline") or []
-    for item in rows:
-        if isinstance(item, dict) and str(item.get("mark") or "") == mark_name:
-            return item
+def _imported_row(schedule: Any, row_id: str) -> dict[str, Any] | None:
+    from despiece.models.reconciliation import normalize_schedule_document
+
+    document = (schedule.provenance or {}).get("imported_document")
+    if not isinstance(document, dict):
+        return None
+    for row in normalize_schedule_document(document)["marks"]:
+        if row["row_id"] == row_id:
+            return row
     return None
 
 
-def mark_requires_resolution(schedule: Any, mark: Any) -> bool:
-    """Hace falta resolución si la figura 51 nació incompleta o los tramos cambiaron.
+def _positive_leg_count(mark: Any) -> int:
+    return len(_positive_legs(mark))
 
-    Los tramos que ya traía la cartilla al importarla no se piden de nuevo.
-    Añadir C o D después no convierte la figura en aprobable por sí solo.
+
+def mark_requires_resolution(schedule: Any, mark: Any) -> bool:
+    """Hace falta resolución si la figura 51 nació incompleta o su geometría cambió.
+
+    El criterio es la geometría canónica, no un texto de las notas.
+    Añadir tramos o cambiar un gancho no convierte la figura en aprobable por sí solo.
     """
     if _figure_code(mark) != "51":
         return False
@@ -184,27 +193,37 @@ def mark_requires_resolution(schedule: Any, mark: Any) -> bool:
             return False
     except (TypeError, ValueError):
         return False
-    current = figure_snapshot(mark)
-    baseline = _baseline_for(schedule, mark.mark)
-    if baseline is None or not _same_snapshot(baseline, current):
+    index = next(
+        (position for position, item in enumerate(schedule.marks) if item is mark),
+        None,
+    )
+    if index is None:
+        index = next(
+            (position for position, item in enumerate(schedule.marks) if item.mark == mark.mark),
+            0,
+        )
+    current = figure_snapshot(mark, index)
+    imported = _imported_row(schedule, current["row_id"])
+    if imported is None or _geometry_from_item(imported) != _geometry_from_item(current):
         return True
-    return len(current["legs_mm"]) < 4
+    return _positive_leg_count(mark) < 4
 
 
-def _resolution_matches(item: dict[str, Any], mark: Any, schedule: Any) -> bool:
+def _resolution_matches(item: dict[str, Any], mark: Any, schedule: Any, index: int) -> bool:
     if not _accepted(item) or not _resolution_seal_ok(item, schedule):
         return False
-    return _same_snapshot(item, figure_snapshot(mark))
+    return _same_snapshot(item, figure_snapshot(mark, index))
 
 
 def pending_geometry_marks(schedule: Any) -> list[str]:
     resolved = _resolutions(schedule)
     pending: list[str] = []
-    for mark in schedule.marks:
+    for index, mark in enumerate(schedule.marks):
         if not mark_requires_resolution(schedule, mark):
             continue
-        item = resolved.get(mark.mark)
-        if item is None or not _resolution_matches(item, mark, schedule):
+        current = figure_snapshot(mark, index)
+        item = resolved.get(current["row_id"]) or resolved.get(mark.mark)
+        if item is None or not _resolution_matches(item, mark, schedule, index):
             pending.append(mark.mark)
     return pending
 
@@ -221,50 +240,227 @@ def assert_geometry_resolved(schedule: Any) -> None:
         )
 
 
+def _row_index(schedule: Any, mark: str, row_id: str = "") -> tuple[int, Any]:
+    from despiece.models.review import ReviewValidationError
+    from despiece.models.schedule import effective_link_id
+
+    wanted_row = row_id.strip()
+    wanted_mark = mark.strip()
+    matches: list[tuple[int, Any]] = []
+    for index, item in enumerate(schedule.marks):
+        identity = effective_link_id(item, index)
+        if wanted_row and identity != wanted_row:
+            continue
+        if wanted_mark and item.mark != wanted_mark and not wanted_row:
+            continue
+        if wanted_row or item.mark == wanted_mark:
+            matches.append((index, item))
+    if wanted_row and wanted_mark:
+        matches = [
+            pair
+            for pair in matches
+            if pair[1].mark == wanted_mark
+            and effective_link_id(pair[1], pair[0]) == wanted_row
+        ]
+    if not matches:
+        label = wanted_row or wanted_mark or "(sin fila)"
+        raise ReviewValidationError(f"La fila {label} no está en la cartilla.")
+    if len(matches) > 1:
+        raise ReviewValidationError(
+            "Hay varias filas con esa marca. Indique el row_id. "
+            "La resolución de una fila no autoriza la otra."
+        )
+    return matches[0]
+
+
 def accept_cut_length(
     schedule: Any,
     mark: str,
     *,
     reviewer: str,
     reason: str,
+    row_id: str = "",
 ) -> None:
-    """Registra que el ingeniero acepta la longitud de corte ya escrita.
+    """Registra que el ingeniero acepta la geometría ya escrita.
 
-    No añade tramos C/D ni cambia la figura.
+    No añade tramos ni cambia ganchos, ángulos o longitud.
     """
     from despiece.models.review import ReviewValidationError
 
-    target = mark.strip()
-    if not target:
-        raise ReviewValidationError("Indique la marca a resolver.")
+    if not mark.strip() and not row_id.strip():
+        raise ReviewValidationError("Indique la marca o la fila a resolver.")
     if not reviewer.strip() or not reason.strip():
         raise ReviewValidationError(
             "La resolución exige revisor y motivo. No se inventan tramos."
         )
-    known = {item.mark: item for item in schedule.marks}
-    mark_row = known.get(target)
-    if mark_row is None:
-        raise ReviewValidationError(f"La marca {target} no está en la cartilla.")
+    index, mark_row = _row_index(schedule, mark, row_id)
     if not mark_requires_resolution(schedule, mark_row):
         raise ReviewValidationError(
-            f"La marca {target} no tiene una figura 51 pendiente de resolución."
+            f"La marca {mark_row.mark} no tiene una figura 51 pendiente de resolución."
         )
-    snapshot = figure_snapshot(mark_row)
+    snapshot = figure_snapshot(mark_row, index)
     record = {
-        "mark": target,
+        "row_id": snapshot["row_id"],
+        "mark": mark_row.mark,
         "action": ACCEPT_CUT,
         "reviewer": reviewer.strip(),
         "reason": reason.strip(),
         "timestamp": datetime.now(UTC).isoformat(),
         "figure": snapshot["figure"],
-        "legs_mm": snapshot["legs_mm"],
         "cut_length_m": snapshot["cut_length_m"],
+        "geometry": snapshot["geometry"],
     }
     record["seal"] = sign_resolution(record, schedule)
     kept = [
         item
         for item in (schedule.geometry_resolutions or [])
-        if str(item.get("mark") or "") != target
+        if str(item.get("row_id") or item.get("mark") or "") != snapshot["row_id"]
     ]
     kept.append(record)
     schedule.geometry_resolutions = kept
+
+
+def _correction_payload(item: dict[str, Any], schedule: Any) -> dict[str, Any]:
+    payload = {
+        "row_id": str(item.get("row_id") or ""),
+        "mark": str(item.get("mark") or ""),
+        "reviewer": str(item.get("reviewer") or ""),
+        "reason": str(item.get("reason") or ""),
+        "evidence": str(item.get("evidence") or ""),
+        "timestamp": str(item.get("timestamp") or ""),
+        "previous": _geometry_from_item(
+            {"cut_length_m": (item.get("previous") or {}).get("cut_length_m"),
+             "geometry": (item.get("previous") or {}).get("geometry") or {}}
+        ),
+        "accepted": _geometry_from_item(
+            {"cut_length_m": (item.get("accepted") or {}).get("cut_length_m"),
+             "geometry": (item.get("accepted") or {}).get("geometry") or {}}
+        ),
+    }
+    payload.update(_schedule_identity(schedule))
+    return payload
+
+
+def sign_correction(item: dict[str, Any], schedule: Any) -> str:
+    """HMAC de la corrección para esta cartilla y esta geometría."""
+    from despiece.validation.approval_seal import require_approval_secret
+
+    secret = require_approval_secret().encode("utf-8")
+    raw = json.dumps(
+        _correction_payload(item, schedule),
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hmac.new(secret, raw.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def _correction_seal_ok(item: dict[str, Any], schedule: Any) -> bool:
+    seal = str(item.get("seal") or "").strip().lower()
+    if len(seal) != 64:
+        return False
+    try:
+        expected = sign_correction(item, schedule)
+    except Exception:  # noqa: BLE001
+        return False
+    return hmac.compare_digest(seal, expected)
+
+
+def correct_geometry(
+    schedule: Any,
+    mark: str,
+    *,
+    reviewer: str,
+    reason: str,
+    evidence: str,
+    row_id: str = "",
+) -> None:
+    """Acepta la geometría actual de una fila. No reescribe la foto importada."""
+    from despiece.models.reconciliation import canonical_schedule_document, identity_part
+    from despiece.models.review import ReviewValidationError
+
+    if not reviewer.strip() or not reason.strip() or not evidence.strip():
+        raise ReviewValidationError(
+            "La corrección exige responsable, motivo y evidencia. "
+            "Reconocer un WARNING no cambia la geometría importada."
+        )
+    imported = (schedule.provenance or {}).get("imported_document")
+    if not isinstance(imported, dict):
+        raise ReviewValidationError(
+            "GEOMETRY_CORRECTION_REQUIRED: esta cartilla no tiene foto geométrica "
+            "de origen. Vuelva a importar el archivo."
+        )
+    index, mark_row = _row_index(schedule, mark, row_id)
+    current = figure_snapshot(mark_row, index)
+    original = _imported_row(schedule, current["row_id"])
+    if original is None:
+        raise ReviewValidationError(
+            f"La fila {current['row_id']} no está en la geometría importada."
+        )
+    current_doc = canonical_schedule_document(schedule)
+    if identity_part(imported) != identity_part(current_doc):
+        raise ReviewValidationError(
+            "PROVENANCE_TAMPERED: cambió la identidad o la traza de la cartilla. "
+            "Una corrección geométrica no lo cubre."
+        )
+    previous = _geometry_from_item(original)
+    accepted = _geometry_from_item(current)
+    if previous == accepted:
+        raise ReviewValidationError(
+            f"La fila {mark_row.mark} sigue con la geometría importada. No hay nada que corregir."
+        )
+    record = {
+        "row_id": current["row_id"],
+        "mark": mark_row.mark,
+        "reviewer": reviewer.strip(),
+        "reason": reason.strip(),
+        "evidence": evidence.strip(),
+        "timestamp": datetime.now(UTC).isoformat(),
+        "previous": previous,
+        "accepted": accepted,
+    }
+    record["seal"] = sign_correction(record, schedule)
+    history = list(schedule.geometry_corrections or [])
+    history.append(record)
+    schedule.geometry_corrections = history
+
+
+def geometry_corrections_cover(schedule: Any, imported: dict[str, Any]) -> bool:
+    """Cada fila cuya geometría cambió tiene una corrección firmada de esa geometría."""
+    from despiece.models.reconciliation import canonical_schedule_document
+
+    current = canonical_schedule_document(schedule)
+    imported_rows = {row["row_id"]: row for row in imported.get("marks") or []}
+    if set(imported_rows) != {row["row_id"] for row in current["marks"]}:
+        return False
+    for row in current["marks"]:
+        original = imported_rows[row["row_id"]]
+        if _geometry_from_item(original) == _geometry_from_item(row):
+            continue
+        if not _correction_covers(schedule, row, original):
+            return False
+    return True
+
+
+def _correction_covers(schedule: Any, current: dict[str, Any], original: dict[str, Any]) -> bool:
+    accepted = _geometry_from_item(current)
+    previous = _geometry_from_item(original)
+    for item in schedule.geometry_corrections or []:
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("row_id") or "") != str(current.get("row_id") or ""):
+            continue
+        if not _correction_seal_ok(item, schedule):
+            continue
+        if _geometry_from_item(item.get("previous") or {}) != previous:
+            continue
+        if _geometry_from_item(item.get("accepted") or {}) != accepted:
+            continue
+        if not str(item.get("reviewer") or "").strip():
+            continue
+        if not str(item.get("reason") or "").strip():
+            continue
+        if not str(item.get("evidence") or "").strip():
+            continue
+        return True
+    return False

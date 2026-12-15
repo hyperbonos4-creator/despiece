@@ -159,6 +159,7 @@ def schedule_from_rows(
     project_code: str = "",
     prepared_by: str = "despiece-bbs",
     supplier: str = "",
+    source_file: str | Path | None = None,
 ) -> Schedule:
     bars = bars_from_rows(rows)
     schedule = build_schedule(
@@ -178,12 +179,22 @@ def schedule_from_rows(
     schedule.source_file_weight_kg = file_weight
     from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 
+    source_sha = ""
+    source_name = ""
+    if source_file:
+        from despiece.validation.artifacts import sha256_file
+
+        source_path = Path(source_file)
+        source_sha = sha256_file(source_path)
+        source_name = source_path.name
     attach_provenance(
         schedule,
         origin_type=ORIGIN_BBS,
         project_id=project_code or project_name,
         cad_refs=sorted({row.source for row in rows if row.source}),
         reconciliation_required=False,
+        source_file_sha256=source_sha,
+        source_file_name=source_name,
     )
 
     recon = schedule.weight_reconciliation()

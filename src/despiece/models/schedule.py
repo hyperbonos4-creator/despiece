@@ -71,7 +71,14 @@ class Schedule(BaseModel):
         default_factory=list,
         description=(
             "Resolución explícita del ingeniero para figuras importadas incompletas. "
-            "No inventa tramos."
+            "No inventa tramos. Ata la geometría canónica de esa fila."
+        ),
+    )
+    geometry_corrections: list[dict] = Field(
+        default_factory=list,
+        description=(
+            "Correcciones geométricas firmadas. No reescriben la foto importada. "
+            "Cada una trae responsable, motivo y evidencia."
         ),
     )
     reconciliation_manifest: dict = Field(

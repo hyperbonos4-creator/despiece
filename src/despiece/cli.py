@@ -94,7 +94,7 @@ def view_cmd(
             rows = load_bbs_rows(path, sdi_path=sdi)
         except Exception as exc:  # noqa: BLE001
             raise typer.BadParameter(str(exc)) from exc
-        schedule = schedule_from_rows(rows, project_name=path.stem)
+        schedule = schedule_from_rows(rows, project_name=path.stem, source_file=path)
         project = schedule.project_name
         drawing_path = path
         drawing = import_drawing(path)
@@ -264,7 +264,7 @@ def interpret(
 
     try:
         drawing, result = interpret_file(path, project_name=project_name)
-        schedule = schedule_from_interpretation(result)
+        schedule = schedule_from_interpretation(result, source_file=str(path))
     except Exception as exc:  # noqa: BLE001
         _fail(exc)
 
@@ -732,7 +732,9 @@ def verificar(
     else:
         try:
             rows = load_bbs_rows(path, sdi_path=sdi)
-            schedule = schedule_from_rows(rows, project_name=name, project_code=path.stem)
+            schedule = schedule_from_rows(
+                rows, project_name=name, project_code=path.stem, source_file=path
+            )
         except ValueError as exc:
             _fail(exc)
         report = verify_bbs(
@@ -820,7 +822,9 @@ def import_bbs(
     name = project.strip() or path.stem
     try:
         rows = load_bbs_rows(path, sdi_path=sdi, sheet=sheet)
-        schedule = schedule_from_rows(rows, project_name=name, project_code=path.stem)
+        schedule = schedule_from_rows(
+            rows, project_name=name, project_code=path.stem, source_file=path
+        )
     except ValueError as exc:
         _fail(exc)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -987,6 +991,11 @@ def _slug(name: str) -> str:
 def resolver_geometria(
     cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla BBS"),
     mark: str = typer.Option(..., "--mark", "-m", help="Marca con figura incompleta"),
+    row: str = typer.Option(
+        "",
+        "--row",
+        help="Fila (link_id) cuando la misma marca comercial está en más de una fila",
+    ),
     reviewer: str = typer.Option(..., "--by", help="Ingeniero que resuelve"),
     reason: str = typer.Option(
         ...,
@@ -1003,7 +1012,9 @@ def resolver_geometria(
 
     try:
         schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
-        accept_cut_length(schedule, mark, reviewer=reviewer, reason=reason)
+        accept_cut_length(
+            schedule, mark, reviewer=reviewer, reason=reason, row_id=row
+        )
     except (ReviewValidationError, ValueError) as exc:
         _fail(exc)
     target = out or cartilla
@@ -1011,6 +1022,52 @@ def resolver_geometria(
     console.print(
         f"[green]Resolución registrada[/green] {mark}: se acepta la longitud de corte "
         "de la cartilla. Los tramos que faltan no se inventan."
+    )
+    console.print(f"[green]Cartilla:[/green] {target}")
+
+
+@app.command("corregir-geometria")
+def corregir_geometria(
+    cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla BBS"),
+    mark: str = typer.Option("", "--mark", "-m", help="Marca comercial de la fila"),
+    row: str = typer.Option(
+        "",
+        "--row",
+        help="Fila (link_id). Obligatorio si la marca comercial está repetida",
+    ),
+    reviewer: str = typer.Option(..., "--by", help="Responsable de la corrección"),
+    reason: str = typer.Option(..., "--reason", "-r", help="Motivo de la corrección"),
+    evidence: str = typer.Option(
+        ...,
+        "--evidence",
+        "-e",
+        help="Evidencia. No reescribe la geometría importada",
+    ),
+    out: Path | None = typer.Option(None, "--out", "-o", help="JSON de salida"),
+) -> None:
+    """Registra una corrección geométrica. La foto importada no se toca."""
+    from despiece.models.review import ReviewValidationError
+    from despiece.models.schedule import Schedule
+    from despiece.validation.geometry_review import correct_geometry
+
+    try:
+        schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
+        correct_geometry(
+            schedule,
+            mark,
+            reviewer=reviewer,
+            reason=reason,
+            evidence=evidence,
+            row_id=row,
+        )
+    except (ReviewValidationError, ValueError) as exc:
+        _fail(exc)
+    target = out or cartilla
+    target.write_text(schedule.model_dump_json(indent=2), encoding="utf-8")
+    label = row or mark
+    console.print(
+        f"[green]Corrección registrada[/green] {label}. "
+        "La geometría importada sigue en el registro de procedencia."
     )
     console.print(f"[green]Cartilla:[/green] {target}")
 

@@ -21,6 +21,7 @@ from despiece.optimization.plan import PlanRejected, build_cut_plan
 from despiece.validation import mark_schedule_approved, verify_schedule
 from despiece.validation.geometry_review import (
     accept_cut_length,
+    correct_geometry,
     pending_geometry_marks,
 )
 
@@ -333,6 +334,13 @@ def test_added_shape51_legs_still_need_a_signed_resolution():
             reviewer=REVIEWER,
             reason="El ingeniero acepta los tramos que quedaron escritos",
         )
+    correct_geometry(
+        schedule,
+        "M002",
+        reviewer=REVIEWER,
+        reason="Los tramos C y D quedaron escritos en la revisión",
+        evidence="Revisión del ingeniero sobre la cartilla importada",
+    )
     final = verify_schedule(schedule, acknowledge_warnings=True)
     sealed = mark_schedule_approved(schedule, reviewed_by=REVIEWER, verification=final)
     assert sealed.status == "approved"
@@ -384,6 +392,16 @@ def test_invented_legs_and_forged_resolution_blocked_on_cli_and_web(tmp_path, mo
             },
         )
         assert resolved.status_code == 200, resolved.text
+    corrected = client.post(
+        f"/api/sessions/{session.id}/correct-geometry",
+        json={
+            "mark": "M002",
+            "reviewer": REVIEWER,
+            "reason": "Los tramos C y D quedaron escritos en la revisión",
+            "evidence": "Revisión del ingeniero sobre la cartilla importada",
+        },
+    )
+    assert corrected.status_code == 200, corrected.text
     ok = client.post(
         f"/api/sessions/{session.id}/approve-bbs",
         data={"reviewed_by": REVIEWER, "acknowledge_warnings": "true"},

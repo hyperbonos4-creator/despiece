@@ -236,17 +236,159 @@ def specs_from_proposal(proposal: ElementProposal) -> list[ReinforcementSpec]:
 
 
 def canonical_geometry(figure: Any) -> dict[str, Any]:
-    """Geometría determinista. Una recta y una U no comparten esta huella."""
+    """Geometría determinista. Una recta y una U no comparten esta huella.
+
+    Incluye tramos, orden, ángulos y ganchos. El radio de doblado entra solo
+    si la figura lo trae: el modelo no lo inventa.
+    """
     code = figure.code
     code_text = str(code.value if hasattr(code, "value") else code)
     legs = {key: round(float(value), 6) for key, value in sorted(figure.legs.items())}
-    return {
+    payload: dict[str, Any] = {
         "figure": code_text,
         "legs": legs,
         "leg_sequence": [round(float(value), 6) for value in figure.ordered_lengths()],
         "hook_start_deg": figure.hook_start_deg,
         "hook_end_deg": figure.hook_end_deg,
         "bend_angles_deg": [round(float(angle), 4) for angle in figure.bend_angles_deg],
+    }
+    radii = getattr(figure, "bend_radii_mm", None)
+    if not radii:
+        radii = getattr(figure, "bend_radii", None)
+    if radii:
+        payload["bend_radii_mm"] = [round(float(value), 6) for value in radii]
+    return payload
+
+
+def normalize_geometry(geometry: dict[str, Any] | None) -> dict[str, Any]:
+    """La misma forma que `canonical_geometry`, leída de un diccionario ya guardado."""
+    raw = geometry or {}
+    legs = {
+        str(key): round(float(value), 6)
+        for key, value in sorted((raw.get("legs") or {}).items())
+    }
+    payload: dict[str, Any] = {
+        "figure": str(raw.get("figure") or ""),
+        "legs": legs,
+        "leg_sequence": [round(float(value), 6) for value in (raw.get("leg_sequence") or [])],
+        "hook_start_deg": raw.get("hook_start_deg"),
+        "hook_end_deg": raw.get("hook_end_deg"),
+        "bend_angles_deg": [round(float(value), 4) for value in (raw.get("bend_angles_deg") or [])],
+    }
+    if raw.get("bend_radii_mm"):
+        payload["bend_radii_mm"] = [round(float(value), 6) for value in raw["bend_radii_mm"]]
+    return payload
+
+
+def geometry_part(row: dict[str, Any]) -> dict[str, Any]:
+    """Corte y figura. Es lo que una corrección geométrica puede aceptar."""
+    try:
+        cut = round(float(row.get("cut_length_m") or 0), 6)
+    except (TypeError, ValueError):
+        cut = 0.0
+    return {"cut_length_m": cut, "geometry": normalize_geometry(row.get("geometry") or {})}
+
+
+def _opt_kg(value: Any) -> float | None:
+    if value is None:
+        return None
+    return round(float(value), 6)
+
+
+def _locations(points: Any) -> list[list[float]]:
+    found: list[list[float]] = []
+    for pair in points or []:
+        found.append([round(float(pair[0]), 6), round(float(pair[1]), 6)])
+    return found
+
+
+_IDENTITY_KEYS = (
+    "row_id",
+    "mark",
+    "diameter",
+    "quantity",
+    "elements",
+    "cad_handles",
+    "source_refs",
+    "locations_xy",
+    "declared_weight_kg",
+)
+
+
+def canonical_mark_record(mark: Any, index: int) -> dict[str, Any]:
+    """Fila canónica: identidad, traza y geometría completa."""
+    from despiece.models.schedule import effective_link_id
+
+    return {
+        "row_id": effective_link_id(mark, index),
+        "mark": mark.mark,
+        "diameter": mark.diameter_code,
+        "quantity": int(mark.quantity),
+        "cut_length_m": round(float(mark.cut_length_m), 6),
+        "elements": sorted(mark.element_ids or []),
+        "cad_handles": list(mark.cad_handles or []),
+        "source_refs": list(mark.source_refs or []),
+        "locations_xy": _locations(mark.locations_xy),
+        "declared_weight_kg": _opt_kg(mark.declared_weight_kg),
+        "geometry": canonical_geometry(mark.figure),
+    }
+
+
+def _normalize_mark(row: dict[str, Any]) -> dict[str, Any]:
+    part = geometry_part(row)
+    return {
+        "row_id": str(row.get("row_id") or ""),
+        "mark": str(row.get("mark") or ""),
+        "diameter": str(row.get("diameter") or ""),
+        "quantity": int(row.get("quantity") or 0),
+        "cut_length_m": part["cut_length_m"],
+        "elements": [str(item) for item in (row.get("elements") or [])],
+        "cad_handles": [str(item) for item in (row.get("cad_handles") or [])],
+        "source_refs": [str(item) for item in (row.get("source_refs") or [])],
+        "locations_xy": _locations(row.get("locations_xy")),
+        "declared_weight_kg": _opt_kg(row.get("declared_weight_kg")),
+        "geometry": part["geometry"],
+    }
+
+
+def canonical_schedule_document(schedule: Any) -> dict[str, Any]:
+    """Documento que ata la cartilla a la geometría importada. No incluye notas."""
+    marks = [
+        _normalize_mark(canonical_mark_record(mark, index))
+        for index, mark in enumerate(schedule.marks)
+    ]
+    marks.sort(key=lambda row: (row["row_id"], row["mark"], row["diameter"], row["cut_length_m"]))
+    return {
+        "project_name": schedule.project_name or "",
+        "project_code": schedule.project_code or "",
+        "building": schedule.building or "",
+        "source_file_weight_kg": _opt_kg(schedule.source_file_weight_kg),
+        "marks": marks,
+    }
+
+
+def normalize_schedule_document(document: dict[str, Any] | None) -> dict[str, Any]:
+    raw = document or {}
+    marks = [_normalize_mark(row) for row in (raw.get("marks") or []) if isinstance(row, dict)]
+    marks.sort(key=lambda row: (row["row_id"], row["mark"], row["diameter"], row["cut_length_m"]))
+    return {
+        "project_name": str(raw.get("project_name") or ""),
+        "project_code": str(raw.get("project_code") or ""),
+        "building": str(raw.get("building") or ""),
+        "source_file_weight_kg": _opt_kg(raw.get("source_file_weight_kg")),
+        "marks": marks,
+    }
+
+
+def identity_part(document: dict[str, Any]) -> dict[str, Any]:
+    """Lo que no se corrige con una aceptación geométrica."""
+    normalized = normalize_schedule_document(document)
+    return {
+        "project_name": normalized["project_name"],
+        "project_code": normalized["project_code"],
+        "building": normalized["building"],
+        "source_file_weight_kg": normalized["source_file_weight_kg"],
+        "marks": [{key: row[key] for key in _IDENTITY_KEYS} for row in normalized["marks"]],
     }
 
 

@@ -20,7 +20,7 @@
 
 Abrir DXF/DWG · vincular CAD↔cartilla · selección bidireccional · resaltado · huérfanos · detalle A–K / tres pesos · capas · pan/zoom/Fit · read-only + borrador · integridad de lecturas/descargas · UX 1d (prioridad móvil + scroll) · P0 aprobación.  
 Después del cierre del MVP, ya integrado: círculos, arcos, cotas e interior de bloques; SOLID/TRACE y HATCH como relleno; xrefs declaradas (no cargadas); zoom por ventana, coordenadas del cursor, bloqueo/color de capas y configuraciones guardadas en el navegador; encuadre por vista inicial, todo, capas visibles, zonas y selección; panel de discrepancias; gráfico del plan por sesión; trazabilidad de 7 etapas e historial de versiones por marca.  
-La suite del cierre UX 1d fue **147 passed**. La suite vigente, con cámara, Fase 3, visor, estación, unidades CAD, asociación geométrica, interpretación de la casa, integridad técnica de la conciliación y procedencia firmada, es **381 passed**.
+La suite del cierre UX 1d fue **147 passed**. La suite vigente, con cámara, Fase 3, visor, estación, unidades CAD, asociación geométrica, interpretación de la casa, integridad técnica de la conciliación y procedencia firmada, es **395 passed**.
 
 ## Qué no bloquea el MVP (MVP+ / evolución)
 
@@ -38,7 +38,7 @@ La suite del cierre UX 1d fue **147 passed**. La suite vigente, con cámara, Fas
 tests/test_viewer_playwright.py + test_app_playwright.py — geometría 390–1440
 tests/test_approval_flow_p0.py — warnings/ACK
 Suite del cierre UX 1d (Windows) — 147 passed
-Suite vigente (2026-12-15) — 381 passed
+Suite vigente (2026-12-15) — 395 passed
 ```
 
 Nota: `pytest` solo hace *skip* si falla el **lanzamiento** de Chromium. Un `ERR_BLOCKED_BY_ADMINISTRATOR` en navegación cuenta como fallo, no como omisión. Entornos sin `xlrd` o sin Chromium de Playwright reportarán fallos/omisiones parciales; ver [TESTING.md](TESTING.md).

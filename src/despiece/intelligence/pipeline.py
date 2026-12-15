@@ -283,6 +283,7 @@ def schedule_from_interpretation(
     prepared_by: str = "despiece-engine",
     supplier: str = "",
     status: str = "draft",
+    source_file: str | None = None,
 ) -> Schedule:
     for proposal in result.proposals:
         for bar in proposal.bars:
@@ -314,6 +315,15 @@ def schedule_from_interpretation(
     for proposal in result.proposals:
         cad_refs.extend(str(item) for item in proposal.source_handles if item)
         cad_refs.extend(str(item) for item in proposal.source_refs if item)
+    source_sha = ""
+    source_name = ""
+    if source_file:
+        from despiece.validation.artifacts import sha256_file
+
+        source_path = Path(source_file)
+        if source_path.is_file():
+            source_sha = sha256_file(source_path)
+            source_name = source_path.name
     attach_provenance(
         schedule,
         origin_type=ORIGIN_DERIVED,
@@ -321,6 +331,8 @@ def schedule_from_interpretation(
         project_id=project_code or result.project_name or "",
         cad_refs=cad_refs,
         reconciliation_required=True,
+        source_file_sha256=source_sha,
+        source_file_name=source_name,
     )
     return schedule
 

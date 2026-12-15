@@ -16,11 +16,7 @@ from typing import Any
 
 ORIGIN_DERIVED = "INTERPRETATION_DERIVED"
 ORIGIN_BBS = "IMPORTED_BBS"
-
-def _figure_code(mark: Any) -> str:
-    code = mark.figure.code
-    return str(code.value if hasattr(code, "value") else code)
-
+_MISSING = object()
 
 def _norm_legs_mm(legs: dict[str, Any] | None) -> dict[str, float]:
     found: dict[str, float] = {}
@@ -34,91 +30,54 @@ def _norm_legs_mm(legs: dict[str, Any] | None) -> dict[str, float]:
     return dict(sorted(found.items()))
 
 
-def _opt_kg(value: Any) -> float | None:
-    if value is None:
-        return None
-    return round(float(value), 6)
-
-
-def _locations(points: Any) -> list[list[float]]:
-    found = []
-    for pair in points or []:
-        found.append([round(float(pair[0]), 6), round(float(pair[1]), 6)])
-    return found
-
-
-def schedule_content_binding(schedule: Any) -> str:
-    """Huella de la cartilla a la que pertenece el registro.
-
-    Incluye el peso de origen y la traza (handles, referencias, edificio).
-    No incluye notas ni tramos: resolver una figura 51 no reescribe el origen.
-    """
-    rows = []
-    for mark in schedule.marks:
-        rows.append(
-            {
-                "mark": mark.mark,
-                "diameter": mark.diameter_code,
-                "figure": _figure_code(mark),
-                "cut_length_m": round(float(mark.cut_length_m), 6),
-                "quantity": int(mark.quantity),
-                "elements": sorted(mark.element_ids or []),
-                "declared_weight_kg": _opt_kg(mark.declared_weight_kg),
-                "cad_handles": list(mark.cad_handles or []),
-                "source_refs": list(mark.source_refs or []),
-                "locations_xy": _locations(mark.locations_xy),
-            }
-        )
-    rows.sort(
-        key=lambda row: (
-            row["mark"],
-            row["diameter"],
-            row["cut_length_m"],
-            row["quantity"],
-        )
-    )
-    raw = json.dumps(
-        {
-            "project_name": schedule.project_name or "",
-            "project_code": schedule.project_code or "",
-            "building": schedule.building or "",
-            "source_file_weight_kg": _opt_kg(schedule.source_file_weight_kg),
-            "marks": rows,
-        },
-        sort_keys=True,
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
+def _binding_digest(document: dict[str, Any]) -> str:
+    raw = json.dumps(document, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def schedule_content_binding(schedule: Any) -> str:
+    """Huella de la cartilla viva.
+
+    Cubre identidad, traza y geometría completa. No cubre las notas.
+    La foto importada no se recalcula: vive en el registro firmado.
+    """
+    from despiece.models.reconciliation import canonical_schedule_document
+
+    return _binding_digest(canonical_schedule_document(schedule))
+
+
 def geometry_baseline(schedule: Any) -> list[dict[str, Any]]:
-    """Foto de los tramos de cada figura 51 en el momento de crear la cartilla."""
-    rows = []
-    for mark in schedule.marks:
-        if _figure_code(mark) != "51":
-            continue
-        legs = {
-            key: round(float(value) * 1000.0, 3)
-            for key, value in (mark.figure.legs or {}).items()
-            if value is not None and float(value) > 0
+    """Foto geométrica de cada fila al crear la cartilla. Todas las figuras."""
+    from despiece.models.reconciliation import canonical_schedule_document
+
+    return [
+        {
+            "row_id": row["row_id"],
+            "mark": row["mark"],
+            "cut_length_m": row["cut_length_m"],
+            "geometry": row["geometry"],
         }
-        rows.append(
-            {
-                "mark": mark.mark,
-                "figure": "51",
-                "legs_mm": dict(sorted(legs.items())),
-                "cut_length_m": round(float(mark.cut_length_m), 6),
-            }
-        )
-    rows.sort(key=lambda row: row["mark"])
-    return rows
+        for row in canonical_schedule_document(schedule)["marks"]
+    ]
 
 
 def _baseline(items: Any) -> list[dict[str, Any]]:
+    """Conserva la foto vieja (tramos de la 51) y la foto canónica nueva."""
+    from despiece.models.reconciliation import normalize_geometry
+
     rows = []
     for item in items or []:
         if not isinstance(item, dict):
+            continue
+        if "geometry" in item:
+            rows.append(
+                {
+                    "row_id": str(item.get("row_id") or ""),
+                    "mark": str(item.get("mark") or ""),
+                    "cut_length_m": round(float(item.get("cut_length_m") or 0), 6),
+                    "geometry": normalize_geometry(item.get("geometry") or {}),
+                }
+            )
             continue
         rows.append(
             {
@@ -128,12 +87,14 @@ def _baseline(items: Any) -> list[dict[str, Any]]:
                 "cut_length_m": round(float(item.get("cut_length_m") or 0), 6),
             }
         )
-    rows.sort(key=lambda row: row["mark"])
+    rows.sort(key=lambda row: (str(row.get("row_id") or ""), str(row.get("mark") or "")))
     return rows
 
 
 def _canonical(record: dict[str, Any]) -> dict[str, Any]:
-    return {
+    from despiece.models.reconciliation import normalize_schedule_document
+
+    payload: dict[str, Any] = {
         "origin_type": str(record.get("origin_type") or ""),
         "source_interpretation_id": str(record.get("source_interpretation_id") or ""),
         "source_session_id": str(record.get("source_session_id") or ""),
@@ -145,6 +106,13 @@ def _canonical(record: dict[str, Any]) -> dict[str, Any]:
         "content_binding": str(record.get("content_binding") or ""),
         "geometry_baseline": _baseline(record.get("geometry_baseline")),
     }
+    if "imported_document" in record and isinstance(record.get("imported_document"), dict):
+        payload["imported_document"] = normalize_schedule_document(record["imported_document"])
+    if "source_file_sha256" in record:
+        payload["source_file_sha256"] = str(record.get("source_file_sha256") or "")
+    if "source_file_name" in record:
+        payload["source_file_name"] = str(record.get("source_file_name") or "")
+    return payload
 
 
 def _sign(record: dict[str, Any]) -> str:
@@ -177,30 +145,52 @@ def attach_provenance(
     created_at: str = "",
     content_binding: str | None = None,
     geometry_baseline_rows: list[dict[str, Any]] | None = None,
+    imported_document: Any = _MISSING,
+    source_file_sha256: Any = _MISSING,
+    source_file_name: Any = _MISSING,
 ) -> None:
     """Graba el origen en la cartilla. Las notas no participan.
 
-    `content_binding` y la foto de tramos quedan dentro del HMAC.
-    Conservarlos (como hace la sesión) no cambia el origen.
+    La foto importada y el SHA-256 del archivo, si se conocen, quedan dentro
+    del HMAC. Conservarlos (como hace la sesión) no reescribe el origen.
     """
-    record = _canonical(
-        {
-            "origin_type": origin_type,
-            "source_interpretation_id": source_interpretation_id,
-            "source_session_id": source_session_id,
-            "project_id": project_id,
-            "cad_refs": list(cad_refs or []),
-            "created_at": created_at or datetime.now(UTC).isoformat(),
-            "original_schedule_id": original_schedule_id or uuid.uuid4().hex,
-            "reconciliation_required": reconciliation_required,
-            "content_binding": content_binding
-            if content_binding is not None
-            else schedule_content_binding(schedule),
-            "geometry_baseline": geometry_baseline_rows
-            if geometry_baseline_rows is not None
-            else geometry_baseline(schedule),
-        }
-    )
+    from despiece.models.reconciliation import canonical_schedule_document
+
+    fields: dict[str, Any] = {
+        "origin_type": origin_type,
+        "source_interpretation_id": source_interpretation_id,
+        "source_session_id": source_session_id,
+        "project_id": project_id,
+        "cad_refs": list(cad_refs or []),
+        "created_at": created_at or datetime.now(UTC).isoformat(),
+        "original_schedule_id": original_schedule_id or uuid.uuid4().hex,
+        "reconciliation_required": reconciliation_required,
+        "geometry_baseline": geometry_baseline_rows
+        if geometry_baseline_rows is not None
+        else geometry_baseline(schedule),
+    }
+    if imported_document is _MISSING:
+        document = canonical_schedule_document(schedule)
+        fields["imported_document"] = document
+        fields["content_binding"] = (
+            content_binding if content_binding is not None else _binding_digest(document)
+        )
+    elif isinstance(imported_document, dict):
+        fields["imported_document"] = imported_document
+        fields["content_binding"] = (
+            content_binding if content_binding is not None else _binding_digest(imported_document)
+        )
+    else:
+        fields["content_binding"] = content_binding or ""
+    if source_file_sha256 is _MISSING:
+        fields["source_file_sha256"] = ""
+    elif source_file_sha256 is not None:
+        fields["source_file_sha256"] = str(source_file_sha256)
+    if source_file_name is _MISSING:
+        fields["source_file_name"] = ""
+    elif source_file_name is not None:
+        fields["source_file_name"] = str(source_file_name)
+    record = _canonical(fields)
     record["seal"] = _sign(record)
     schedule.origin_type = origin_type
     schedule.provenance = record
@@ -225,6 +215,13 @@ def stamp_session(schedule: Any, session_id: str) -> None:
         geometry_baseline_rows=_baseline(current.get("geometry_baseline"))
         if "geometry_baseline" in current
         else None,
+        imported_document=current["imported_document"]
+        if "imported_document" in current
+        else None,
+        source_file_sha256=current["source_file_sha256"]
+        if "source_file_sha256" in current
+        else None,
+        source_file_name=current["source_file_name"] if "source_file_name" in current else None,
     )
 
 
@@ -277,14 +274,37 @@ def provenance_authorizes_approval(schedule: Any) -> bool:
     if origin not in {ORIGIN_DERIVED, ORIGIN_BBS} or not stored:
         return False
     assert_provenance(schedule)
-    if str(stored.get("content_binding") or "") != schedule_content_binding(schedule):
-        from despiece.models.review import ReviewValidationError
+    from despiece.models.reconciliation import (
+        canonical_schedule_document,
+        identity_part,
+        normalize_schedule_document,
+    )
+    from despiece.models.review import ReviewValidationError
 
+    current = canonical_schedule_document(schedule)
+    if str(stored.get("content_binding") or "") == _binding_digest(current):
+        return True
+    imported = stored.get("imported_document")
+    if not isinstance(imported, dict):
         raise ReviewValidationError(
             "PROVENANCE_TAMPERED: el registro de procedencia no corresponde a esta cartilla. "
             "No se puede trasladar de un archivo a otro."
         )
-    return True
+    imported_norm = normalize_schedule_document(imported)
+    if identity_part(imported_norm) != identity_part(current):
+        raise ReviewValidationError(
+            "PROVENANCE_TAMPERED: el registro de procedencia no corresponde a esta cartilla. "
+            "No se puede trasladar de un archivo a otro."
+        )
+    from despiece.validation.geometry_review import geometry_corrections_cover
+
+    if geometry_corrections_cover(schedule, imported_norm):
+        return True
+    raise ReviewValidationError(
+        "GEOMETRY_CORRECTION_REQUIRED: la geometría no es la importada. "
+        "Reconocer un WARNING no la acepta. Hace falta una corrección con "
+        "responsable, motivo y evidencia, sin reescribir la foto original."
+    )
 
 
 def is_derived(schedule: Any) -> bool:
