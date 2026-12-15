@@ -1038,11 +1038,12 @@ def aprobar_bbs(
         schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001
         _fail(exc)
-    if (schedule.origin_type or "") not in {"", "IMPORTED_BBS"}:
+    if (schedule.origin_type or "") != "IMPORTED_BBS":
         _fail(
             ReviewValidationError(
-                "Esta cartilla no es IMPORTED_BBS. "
-                "Una interpretación se aprueba con review-apply."
+                "PROVENANCE_REQUIRED: aprobar-bbs solo sella una cartilla "
+                "IMPORTED_BBS con procedencia firmada al importarla. "
+                "Un documento sin ese registro no es un BBS histórico."
             )
         )
     report = verify_schedule(schedule, acknowledge_warnings=acknowledge_warnings)
@@ -1088,16 +1089,28 @@ def aprobar_bbs(
     console.print("Siguiente: despiece plan-corte " + str(json_path))
 
 
+def _exit_code(exc: BaseException) -> int:
+    code = getattr(exc, "exit_code", None)
+    if code is None:
+        code = getattr(exc, "code", None)
+    if isinstance(code, int):
+        return code
+    return 1
+
+
 def main() -> None:
-    """Punto de entrada. Los errores de uso no imprimen una traza."""
+    """Punto de entrada. Los errores de uso no imprimen una traza.
+
+    typer.Exit que escapa de app() no se vuelve a lanzar: eso imprimía
+    una traza que terminaba en typer.exceptions.Exit.
+    """
     try:
         app()
-    except typer.Exit:
-        raise
-    except SystemExit:
-        raise
+    except (typer.Exit, SystemExit) as exc:
+        raise SystemExit(_exit_code(exc)) from None
     except Exception as exc:  # noqa: BLE001
-        _fail(exc)
+        console.print(f"[red]{exc.__class__.__name__}:[/red] {exc}")
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ from despiece.models.figures import FigureCode, RebarFigure
 from despiece.models.schedule import Schedule
 from despiece.schedule.builder import build_schedule
 from despiece.validation import mark_schedule_approved, verify_schedule
+from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 from despiece.visualization.api import build_view_model
 from despiece.visualization.linking.index import build_link_index, linked_mark_ratio
 from despiece.visualization.linking.resolve import resolve_selection
@@ -111,6 +112,7 @@ def test_read_only_guard_and_draft():
         )
     ]
     schedule = build_schedule(bars, project_name="RO")
+    attach_provenance(schedule, origin_type=ORIGIN_BBS, project_id="RO")
     report = verify_schedule(schedule, acknowledge_warnings=True)
     approved = mark_schedule_approved(
         schedule, reviewed_by="Ing. Pérez", verification=report

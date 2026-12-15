@@ -49,7 +49,7 @@ Leer **PHASE_2_SPEC** completo antes de iniciar el visualizador.
 **Dirección siguiente (2026-12-13):** cerrar el flujo plano → interpretación → elemento que el archivo trae → despiece → corrección en borrador → verificación → aprobación → cartilla. La normalización de unidades CAD a milímetros está cerrada: un archivo sin unidades no se convierte y una geometría ambigua no deja una longitud. Estar a menos de 5 m no vincula esa geometría: sin líder o sin el mismo bloque queda como candidata. Sin funciones sueltas, sin inventar armaduras y sin iniciar proveedores (Fase 4). Una barra incompleta no se aprueba. Cada dato conserva su procedencia. Una equivalencia de diámetro solo entra con respaldo en el catálogo. Detalle en [ROADMAP.md](docs/ROADMAP.md), «Dirección siguiente».
 
 **Capas (no mezclar):** verificación → elegibilidad → aprobación humana + huella SHA-256 + **sello HMAC v2**.  
-Suite vigente: **368 passed** (0 omitidas en esta máquina). El cierre UX 1d se certificó en 147; después entraron cámara, Fase 3, el visor, la estación, el gráfico del plan, la normalización de unidades CAD, la asociación geométrica, la prueba de la casa sintética, la integridad técnica de la conciliación y el cierre de procedencia de la auditoría.  
+Suite vigente: **373 passed** (0 omitidas en esta máquina). El cierre UX 1d se certificó en 147; después entraron cámara, Fase 3, el visor, la estación, el gráfico del plan, la normalización de unidades CAD, la asociación geométrica, la prueba de la casa sintética, la integridad técnica de la conciliación y el cierre de procedencia de la auditoría.  
 Detalle: [PHASE_1_SPEC](docs/PHASE_1_SPEC.md) · módulos: [MODULES.md](docs/MODULES.md).
 
 ## Piloto TORRE PARQUE (2026-12-02)

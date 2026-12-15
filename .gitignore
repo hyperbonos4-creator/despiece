@@ -13,12 +13,15 @@ wheels/
 output/
 *.xlsx
 *.csv
-examples/real/dxf/
+examples/real/dxf/*
+!examples/real/dxf/uk_sample.dxf
 examples/real/out/
 
-# Cartilla de laboratorio: no es una salida generada.
+# Piezas de laboratorio, no salidas generadas.
 !examples/real/CASA_DESPIECE_TEST_001/03_DESPIECE/cartilla_maestra.xlsx
 !examples/real/CASA_DESPIECE_TEST_001/03_DESPIECE/cartilla_maestra.csv
+!examples/real/CASA_DESPIECE_TEST_001/05_VALIDACION/gold_truth_elements.csv
+!examples/real/CASA_DESPIECE_TEST_001/05_VALIDACION/gold_truth_element_bars.csv
 
 # IDE / OS
 .idea/

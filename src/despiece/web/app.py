@@ -320,10 +320,11 @@ def approve_bbs_session(
     schedule = session.schedule
     if schedule is None:
         raise HTTPException(400, "La sesión no tiene cartilla.")
-    if (schedule.origin_type or "") not in {"", "IMPORTED_BBS"}:
+    if (schedule.origin_type or "") != "IMPORTED_BBS":
         raise HTTPException(
             400,
-            "Esta sesión viene de una interpretación. Apruebe con apply.",
+            "PROVENANCE_REQUIRED: solo se sella aquí una cartilla IMPORTED_BBS "
+            "con procedencia firmada al importarla.",
         )
     ack = acknowledge_warnings.strip().lower() in {"1", "true", "yes", "on"}
     verification = verify_schedule(schedule, acknowledge_warnings=ack)

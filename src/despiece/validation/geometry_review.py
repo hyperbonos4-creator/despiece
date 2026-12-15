@@ -41,14 +41,73 @@ def _accepted(item: dict[str, Any]) -> bool:
     )
 
 
+def _figure_code(mark: Any) -> str:
+    code = mark.figure.code
+    return str(code.value if hasattr(code, "value") else code).strip()
+
+
+def _positive_legs(mark: Any) -> dict[str, float]:
+    found: dict[str, float] = {}
+    for key, value in (mark.figure.legs or {}).items():
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            continue
+        if number > 0:
+            found[str(key)] = number
+    return found
+
+
+def figure_snapshot(mark: Any) -> dict[str, Any]:
+    """Huella de la figura real. No usa las notas."""
+    legs = {key: round(value * 1000.0, 3) for key, value in sorted(_positive_legs(mark).items())}
+    return {
+        "figure": _figure_code(mark),
+        "legs_mm": legs,
+        "cut_length_m": round(float(mark.cut_length_m), 6),
+    }
+
+
+def mark_geometry_incomplete(mark: Any) -> bool:
+    """Figura 51 con longitud de corte y menos de cuatro tramos.
+
+    El criterio es la geometría guardada. Borrar un texto de las notas no la completa.
+    """
+    if _figure_code(mark) != "51":
+        return False
+    try:
+        cut = float(mark.cut_length_m)
+    except (TypeError, ValueError):
+        return False
+    if cut <= 0:
+        return False
+    return len(_positive_legs(mark)) < 4
+
+
+def _resolution_matches(item: dict[str, Any], mark: Any) -> bool:
+    if not _accepted(item):
+        return False
+    current = figure_snapshot(mark)
+    recorded_legs = item.get("legs_mm") or {}
+    if str(item.get("figure") or "") != current["figure"]:
+        return False
+    if dict(recorded_legs) != current["legs_mm"]:
+        return False
+    try:
+        recorded_cut = float(item.get("cut_length_m"))
+    except (TypeError, ValueError):
+        return False
+    return abs(recorded_cut - current["cut_length_m"]) <= 1e-6
+
+
 def pending_geometry_marks(schedule: Any) -> list[str]:
     resolved = _resolutions(schedule)
     pending: list[str] = []
     for mark in schedule.marks:
-        if REVIEW_TOKEN not in (mark.notes or ""):
+        if not mark_geometry_incomplete(mark):
             continue
         item = resolved.get(mark.mark)
-        if item is None or not _accepted(item):
+        if item is None or not _resolution_matches(item, mark):
             pending.append(mark.mark)
     return pending
 
@@ -85,18 +144,15 @@ def accept_cut_length(
         raise ReviewValidationError(
             "La resolución exige revisor y motivo. No se inventan tramos."
         )
-    known = {item.mark for item in schedule.marks}
-    if target not in known:
+    known = {item.mark: item for item in schedule.marks}
+    mark_row = known.get(target)
+    if mark_row is None:
         raise ReviewValidationError(f"La marca {target} no está en la cartilla.")
-    flagged = [
-        item.mark
-        for item in schedule.marks
-        if item.mark == target and REVIEW_TOKEN in (item.notes or "")
-    ]
-    if not flagged:
+    if not mark_geometry_incomplete(mark_row):
         raise ReviewValidationError(
-            f"La marca {target} no está marcada como geometría por resolver."
+            f"La marca {target} no tiene una figura 51 incompleta en sus tramos."
         )
+    snapshot = figure_snapshot(mark_row)
     kept = [
         item
         for item in (schedule.geometry_resolutions or [])
@@ -109,6 +165,9 @@ def accept_cut_length(
             "reviewer": reviewer.strip(),
             "reason": reason.strip(),
             "timestamp": datetime.now(UTC).isoformat(),
+            "figure": snapshot["figure"],
+            "legs_mm": snapshot["legs_mm"],
+            "cut_length_m": snapshot["cut_length_m"],
         }
     )
     schedule.geometry_resolutions = kept

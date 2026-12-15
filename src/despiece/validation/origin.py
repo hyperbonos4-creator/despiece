@@ -144,6 +144,21 @@ def assert_provenance(schedule: Any) -> None:
         )
 
 
+def provenance_authorizes_approval(schedule: Any) -> bool:
+    """Solo un registro firmado, grabado al crear la cartilla, autoriza un sello nuevo.
+
+    Un documento sin ese registro no se aprueba. No se rellena solo y no se
+    deduce del contenido. Las cartillas ya selladas antes de este registro
+    siguen verificándose: esta función no interviene en esa verificación.
+    """
+    origin = str(getattr(schedule, "origin_type", "") or "").strip()
+    stored = dict(getattr(schedule, "provenance", None) or {})
+    if origin not in {ORIGIN_DERIVED, ORIGIN_BBS} or not stored:
+        return False
+    assert_provenance(schedule)
+    return True
+
+
 def is_derived(schedule: Any) -> bool:
     origin = str(getattr(schedule, "origin_type", "") or "").strip()
     stored = dict(getattr(schedule, "provenance", None) or {})

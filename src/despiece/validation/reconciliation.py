@@ -973,9 +973,20 @@ def assert_can_seal(
     approved: InterpretationResult | None = None,
 ) -> None:
     """Se ejecuta antes del HMAC. Las notas no autorizan. Un pendiente no firma."""
-    from despiece.validation.origin import assert_provenance, is_derived
+    from despiece.validation.origin import (
+        assert_provenance,
+        is_derived,
+        provenance_authorizes_approval,
+    )
 
     assert_provenance(schedule)
+    if not provenance_authorizes_approval(schedule):
+        raise ReviewValidationError(
+            "PROVENANCE_REQUIRED: la cartilla no tiene un origen firmado al crearla. "
+            "No se aprueba un documento sin procedencia verificable, ni se migra en silencio. "
+            "Quitar origin_type y el registro no lo convierte en un BBS histórico. "
+            "Vuelva a importar el archivo de origen o la interpretación."
+        )
     derived = is_derived(schedule)
     stored = schedule.reconciliation_manifest or {}
 

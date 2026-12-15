@@ -2,7 +2,7 @@
 
 Master estaba en `fdf3850`, el mismo árbol que el snapshot auditado (solo cambian los finales de línea). No había un H4 previo que rehacer. La verdad-terreno y las cartillas históricas no se modificaron.
 
-La suite pasa de 312 a **368 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
+La suite pasa de 312 a **373 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
 
 | # | Defecto | Causa | Corrección | Prueba |
 |---|---|---|---|---|
@@ -22,6 +22,17 @@ La suite pasa de 312 a **368 passed**. `cli.py` pasa de 35 % a 66 % de cobertura
 ## sample_beam y el plan de ejemplo
 
 `review-apply` de `sample_beam.dxf` con `--auto-accept-high` sigue en código 1. Nada de ese plano es confianza alta: hay vigas sin luz y cantidades de estribo que el texto no da. Aprobarlo exigiría convertir la separación en cantidad o inventar la luz. No se hizo. La columna C-101, ella sola y aceptada por el ingeniero, ya no queda `UNRESOLVED` en el `#5`.
+
+## Segunda pasada
+
+Quedaban cuatro huecos. Se cerraron así:
+
+1. Borrar `origin_type`, el registro firmado, el manifiesto y el marcador de las notas ya no sella. Una aprobación nueva exige procedencia HMAC grabada al crear la cartilla (`schedule_from_rows` o `schedule_from_interpretation`). No hay migración silenciosa: un JSON anterior, sin ese registro, queda marcado `PROVENANCE_REQUIRED` y hay que volver a importar el archivo de origen. Los sellos v2 y v3 ya emitidos se siguen verificando; esa verificación no crea un sello nuevo.
+2. La figura 51 incompleta se decide por el código y los tramos, no por el texto `GEOMETRY_REVIEW_REQUIRED` en las notas. La resolución guarda figura, tramos y longitud de corte. Si no coinciden con la barra, no cuenta. `verify_schedule` sigue avisando `geom.shape51_review` aunque se borren las notas, y reconocer el aviso no sella.
+3. `main()` ya no relanza `typer.Exit`. Un error que sale del comando, como un DWG sin ODA, imprime el mensaje y termina. No aparece `Traceback` ni `typer.exceptions.Exit`.
+4. `examples/real/dxf/uk_sample.dxf` y los CSV `gold_truth_elements.csv` y `gold_truth_element_bars.csv` entran al repositorio con excepción de `.gitignore`, para que CI no los omita. El resto de `examples/real/dxf/` sigue fuera.
+
+La prueba que construía un sello v2 con `build_schedule` sin procedencia (`test_geometry_edits_and_a_later_correction_invalidate_the_seal`) describía el hueco. Ahora espera `PROVENANCE_REQUIRED`. El sello v2 de un BBS importado sigue en las pruebas de `1001.SDI`.
 
 ## Pendiente
 
