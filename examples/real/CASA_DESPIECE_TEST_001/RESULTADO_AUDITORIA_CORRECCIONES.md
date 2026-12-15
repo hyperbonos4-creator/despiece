@@ -2,7 +2,7 @@
 
 Master estaba en `fdf3850`, el mismo árbol que el snapshot auditado (solo cambian los finales de línea). No había un H4 previo que rehacer. La verdad-terreno y las cartillas históricas no se modificaron.
 
-La suite pasa de 312 a **373 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
+La suite pasa de 312 a **377 passed**. `cli.py` pasa de 35 % a 66 % de cobertura. Ruff, sobre `src`, `tests` y `scripts`, queda en cero.
 
 | # | Defecto | Causa | Corrección | Prueba |
 |---|---|---|---|---|
@@ -33,6 +33,12 @@ Quedaban cuatro huecos. Se cerraron así:
 4. `examples/real/dxf/uk_sample.dxf` y los CSV `gold_truth_elements.csv` y `gold_truth_element_bars.csv` entran al repositorio con excepción de `.gitignore`, para que CI no los omita. El resto de `examples/real/dxf/` sigue fuera.
 
 La prueba que construía un sello v2 con `build_schedule` sin procedencia (`test_geometry_edits_and_a_later_correction_invalidate_the_seal`) describía el hueco. Ahora espera `PROVENANCE_REQUIRED`. El sello v2 de un BBS importado sigue en las pruebas de `1001.SDI`.
+
+## Tercera pasada
+
+1. El HMAC de procedencia ahora incluye `content_binding` (marca, diámetro, figura, corte, cantidad y elementos; no las notas ni los tramos) y `geometry_baseline` (foto de cada figura 51 al crear la cartilla). Copiar el registro de un BBS válido sobre una cartilla derivada no verifica: la huella no es la de esas marcas. Vaciar el manifiesto no salta la conciliación si el origen firmado sigue siendo derivado. No hace falta un registro fuera del JSON: `aprobar-bbs` recibe un solo archivo, y la atadura viaja dentro de la firma. La sesión puede volver a firmar al guardar el id, pero no cambia el origen ni la foto de los tramos.
+2. Añadir C y D a una figura 51 después de importarla no la vuelve completa. Si los tramos no son los de la foto de origen, hace falta resolución. Los tramos que ya traía la cartilla, si eran los cuatro, no se vuelven a pedir.
+3. Cada resolución lleva HMAC con la clave de aprobación. Un registro escrito a mano, aunque copie figura, tramos y corte, no verifica. Solo `resolver-geometria` y `POST /resolve-geometry` lo firman.
 
 ## Pendiente
 

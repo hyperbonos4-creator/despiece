@@ -7,6 +7,9 @@ un WARNING no basta.
 
 from __future__ import annotations
 
+import hashlib
+import hmac
+import json
 from datetime import UTC, datetime
 from typing import Any
 
@@ -84,27 +87,110 @@ def mark_geometry_incomplete(mark: Any) -> bool:
     return len(_positive_legs(mark)) < 4
 
 
-def _resolution_matches(item: dict[str, Any], mark: Any) -> bool:
-    if not _accepted(item):
-        return False
-    current = figure_snapshot(mark)
-    recorded_legs = item.get("legs_mm") or {}
-    if str(item.get("figure") or "") != current["figure"]:
-        return False
-    if dict(recorded_legs) != current["legs_mm"]:
+def _norm_legs(legs: dict[str, Any] | None) -> dict[str, float]:
+    found: dict[str, float] = {}
+    for key, value in (legs or {}).items():
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            continue
+        found[str(key)] = round(number, 3)
+    return dict(sorted(found.items()))
+
+
+def _resolution_payload(item: dict[str, Any]) -> dict[str, Any]:
+    try:
+        cut = round(float(item.get("cut_length_m") or 0), 6)
+    except (TypeError, ValueError):
+        cut = 0.0
+    return {
+        "mark": str(item.get("mark") or ""),
+        "action": str(item.get("action") or ""),
+        "reviewer": str(item.get("reviewer") or ""),
+        "reason": str(item.get("reason") or ""),
+        "timestamp": str(item.get("timestamp") or ""),
+        "figure": str(item.get("figure") or ""),
+        "legs_mm": _norm_legs(item.get("legs_mm") or {}),
+        "cut_length_m": cut,
+    }
+
+
+def sign_resolution(item: dict[str, Any]) -> str:
+    """HMAC de la resolución. Un registro escrito a mano no verifica."""
+    from despiece.validation.approval_seal import require_approval_secret
+
+    secret = require_approval_secret().encode("utf-8")
+    raw = json.dumps(
+        _resolution_payload(item),
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hmac.new(secret, raw.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def _resolution_seal_ok(item: dict[str, Any]) -> bool:
+    seal = str(item.get("seal") or "").strip().lower()
+    if len(seal) != 64:
         return False
     try:
-        recorded_cut = float(item.get("cut_length_m"))
+        expected = sign_resolution(item)
+    except Exception:  # noqa: BLE001
+        return False
+    return hmac.compare_digest(seal, expected)
+
+
+def _same_snapshot(recorded: dict[str, Any], current: dict[str, Any]) -> bool:
+    if str(recorded.get("figure") or "") != current["figure"]:
+        return False
+    if _norm_legs(recorded.get("legs_mm") or {}) != current["legs_mm"]:
+        return False
+    try:
+        cut = float(recorded.get("cut_length_m"))
     except (TypeError, ValueError):
         return False
-    return abs(recorded_cut - current["cut_length_m"]) <= 1e-6
+    return abs(cut - current["cut_length_m"]) <= 1e-6
+
+
+def _baseline_for(schedule: Any, mark_name: str) -> dict[str, Any] | None:
+    rows = (schedule.provenance or {}).get("geometry_baseline") or []
+    for item in rows:
+        if isinstance(item, dict) and str(item.get("mark") or "") == mark_name:
+            return item
+    return None
+
+
+def mark_requires_resolution(schedule: Any, mark: Any) -> bool:
+    """Hace falta resolución si la figura 51 nació incompleta o los tramos cambiaron.
+
+    Los tramos que ya traía la cartilla al importarla no se piden de nuevo.
+    Añadir C o D después no convierte la figura en aprobable por sí solo.
+    """
+    if _figure_code(mark) != "51":
+        return False
+    try:
+        if float(mark.cut_length_m) <= 0:
+            return False
+    except (TypeError, ValueError):
+        return False
+    current = figure_snapshot(mark)
+    baseline = _baseline_for(schedule, mark.mark)
+    if baseline is None or not _same_snapshot(baseline, current):
+        return True
+    return len(current["legs_mm"]) < 4
+
+
+def _resolution_matches(item: dict[str, Any], mark: Any) -> bool:
+    if not _accepted(item) or not _resolution_seal_ok(item):
+        return False
+    return _same_snapshot(item, figure_snapshot(mark))
 
 
 def pending_geometry_marks(schedule: Any) -> list[str]:
     resolved = _resolutions(schedule)
     pending: list[str] = []
     for mark in schedule.marks:
-        if not mark_geometry_incomplete(mark):
+        if not mark_requires_resolution(schedule, mark):
             continue
         item = resolved.get(mark.mark)
         if item is None or not _resolution_matches(item, mark):
@@ -148,26 +234,26 @@ def accept_cut_length(
     mark_row = known.get(target)
     if mark_row is None:
         raise ReviewValidationError(f"La marca {target} no está en la cartilla.")
-    if not mark_geometry_incomplete(mark_row):
+    if not mark_requires_resolution(schedule, mark_row):
         raise ReviewValidationError(
-            f"La marca {target} no tiene una figura 51 incompleta en sus tramos."
+            f"La marca {target} no tiene una figura 51 pendiente de resolución."
         )
     snapshot = figure_snapshot(mark_row)
+    record = {
+        "mark": target,
+        "action": ACCEPT_CUT,
+        "reviewer": reviewer.strip(),
+        "reason": reason.strip(),
+        "timestamp": datetime.now(UTC).isoformat(),
+        "figure": snapshot["figure"],
+        "legs_mm": snapshot["legs_mm"],
+        "cut_length_m": snapshot["cut_length_m"],
+    }
+    record["seal"] = sign_resolution(record)
     kept = [
         item
         for item in (schedule.geometry_resolutions or [])
         if str(item.get("mark") or "") != target
     ]
-    kept.append(
-        {
-            "mark": target,
-            "action": ACCEPT_CUT,
-            "reviewer": reviewer.strip(),
-            "reason": reason.strip(),
-            "timestamp": datetime.now(UTC).isoformat(),
-            "figure": snapshot["figure"],
-            "legs_mm": snapshot["legs_mm"],
-            "cut_length_m": snapshot["cut_length_m"],
-        }
-    )
+    kept.append(record)
     schedule.geometry_resolutions = kept

@@ -162,7 +162,7 @@ Un DWG sin cartilla BBS no alimenta el plan de corte.
 **Integridad vs autenticidad:** SHA-256 detecta cambios si se conserva la huella;
 `approval_seal` (HMAC con `DESPIECE_APPROVAL_SECRET`) incluye el `status`.
 Una cartilla sin manifiesto sigue en `despiece.approval_seal.v2` y se verifica igual que antes.
-`origin_type` y `provenance` se asignan al crear la cartilla (`INTERPRETATION_DERIVED` o `IMPORTED_BBS`) y se firman aparte. No se leen de las notas. Un sello nuevo exige ese registro; quitarlo no autoriza la aprobación ni migra el archivo. El payload v3 no cambia.
+`origin_type` y `provenance` se asignan al crear la cartilla (`INTERPRETATION_DERIVED` o `IMPORTED_BBS`) y se firman aparte. La firma incluye la huella de las marcas y la foto de los tramos de cada figura 51, así el registro no se traslada a otro archivo. No se leen de las notas. Un sello nuevo exige ese registro; quitarlo no autoriza la aprobación ni migra el archivo. El payload v3 no cambia.
 Una aprobación con manifiesto usa `despiece.approval_seal.v3`: el registro añade
 `reconciliation_manifest_hash` y no altera los bytes del registro v2.
 Antes de firmar se reconstruye la conciliación. Un diámetro desconocido, una cantidad
