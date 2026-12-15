@@ -1,6 +1,6 @@
-# CASA_DESPIECE_TEST_001 — corrida ciega (2026-12-15T04:49:29+00:00)
+# CASA_DESPIECE_TEST_001 — corrida ciega (2026-12-15T04:59:01+00:00)
 
-Versión 0.1.0. Commit fdf38505fcd042b4cb09ccf20774067e75329cd1. Python 3.12.3.
+Versión 0.1.0. Commit 91f4c9cf58ece32194348a35f7bd4e8d31ff9705. Python 3.12.3.
 Originales intactos: True.
 
 Elementos en planta: 86/86 (ids idénticos: True).
