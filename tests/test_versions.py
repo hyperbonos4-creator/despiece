@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 import pytest
 from fastapi.testclient import TestClient
+from test_cut_plan_svg import _approved
 from typer.testing import CliRunner
 
 import despiece.web.app as web_app
@@ -13,8 +14,6 @@ from despiece.cli import app as cli_app
 from despiece.visualization.versions import EMPTY_NOTE, mark_history, record_version, snapshot
 from despiece.web import session_store as session_store_mod
 from despiece.web.session_store import SessionStore
-
-from test_cut_plan_svg import _approved
 
 
 @dataclass
@@ -177,6 +176,7 @@ def test_web_apply_records_an_approved_version_and_a_blocked_apply_records_nothi
     tmp_path, monkeypatch
 ):
     from test_web_api import _seed_approvable_session
+
     from despiece.validation.approval_seal import APPROVAL_SECRET_ENV
 
     monkeypatch.setattr(session_store_mod, "ROOT", tmp_path / "web_sessions")

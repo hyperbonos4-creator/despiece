@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+import despiece.web.app as web_app
 from despiece.export.excel import export_schedule_excel
 from despiece.export.json_export import export_schedule_json
 from despiece.export.supplier import export_supplier_bundle
@@ -22,10 +23,10 @@ from despiece.validation import (
     sha256_file,
     verify_schedule,
 )
+from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 from despiece.visualization.linking.index import build_link_index
 from despiece.web import session_store as session_store_mod
 from despiece.web.app import app
-import despiece.web.app as web_app
 from despiece.web.session_store import SessionStore
 
 
@@ -45,6 +46,7 @@ def _approve_with_artifacts(tmp_path: Path):
         )
     ]
     schedule = build_schedule(bars, project_name="R8")
+    attach_provenance(schedule, origin_type=ORIGIN_BBS, project_id="R8")
     report = verify_schedule(schedule, acknowledge_warnings=True)
     approved = mark_schedule_approved(
         schedule, reviewed_by="Ing. Pérez", verification=report

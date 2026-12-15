@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html import escape as html_escape
 from pathlib import Path
 
@@ -183,7 +183,12 @@ async def create_session(
         raise HTTPException(400, f"No se pudo interpretar el plano: {exc}") from exc
 
     try:
-        schedule = schedule_from_interpretation(result, prepared_by="despiece-web")
+        schedule = schedule_from_interpretation(
+            result, prepared_by="despiece-web", source_file=str(dest)
+        )
+        from despiece.validation.origin import stamp_session
+
+        stamp_session(schedule, session.id)
     except ScheduleBuildError as exc:
         raise HTTPException(
             status_code=400,
@@ -215,6 +220,215 @@ async def create_session(
         "propuesta_xlsx": str(excel_path),
         "propuesta_json": str(json_path),
     }
+    store.save(session)
+    return _session_payload(session)
+
+
+_BBS_SUFFIXES = {".sdi", ".xls", ".xlsx", ".csv", ".json"}
+
+
+@app.post("/api/sessions/import-bbs")
+async def import_bbs_session(
+    file: UploadFile = File(...),
+    project_name: str = Form(""),
+) -> dict:
+    """Carga una cartilla SDI, Excel, CSV o JSON en una sesión. Origen IMPORTED_BBS."""
+    from despiece.bbs.convert import load_bbs_rows, schedule_from_rows
+
+    filename = Path(file.filename or "cartilla.sdi").name
+    suffix = Path(filename).suffix.lower()
+    if suffix not in _BBS_SUFFIXES:
+        raise HTTPException(
+            400,
+            "Suba una cartilla .sdi, .xls, .xlsx, .csv o .json.",
+        )
+    name = project_name.strip() or Path(filename).stem
+    session = store.create(project_name=name, source_filename=filename)
+    dest = session.dir() / f"source{suffix}"
+    dest.write_bytes(await file.read())
+    try:
+        rows = load_bbs_rows(dest)
+        schedule = schedule_from_rows(
+            rows,
+            project_name=name,
+            project_code=Path(filename).stem,
+            source_file=dest,
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    from despiece.validation.origin import stamp_session
+
+    stamp_session(schedule, session.id)
+    json_path = export_schedule_json(schedule, session.dir() / "propuesta.json")
+    excel_path = export_schedule_excel(schedule, session.dir() / "propuesta.xlsx")
+    session.schedule = schedule
+    record_version(session, schedule, "bbs_importada")
+    session.files = {
+        "propuesta_json": str(json_path),
+        "propuesta_xlsx": str(excel_path),
+        "bbs_source": str(dest),
+    }
+    store.save(session)
+    return _session_payload(session)
+
+
+class GeometryResolutionPayload(BaseModel):
+    mark: str = ""
+    row_id: str = ""
+    reviewer: str
+    reason: str
+
+
+class GeometryCorrectionPayload(BaseModel):
+    mark: str = ""
+    row_id: str = ""
+    reviewer: str
+    reason: str
+    evidence: str
+
+
+@app.post("/api/sessions/{session_id}/resolve-geometry")
+def resolve_geometry(session_id: str, payload: GeometryResolutionPayload) -> dict:
+    """El ingeniero acepta la longitud de corte ya escrita. No inventa tramos."""
+    from despiece.validation.geometry_review import accept_cut_length
+
+    try:
+        session = store.load(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Sesión no encontrada") from exc
+    schedule = session.schedule
+    if schedule is None:
+        raise HTTPException(400, "La sesión no tiene cartilla.")
+    if session.approved_schedule is not None:
+        raise HTTPException(400, "La cartilla aprobada no se modifica. Abra un borrador.")
+    try:
+        accept_cut_length(
+            schedule,
+            payload.mark,
+            reviewer=payload.reviewer,
+            reason=payload.reason,
+            row_id=payload.row_id,
+        )
+    except ReviewValidationError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    json_path = export_schedule_json(schedule, session.dir() / "propuesta.json")
+    session.files["propuesta_json"] = str(json_path)
+    session.schedule = schedule
+    store.save(session)
+    return _session_payload(session)
+
+
+@app.post("/api/sessions/{session_id}/correct-geometry")
+def correct_geometry_session(session_id: str, payload: GeometryCorrectionPayload) -> dict:
+    """Registra una corrección geométrica. No reescribe la foto importada."""
+    from despiece.validation.geometry_review import correct_geometry
+
+    try:
+        session = store.load(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Sesión no encontrada") from exc
+    schedule = session.schedule
+    if schedule is None:
+        raise HTTPException(400, "La sesión no tiene cartilla.")
+    if session.approved_schedule is not None:
+        raise HTTPException(400, "La cartilla aprobada no se modifica. Abra un borrador.")
+    try:
+        correct_geometry(
+            schedule,
+            payload.mark,
+            reviewer=payload.reviewer,
+            reason=payload.reason,
+            evidence=payload.evidence,
+            row_id=payload.row_id,
+        )
+    except ReviewValidationError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    json_path = export_schedule_json(schedule, session.dir() / "propuesta.json")
+    session.files["propuesta_json"] = str(json_path)
+    session.schedule = schedule
+    store.save(session)
+    return _session_payload(session)
+
+
+@app.post("/api/sessions/{session_id}/approve-bbs")
+def approve_bbs_session(
+    session_id: str,
+    reviewed_by: str = Form(...),
+    acknowledge_warnings: str = Form(""),
+) -> dict:
+    """Sella una cartilla importada. Las mismas reglas que la llamada directa."""
+    from despiece.export.supplier import export_supplier_bundle
+    from despiece.validation import mark_schedule_approved, verify_schedule
+    from despiece.validation.artifacts import bind_approval_artifacts
+    from despiece.validation.types import VerificationStatus
+
+    try:
+        session = store.load(session_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Sesión no encontrada") from exc
+    schedule = session.schedule
+    if schedule is None:
+        raise HTTPException(400, "La sesión no tiene cartilla.")
+    if (schedule.origin_type or "") != "IMPORTED_BBS":
+        raise HTTPException(
+            400,
+            "PROVENANCE_REQUIRED: solo se sella aquí una cartilla IMPORTED_BBS "
+            "con procedencia firmada al importarla.",
+        )
+    ack = acknowledge_warnings.strip().lower() in {"1", "true", "yes", "on"}
+    verification = verify_schedule(schedule, acknowledge_warnings=ack)
+    if not verification.approval_eligible:
+        code = (
+            409
+            if verification.status == VerificationStatus.REVIEW_REQUIRED
+            else 400
+        )
+        raise HTTPException(
+            code,
+            {
+                "code": verification.status.value,
+                "message": (
+                    "La cartilla no es elegible. Una figura incompleta exige "
+                    "resolución explícita; un WARNING exige reconocimiento."
+                ),
+                "summary": verification.summary,
+            },
+        )
+    try:
+        sealed = mark_schedule_approved(
+            schedule, reviewed_by=reviewed_by, verification=verification
+        )
+    except ReviewValidationError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    excel = export_schedule_excel(sealed, session.dir() / "aprobada.xlsx")
+    json_path = export_schedule_json(sealed, session.dir() / "aprobada.json")
+    try:
+        bundle = export_supplier_bundle(sealed, session.dir(), stem="pedido")
+    except ReviewValidationError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    bind_approval_artifacts(
+        sealed,
+        {
+            "aprobada_xlsx": excel,
+            "aprobada_json": json_path,
+            "proveedor_xlsx": bundle["excel"],
+            "proveedor_csv": bundle["csv"],
+            "proveedor_json": bundle["json"],
+        },
+    )
+    meta = session.dir() / "aprobacion_meta.json"
+    meta.write_text(sealed.model_dump_json(indent=2), encoding="utf-8")
+    session.approved_schedule = sealed
+    session.files.update(
+        {
+            "aprobada_xlsx": str(excel),
+            "aprobada_json": str(json_path),
+            "proveedor_xlsx": str(bundle["excel"]),
+            "proveedor_csv": str(bundle["csv"]),
+            "proveedor_json": str(bundle["json"]),
+            "aprobacion_meta": str(meta),
+        }
+    )
     store.save(session)
     return _session_payload(session)
 
@@ -361,7 +575,7 @@ def apply_session_review(
 
     if reviewed_by:
         session.review.reviewed_by = reviewed_by
-    session.review.reviewed_at = datetime.now(timezone.utc)
+    session.review.reviewed_at = datetime.now(UTC)
 
     try:
         approved = apply_review(session.interpretation, session.review)
@@ -384,7 +598,11 @@ def apply_session_review(
         approved,
         prepared_by=reviewer,
         status="draft",
+        source_file=session.drawing_path or None,
     )
+    from despiece.validation.origin import stamp_session
+
+    stamp_session(draft, session.id)
     commit_reconciliation(draft, report, session.interpretation)
     verification = verify_schedule(draft, acknowledge_warnings=acknowledge_warnings)
     if not report.approvable:
@@ -709,8 +927,8 @@ def post_selection(session_id: str, payload: SelectionPayload) -> dict:
     """Echo de selección mark/handle/xy (stateless) + highlight."""
     from despiece.visualization.linking.index import build_link_index
     from despiece.visualization.overlays.highlight import highlight_payload
-    from despiece.visualization.selection.sync import apply_selection
     from despiece.visualization.schedule_viewer.detail_panel import mark_detail
+    from despiece.visualization.selection.sync import apply_selection
 
     try:
         session = store.load(session_id)
@@ -798,6 +1016,23 @@ def _load_session_verification(session) -> dict | None:
     return None
 
 
+def _geometry_reviews(schedule) -> list[dict]:
+    if schedule is None:
+        return []
+    from despiece.validation.geometry_review import pending_geometry_marks
+
+    pending = set(pending_geometry_marks(schedule))
+    return [
+        {
+            "mark": mark.mark,
+            "notes": mark.notes,
+            "cut_length_m": mark.cut_length_m,
+        }
+        for mark in schedule.marks
+        if mark.mark in pending
+    ]
+
+
 def _session_payload(session) -> dict:
     interpretation = session.interpretation
     review = session.review
@@ -861,6 +1096,8 @@ def _session_payload(session) -> dict:
         "has_approved": session.approved_schedule is not None
         and (schedule is not None)
         and (schedule.status or "").strip().lower() == "approved",
+        "origin_type": schedule.origin_type if schedule else "",
+        "geometry_reviews": _geometry_reviews(schedule),
         "identity_status": review.identity_status if review else "resolved",
         "identity_notes": list(review.identity_notes) if review else [],
     }

@@ -32,26 +32,27 @@
   {
     "id": "AS-01",
     "scenario": "Una única línea cercana sin líder ni contexto estructural",
-    "input": "fixture de asociación pendiente",
+    "input": "07_ASOCIACION/AS-01.dxf",
     "expected": "candidata, no vínculo aprobado solo por proximidad"
   },
   {
     "id": "AS-02",
     "scenario": "Dos líneas cercanas a un texto",
-    "input": "fixture de asociación ambigua",
+    "input": "07_ASOCIACION/AS-02.dxf",
     "expected": "ninguna longitud asignada; needs_review=true"
   },
   {
     "id": "AS-03",
     "scenario": "Líder conectado a una geometría",
-    "input": "fixture con líder",
+    "input": "07_ASOCIACION/AS-03.dxf",
     "expected": "vínculo respaldado por entidad líder y trazabilidad"
   },
   {
     "id": "TR-01",
     "scenario": "Cartilla de verdad-terreno",
     "input": "cartilla_maestra.xlsx",
-    "expected": "7 marcas y 106 elementos con asociaciones de cantidades coherentes"
+    "expected": "7 marcas y 86 elementos con asociaciones de cantidades coherentes",
+    "correccion": "El caso decía 106 elementos. La verdad-terreno tiene 86 (21 columnas + 32 vigas + 21 zapatas + 12 paneles). No hay 20 elementos adicionales documentados; se corrige el caso, no la verdad-terreno."
   },
   {
     "id": "TR-02",

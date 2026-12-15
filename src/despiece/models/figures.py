@@ -7,7 +7,7 @@ from enum import Enum
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
-class FigureCode(str, Enum):
+class FigureCode(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     """Códigos de figura estándar del motor (extensibles)."""
 
     STRAIGHT = "01"  # Recta

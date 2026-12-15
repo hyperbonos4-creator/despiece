@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC
+
 from despiece.optimization.types import CutPattern, CutPiece, CutPlan, DiameterCutPlan, WasteReport
 from despiece.visualization.cut_plan_svg import render_plan_svg
 
@@ -103,7 +105,7 @@ def test_corte_page_uses_only_the_session_plan(tmp_path, monkeypatch):
 
 
 def _approved(project: str):
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from despiece.geometry.figures_factory import straight
     from despiece.models.bar import BarMark
@@ -125,7 +127,7 @@ def _approved(project: str):
     )
     schedule.status = "approved"
     schedule.reviewed_by = "Ing. Pérez"
-    schedule.approved_at = datetime.now(timezone.utc)
+    schedule.approved_at = datetime.now(UTC)
     schedule.approval_engine_version = "test"
     schedule.approval_verification_status = "pass"
     schedule.approval_verification_hash = "ab" * 32

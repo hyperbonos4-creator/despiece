@@ -61,7 +61,7 @@ def propose_beam_despiece(
         warnings.append(
             ProposalWarning(
                 code=WarningCode.MISSING_LENGTH,
-                message="No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",
+                message="No se encontró longitud de la viga; no se generaron longitudinales con medida confiable.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                 field="length_m",
             )
         )
@@ -138,7 +138,7 @@ def propose_beam_despiece(
         warnings.append(
             ProposalWarning(
                 code=WarningCode.MISSING_SECTION,
-                message="Hay estribos en el texto, pero la sección no está medida; no se genera el estribo.",
+                message="Hay estribos en el texto, pero la sección no está medida; no se genera el estribo.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                 field="section",
             )
         )

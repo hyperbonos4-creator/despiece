@@ -132,7 +132,7 @@ No añadir la herramienta a `pyproject.toml` / runtime.
 - [x] Suite Windows 147 passed (referencia del cierre UX 1d)
 
 **Congelado:** no modificar anchos sticky salvo regresión real.  
-La suite Windows posterior a ese cierre está en **312 passed** (cámara, Fase 3, visor, estación de trabajo, unidades CAD, asociación geométrica, interpretación de la casa e integridad técnica de la conciliación). Eso no reabre los anchos.
+La suite posterior a ese cierre está en **395 passed** (cámara, Fase 3, visor, estación de trabajo, unidades CAD, asociación geométrica, interpretación de la casa, integridad técnica de la conciliación y procedencia firmada). Eso no reabre los anchos.
 
 ### Controles de la estación en `/view` (sin tocar los anchos sticky)
 
@@ -148,6 +148,6 @@ Añadidos después del cierre UX 1d. Siguen el mismo brief (sobrios, sin color d
 | Panel de discrepancias | Columna derecha | `data-state`: conflicto / revisar / limpio |
 | Trazabilidad (`.trace-*`) e historial (`.trace-history`, `.hist-*`) | Inspector | Estados ok / warn / conflict / pending / missing / blocked con etiqueta de texto, no solo color; «Hubo cambios» en ámbar |
 
-Versión de caché de `view.js`, `view.css` y `barshape.js`: `?v=ws10` (subirla en `view.html` con cada cambio). La estación de revisión carga `app.js?v=ws13`: cada fila guarda `proposal_id` además del rótulo del plano, y un 409 de conciliación muestra las especificaciones pendientes sin ofrecer el reconocimiento de WARNING como salida.
+Versión de caché de `view.js`, `view.css` y `barshape.js`: `?v=ws10` (subirla en `view.html` con cada cambio). La estación de revisión carga `app.js?v=ws14`: cada fila guarda `proposal_id` además del rótulo del plano, un 409 de conciliación muestra las especificaciones pendientes sin ofrecer el reconocimiento de WARNING como salida, y desde la misma estación se carga una cartilla SDI, Excel, CSV o JSON, se acepta la longitud de corte de una figura incompleta y se aprueba con el mismo sello.
 
 La estación `ws10` dibuja el esquema de tramos en la cartilla y en el inspector, explica el conflicto CAD ↔ cartilla aparte de la diferencia de pesos, acerca el plano al elegir una marca, mide dos puntos en las unidades del archivo y deja arrastrar el ancho de capas, el de la cartilla y el alto del inspector. Los anchos sticky de UX 1d no cambian.

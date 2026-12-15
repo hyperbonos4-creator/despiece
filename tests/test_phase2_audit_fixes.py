@@ -7,8 +7,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+import despiece.web.app as web_app
 from despiece.bbs.convert import load_bbs_rows, schedule_from_rows
 from despiece.cad.importer import import_drawing
+from despiece.export.json_export import export_drawing_json
 from despiece.geometry.figures_factory import straight
 from despiece.models.bar import BarInstance, BarMark
 from despiece.models.drawing import DrawingEntity, DrawingSnapshot
@@ -17,13 +19,12 @@ from despiece.models.schedule import Schedule
 from despiece.schedule.builder import build_schedule
 from despiece.schedule.grouper import group_bars
 from despiece.validation import mark_schedule_approved, verify_schedule
+from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 from despiece.visualization.linking.index import build_link_index, linked_mark_ratio
 from despiece.visualization.selection.sync import apply_selection
 from despiece.web import session_store as session_store_mod
 from despiece.web.app import app
 from despiece.web.session_store import SessionStore
-import despiece.web.app as web_app
-from despiece.export.json_export import export_drawing_json, export_schedule_json
 
 REAL = Path(__file__).resolve().parents[1] / "examples" / "real"
 SDI = REAL / "1001.SDI"
@@ -51,6 +52,7 @@ def test_h1_viewer_rejects_tampered_approved(tmp_path, monkeypatch):
         )
     ]
     schedule = build_schedule(bars, project_name="H1")
+    attach_provenance(schedule, origin_type=ORIGIN_BBS, project_id="H1")
     report = verify_schedule(schedule, acknowledge_warnings=True)
     approved = mark_schedule_approved(
         schedule, reviewed_by="Ing. Pérez", verification=report

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from despiece.models.proposal import InterpretationResult
@@ -13,6 +14,15 @@ from despiece.models.review import ReviewSession
 from despiece.models.schedule import Schedule
 
 ROOT = Path.cwd() / "output" / "web_sessions"
+_SESSION_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def assert_session_id(session_id: str) -> str:
+    """Rechaza ids que salgan de la carpeta de sesiones."""
+    token = (session_id or "").strip()
+    if not _SESSION_ID.fullmatch(token):
+        raise KeyError(session_id)
+    return token
 
 
 @dataclass
@@ -42,7 +52,7 @@ class SessionStore:
         sid = uuid.uuid4().hex[:12]
         session = WorkSession(
             id=sid,
-            created_at=datetime.now(timezone.utc).isoformat(),
+            created_at=datetime.now(UTC).isoformat(),
             project_name=project_name,
             source_filename=source_filename,
         )
@@ -51,7 +61,12 @@ class SessionStore:
         return session
 
     def path(self, session_id: str) -> Path:
-        return ROOT / session_id / "session.json"
+        token = assert_session_id(session_id)
+        root = ROOT.resolve()
+        path = (ROOT / token / "session.json").resolve()
+        if path.parent.parent != root:
+            raise KeyError(session_id)
+        return path
 
     def save(self, session: WorkSession) -> None:
         payload = {

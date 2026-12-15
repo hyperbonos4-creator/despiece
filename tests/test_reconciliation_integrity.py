@@ -39,7 +39,6 @@ from despiece.models.review import (
 from despiece.review.io import save_interpretation, save_review
 from despiece.validation import mark_schedule_approved, verify_schedule
 from despiece.validation.approval_seal import (
-    SEAL_V2,
     SEAL_V3,
     approval_evidence_payload,
     assert_approval_seal_valid,
@@ -889,12 +888,10 @@ def test_geometry_edits_and_a_later_correction_invalidate_the_seal():
 
     bare = build_schedule([_bar("L-1", "M010", 4)], project_name="Historico")
     verification = verify_schedule(bare, acknowledge_warnings=True)
-    historical = mark_schedule_approved(
-        bare, reviewed_by=REVIEWER, verification=verification
-    )
-    assert historical.approval_seal_schema == ""
-    assert approval_evidence_payload(historical)["schema"] == SEAL_V2
-    assert_approval_seal_valid(historical)
+    # Un documento sin registro firmado no se sella. No es un BBS histórico:
+    # ese camino solo existe si la procedencia se grabó al importar.
+    with pytest.raises(ReviewValidationError, match="PROVENANCE_REQUIRED"):
+        mark_schedule_approved(bare, reviewed_by=REVIEWER, verification=verification)
 
     result = _scenario()
     session, approved = _accept_incomplete(result)

@@ -41,10 +41,26 @@ def check_geometry(rows: list[BbsRow], profile: ValidationProfile) -> list[Check
     incompat: list[dict] = []
     length_warn: list[dict] = []
     length_block: list[dict] = []
+    shape51_review: list[dict] = []
 
     for row in rows:
         shape = (row.shape or "").strip() or "00"
         legs = _positive_legs(row)
+        present = {key for key in _LEG_KEYS if getattr(row, key) not in (None, 0)}
+        if shape == "51" and row.cut_mm > 0 and present == {"A", "B"}:
+            shape51_review.append(
+                {
+                    "mark": row.mark,
+                    "shape": shape,
+                    "legs_present": ["A", "B"],
+                    "cut_mm": row.cut_mm,
+                    "note": (
+                        "Longitud de corte de la cartilla. "
+                        "No se inventan los tramos C y D. Requiere resolución del ingeniero."
+                    ),
+                }
+            )
+            continue
         min_legs = SHAPE_MIN_LEGS.get(shape)
 
         if min_legs is not None and len(legs) < min_legs:
@@ -74,6 +90,21 @@ def check_geometry(rows: list[BbsRow], profile: ValidationProfile) -> list[Check
                 length_warn.append(detail)
 
     results: list[CheckResult] = []
+
+    if shape51_review:
+        results.append(
+            CheckResult(
+                code="geom.shape51_review",
+                title="Figura 51 con tramos incompletos",
+                severity=CheckSeverity.WARNING,
+                message=(
+                    f"{len(shape51_review)} estribo(s) figura 51 con solo A y B. "
+                    "Se conserva la longitud de corte de la cartilla y no se inventan C ni D. "
+                    "Quedan en REVIEW_REQUIRED hasta una resolución explícita del ingeniero."
+                ),
+                details={"rows": shape51_review[:50]},
+            )
+        )
 
     if incompat:
         results.append(

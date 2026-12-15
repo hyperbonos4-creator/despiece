@@ -34,6 +34,7 @@ from despiece.models.schedule import Schedule
 
 TOKEN = "despiece.reconciliation.v1"
 _LENGTH_FIELDS = {"cut_length", "length", "geometry"}
+_DIAMETER_FIELDS = {"diameter", "diameter_code"}
 
 
 class ReconciliationBlocked(ReviewValidationError):
@@ -244,46 +245,133 @@ def _length_mm(correction: SpecCorrection) -> float | None:
     return None
 
 
+def _active_history(
+    notes: list[SpecCorrection],
+) -> tuple[list[SpecCorrection], list[SpecCorrection]]:
+    """Una corrección que declara a quién reemplaza deja a esa en el historial."""
+    superseded = {
+        item.supersedes.strip()
+        for item in notes
+        if (item.supersedes or "").strip()
+    }
+    active: list[SpecCorrection] = []
+    history: list[SpecCorrection] = []
+    for item in notes:
+        status = (item.status or "active").strip().lower()
+        if item.correction_id and item.correction_id in superseded:
+            status = "superseded"
+        if status in {"superseded", "inactive", "void"}:
+            item.status = "superseded"
+            history.append(item)
+            continue
+        item.status = "active"
+        active.append(item)
+        history.append(item)
+    return active, history
+
+
+def _documented(note: SpecCorrection, reviewer: str) -> bool:
+    who = (note.reviewer or reviewer or "").strip()
+    evidence = (note.source_evidence or note.evidence or "").strip()
+    return bool(who and evidence)
+
+
+def _length_matches(
+    note: SpecCorrection,
+    spec: ReinforcementSpec,
+    own: list[BarAllocation],
+) -> bool:
+    expected_mm = _length_mm(note)
+    if expected_mm is None or not own:
+        return False
+    note.normalized_value = f"{expected_mm:.3f} mm"
+    for item in own:
+        if item.diameter_code != spec.diameter_code:
+            return False
+        actual_mm = item.cut_length_m * 1000.0
+        if abs(actual_mm - expected_mm) > LENGTH_TOLERANCE_MM:
+            return False
+        if spec.figure_code and str(item.geometry.get("figure") or "") != spec.figure_code:
+            return False
+    return True
+
+
+def _diameter_key(value: str) -> str:
+    return (value or "").replace(" ", "").lower()
+
+
+def _diameter_matches(
+    note: SpecCorrection,
+    spec: ReinforcementSpec,
+    own: list[BarAllocation],
+) -> bool:
+    expected = _diameter_key(note.corrected_value or note.value)
+    if not expected or not own:
+        return False
+    note.normalized_value = expected
+    spec_code = _diameter_key(spec.diameter_code)
+    if spec_code and expected != spec_code:
+        return False
+    return all(_diameter_key(item.diameter_code) == expected for item in own)
+
+
 def _correction_status(
     decision: ElementDecision,
     spec: ReinforcementSpec,
     allocations: list[BarAllocation],
     reviewer: str,
-) -> tuple[str, SpecCorrection | None]:
-    """ok, mismatch o incomplete. ok solo si el valor coincide con las barras."""
+) -> tuple[str, list[SpecCorrection]]:
+    """ok, mismatch o incomplete.
+
+    Dos correcciones activas del mismo campo con valores distintos quedan
+    sin resolver. No gana ni la primera ni la última. Campos distintos
+    conviven. El historial, incluidas las reemplazadas, se conserva.
+    """
     notes = [
         item
         for item in decision.corrections
         if item.reinforcement_spec_id == spec.reinforcement_spec_id
     ]
     if not notes:
-        return "incomplete", None
+        return "incomplete", []
+    active, history = _active_history(notes)
+    if not active:
+        return "incomplete", history
     own = [
         item
         for item in allocations
         if item.reinforcement_spec_id == spec.reinforcement_spec_id
     ]
-    for note in notes:
+    by_field: dict[str, list[SpecCorrection]] = {}
+    for note in active:
         if note.proposal_id and note.proposal_id != spec.proposal_id:
-            return "mismatch", None
-        if not (note.reviewer.strip() or reviewer.strip()) or not note.source_evidence.strip():
-            return "incomplete", None
-        if note.field.strip() not in _LENGTH_FIELDS:
-            return "incomplete", None
-        expected_mm = _length_mm(note)
-        if expected_mm is None or not own:
-            return "mismatch", None
-        for item in own:
-            if item.diameter_code != spec.diameter_code:
-                return "mismatch", None
-            actual_mm = item.cut_length_m * 1000.0
-            if abs(actual_mm - expected_mm) > LENGTH_TOLERANCE_MM:
-                return "mismatch", None
-            if spec.figure_code and str(item.geometry.get("figure") or "") != spec.figure_code:
-                return "mismatch", None
-        note.normalized_value = f"{expected_mm:.3f} mm"
-        return "ok", note
-    return "incomplete", None
+            return "mismatch", history
+        by_field.setdefault(note.field.strip(), []).append(note)
+    for field, group in by_field.items():
+        if not all(_documented(item, reviewer) for item in group):
+            return "incomplete", history
+        if field in _LENGTH_FIELDS:
+            norms = {_length_mm(item) for item in group}
+            if None in norms or len({None if item is None else round(item, 3) for item in norms}) != 1:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+                return "mismatch", history
+            chosen = group[0]
+            if not _length_matches(chosen, spec, own):
+                return "mismatch", history
+            for extra in group:
+                extra.normalized_value = chosen.normalized_value
+            continue
+        if field in _DIAMETER_FIELDS:
+            norms = {_diameter_key(item.corrected_value or item.value) for item in group}
+            if "" in norms or len(norms) != 1:
+                return "mismatch", history
+            chosen = group[0]
+            if not _diameter_matches(chosen, spec, own):
+                return "mismatch", history
+            for extra in group:
+                extra.normalized_value = chosen.normalized_value
+            continue
+        return "incomplete", history
+    return "ok", history
 
 
 def _valid_exclusion(decision: ElementDecision | None, spec_id: str):
@@ -558,14 +646,20 @@ def reconcile(
             and decision is not None
             and decision.status == DecisionStatus.CORRECTED
         ):
-            status, applied = _correction_status(decision, spec, allocations, reviewer)
-            if status == "ok" and applied is not None:
+            status, history = _correction_status(decision, spec, allocations, reviewer)
+            if status == "ok" and history:
                 spec.state = ReconciliationState.CORRECTED
                 spec.missing = []
+                active_ids = [
+                    item.correction_id
+                    for item in history
+                    if item.status == "active" and item.correction_id
+                ]
                 for item in allocations:
-                    if item.reinforcement_spec_id == spec.reinforcement_spec_id:
-                        item.correction_id = applied.correction_id
-                applied_corrections.append(applied.model_dump(mode="json"))
+                    if item.reinforcement_spec_id == spec.reinforcement_spec_id and active_ids:
+                        item.correction_id = active_ids[0]
+                for item in history:
+                    applied_corrections.append(item.model_dump(mode="json"))
                 findings.append(
                     ReconciliationFinding(
                         code="correction_verified",
@@ -724,12 +818,26 @@ def render_reconciliation_note(report: ReconciliationReport) -> str:
 def reconciliation_manifest(
     report: ReconciliationReport,
     interpretation: InterpretationResult | None = None,
+    schedule: Schedule | None = None,
 ) -> dict[str, object]:
     """Manifiesto canónico. No sustituye al HMAC: entra en la huella y en el sello v3."""
+    provenance = dict(schedule.provenance or {}) if schedule is not None else {}
     return {
         "schema": "despiece.reconciliation_manifest.v1",
         "inventory_hash": inventory_hash(interpretation) if interpretation is not None else "",
         "reconciliation_digest": report.digest,
+        "schedule_id": str(provenance.get("original_schedule_id") or ""),
+        "session_id": str(provenance.get("source_session_id") or ""),
+        "project_id": str(
+            provenance.get("project_id")
+            or (schedule.project_code if schedule is not None else "")
+            or (schedule.project_name if schedule is not None else "")
+        ),
+        "origin_type": str(
+            (schedule.origin_type if schedule is not None else "")
+            or provenance.get("origin_type")
+            or ""
+        ),
         "approvable": report.approvable,
         "tampered": report.tampered,
         "specs": [
@@ -770,7 +878,9 @@ def commit_reconciliation(
     interpretation: InterpretationResult | None = None,
 ) -> None:
     """Guarda el manifiesto estructurado y un resumen legible en las notas."""
-    schedule.reconciliation_manifest = reconciliation_manifest(report, interpretation)
+    schedule.reconciliation_manifest = reconciliation_manifest(
+        report, interpretation, schedule
+    )
     note = render_reconciliation_note(report)
     previous = schedule.notes or ""
     if TOKEN in previous:
@@ -780,37 +890,18 @@ def commit_reconciliation(
     schedule.notes = f"{previous.rstrip()}\n{note}".strip() if previous.strip() else note
 
 
-def assert_can_seal(
-    schedule: Schedule,
-    *,
-    reconciliation: ReconciliationReport | None = None,
-    interpretation: InterpretationResult | None = None,
-    review: ReviewSession | None = None,
-    approved: InterpretationResult | None = None,
-) -> None:
-    """Se ejecuta antes del HMAC. Un informe pendiente no firma."""
-    if interpretation is not None:
-        fresh = reconcile(
-            interpretation,
-            approved if approved is not None else interpretation,
-            review,
-        )
-        if reconciliation is not None and reconciliation.digest != fresh.digest:
-            raise ReconciliationBlocked(fresh)
-        reconciliation = fresh
-    notes = schedule.notes or ""
-    if reconciliation is None:
-        if TOKEN in notes and "approvable=0" in notes:
-            raise ReviewValidationError(
-                "RECONCILIATION_UNRESOLVED: la cartilla declara especificaciones "
-                "pendientes. No se genera sello."
-            )
-        if TOKEN in notes and "approvable=1" in notes:
-            raise ReviewValidationError(
-                "RECONCILIATION_TAMPERED: la cartilla declara una conciliación "
-                "y la aprobación no recibió el informe."
-            )
-        return
+def _manifest_unresolved(manifest: dict[str, object]) -> bool:
+    if manifest.get("approvable") is False:
+        return True
+    specs = manifest.get("specs") or []
+    if isinstance(specs, list):
+        for spec in specs:
+            if isinstance(spec, dict) and spec.get("state") == ReconciliationState.UNRESOLVED.value:
+                return True
+    return False
+
+
+def _assert_report_consistent(reconciliation: ReconciliationReport) -> None:
     if reconciliation.digest != _digest(reconciliation):
         raise ReviewValidationError(
             "RECONCILIATION_TAMPERED: el informe de conciliación fue alterado."
@@ -824,25 +915,139 @@ def assert_can_seal(
         raise ReviewValidationError(
             "RECONCILIATION_TAMPERED: el informe no coincide con sus especificaciones."
         )
-    if not reconciliation.approvable:
+    if not reconciliation.approvable or actual:
         raise ReconciliationBlocked(reconciliation)
-    stored_manifest = schedule.reconciliation_manifest or {}
-    if stored_manifest:
-        if stored_manifest.get("reconciliation_digest") != reconciliation.digest:
-            raise ReviewValidationError(
-                "RECONCILIATION_TAMPERED: el manifiesto no corresponde "
-                "a la conciliación actual."
-            )
-        if interpretation is not None and stored_manifest.get("inventory_hash") != inventory_hash(
-            interpretation
-        ):
-            raise ReviewValidationError(
-                "RECONCILIATION_TAMPERED: el manifiesto no corresponde al inventario actual."
-            )
-    if f"digest={reconciliation.digest}" not in notes:
+
+
+def _assert_manifest_matches(
+    schedule: Schedule,
+    reconciliation: ReconciliationReport,
+    interpretation: InterpretationResult | None,
+) -> None:
+    stored = schedule.reconciliation_manifest or {}
+    if not stored:
         raise ReviewValidationError(
-            "La cartilla no incluye el resultado de conciliación. "
-            "Verifique de nuevo el documento exacto."
+            "RECONCILIATION_REQUIRED: falta el manifiesto de conciliación de esta cartilla."
         )
-    if "approvable=0" in notes:
-        raise ReconciliationBlocked(reconciliation)
+    if _manifest_unresolved(stored):
+        raise ReviewValidationError(
+            "RECONCILIATION_UNRESOLVED: el manifiesto declara especificaciones pendientes. "
+            "Las notas no autorizan el sello."
+        )
+    if stored.get("reconciliation_digest") != reconciliation.digest:
+        raise ReviewValidationError(
+            "RECONCILIATION_TAMPERED: el manifiesto no corresponde a la conciliación actual."
+        )
+    if interpretation is not None and stored.get("inventory_hash") != inventory_hash(
+        interpretation
+    ):
+        raise ReviewValidationError(
+            "RECONCILIATION_TAMPERED: el manifiesto no corresponde al inventario actual."
+        )
+    provenance = dict(schedule.provenance or {})
+    schedule_id = str(provenance.get("original_schedule_id") or "")
+    stored_schedule = str(stored.get("schedule_id") or "")
+    if schedule_id and stored_schedule and schedule_id != stored_schedule:
+        raise ReviewValidationError(
+            "RECONCILIATION_TAMPERED: el manifiesto pertenece a otra cartilla."
+        )
+    session_id = str(provenance.get("source_session_id") or "")
+    stored_session = str(stored.get("session_id") or "")
+    if session_id and stored_session and session_id != stored_session:
+        raise ReviewValidationError(
+            "RECONCILIATION_TAMPERED: el manifiesto pertenece a otra sesión."
+        )
+    stored_origin = str(stored.get("origin_type") or "")
+    if stored_origin and schedule.origin_type and stored_origin != schedule.origin_type:
+        raise ReviewValidationError(
+            "RECONCILIATION_TAMPERED: el manifiesto no corresponde al origen de la cartilla."
+        )
+
+
+def assert_can_seal(
+    schedule: Schedule,
+    *,
+    reconciliation: ReconciliationReport | None = None,
+    interpretation: InterpretationResult | None = None,
+    review: ReviewSession | None = None,
+    approved: InterpretationResult | None = None,
+) -> None:
+    """Se ejecuta antes del HMAC. Las notas no autorizan. Un pendiente no firma."""
+    from despiece.validation.origin import (
+        assert_provenance,
+        is_derived,
+        provenance_authorizes_approval,
+    )
+
+    assert_provenance(schedule)
+    if not provenance_authorizes_approval(schedule):
+        raise ReviewValidationError(
+            "PROVENANCE_REQUIRED: la cartilla no tiene un origen firmado al crearla. "
+            "No se aprueba un documento sin procedencia verificable, ni se migra en silencio. "
+            "Quitar origin_type y el registro no lo convierte en un BBS histórico. "
+            "Vuelva a importar el archivo de origen o la interpretación."
+        )
+    derived = is_derived(schedule)
+    stored = schedule.reconciliation_manifest or {}
+
+    if derived and interpretation is None:
+        if reconciliation is not None:
+            _assert_report_consistent(reconciliation)
+            if stored and stored.get("reconciliation_digest") != reconciliation.digest:
+                raise ReviewValidationError(
+                    "RECONCILIATION_TAMPERED: el informe no corresponde "
+                    "al manifiesto de esta cartilla."
+                )
+            if stored and _manifest_unresolved(stored):
+                raise ReviewValidationError(
+                    "RECONCILIATION_TAMPERED: el manifiesto declara pendientes "
+                    "y el informe presentado no."
+                )
+        if _manifest_unresolved(stored):
+            raise ReviewValidationError(
+                "RECONCILIATION_UNRESOLVED: el manifiesto declara especificaciones "
+                "pendientes. Las notas no autorizan el sello."
+            )
+        raise ReviewValidationError(
+            "RECONCILIATION_REQUIRED: la cartilla deriva de una interpretación "
+            "y la aprobación no recibió la interpretación y la conciliación vigentes."
+        )
+
+    if derived:
+        fresh = reconcile(
+            interpretation,
+            approved if approved is not None else interpretation,
+            review,
+        )
+        if reconciliation is not None and reconciliation.digest != fresh.digest:
+            raise ReconciliationBlocked(fresh)
+        _assert_report_consistent(fresh)
+        _assert_manifest_matches(schedule, fresh, interpretation)
+        return
+
+    if interpretation is not None:
+        fresh = reconcile(
+            interpretation,
+            approved if approved is not None else interpretation,
+            review,
+        )
+        if reconciliation is not None and reconciliation.digest != fresh.digest:
+            raise ReconciliationBlocked(fresh)
+        reconciliation = fresh
+
+    if reconciliation is None:
+        if stored and _manifest_unresolved(stored):
+            raise ReviewValidationError(
+                "RECONCILIATION_UNRESOLVED: el manifiesto declara especificaciones "
+                "pendientes. Las notas no autorizan el sello."
+            )
+        if stored:
+            raise ReviewValidationError(
+                "RECONCILIATION_REQUIRED: hay un manifiesto y la aprobación "
+                "no reconstruyó la conciliación."
+            )
+        return
+
+    _assert_report_consistent(reconciliation)
+    if stored:
+        _assert_manifest_matches(schedule, reconciliation, interpretation)

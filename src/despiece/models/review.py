@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -15,7 +15,7 @@ from despiece.models.proposal import Confidence, ElementProposal, Interpretation
 from despiece.models.reconciliation import SpecCorrection, SpecExclusion, stamp_inventory_hash
 
 
-class DecisionStatus(str, Enum):
+class DecisionStatus(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     PENDING = "pending"
     ACCEPTED = "accepted"
     REJECTED = "rejected"
@@ -78,7 +78,7 @@ class ReviewSession(BaseModel):
     """
 
     project_name: str
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     reviewed_by: str = ""
     reviewed_at: datetime | None = None
     interpretation_path: str = ""
@@ -154,7 +154,7 @@ def session_from_interpretation(
     decisions: list[ElementDecision] = []
     for proposal in result.proposals:
         status = DecisionStatus.PENDING
-        if auto_accept_high and proposal.confidence == Confidence.HIGH and not proposal.needs_review:
+        if auto_accept_high and proposal.confidence == Confidence.HIGH and not proposal.needs_review:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
             status = DecisionStatus.ACCEPTED
         decisions.append(
             ElementDecision(

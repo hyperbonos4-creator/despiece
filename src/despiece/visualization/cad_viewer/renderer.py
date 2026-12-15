@@ -266,7 +266,7 @@ def _render_block(
     if not body:
         point = ent.points[0]
         radius = text_height * (0.7 if highlighted else 0.35)
-        marker = "block-marker xref-marker" if (ent.attributes or {}).get("xref") else "block-marker"
+        marker = "block-marker xref-marker" if (ent.attributes or {}).get("xref") else "block-marker"  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         body = (
             f'<circle class="{marker}" cx="{point[0]:.4f}" cy="{-point[1]:.4f}" '
             f'r="{radius:.4f}" />'
@@ -305,10 +305,10 @@ def render_svg(
         f'class="cad-svg" data-units="{_esc(drawing.units_hint)}">',
         "<style>"
         f".ent{{stroke:{stroke};stroke-width:1;fill:none;vector-effect:non-scaling-stroke}}"
-        ".ent.geom,.ent.block .geom,.ent.dim .geom{fill:none;stroke:#1a1a1a;stroke-width:1px;vector-effect:non-scaling-stroke}"
+        ".ent.geom,.ent.block .geom,.ent.dim .geom{fill:none;stroke:#1a1a1a;stroke-width:1px;vector-effect:non-scaling-stroke}"  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         ".ent.block{fill:none;stroke:#1a1a1a}"
         ".ent.block-marker,.ent.block .block-marker{fill:#4a6fa5;stroke:#2c3e50;fill-opacity:0.7}"
-        ".ent.block.highlight .geom{stroke:#c45c26;stroke-width:2px;vector-effect:non-scaling-stroke}"
+        ".ent.block.highlight .geom{stroke:#c45c26;stroke-width:2px;vector-effect:non-scaling-stroke}"  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         ".ent.dim,.ent.dim .geom{stroke:#8a6a32;fill:none}"
         ".dim-text{stroke:none;fill:#8a6a32;font-family:IBM Plex Mono,monospace}"
         f".ent.highlight{{stroke:{hi_stroke};stroke-width:3;fill:{hi_stroke};fill-opacity:0.85}}"

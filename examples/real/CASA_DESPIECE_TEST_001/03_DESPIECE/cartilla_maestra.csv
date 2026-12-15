@@ -1,0 +1,8 @@
+﻿marca,diametro_mm,figura,A_mm,B_mm,longitud_corte_mm,longitud_corte_m,cantidad,kg_m,longitud_total_m,peso_calculado_kg,tipo_elemento,descripcion
+M001,12,00,3600,,3600,3.6,84,0.888889,302.40000000000003,268.8,COLUMNA,"Barra longitudinal de columna, 4 por columna"
+M002,8,51,170,170,840,0.84,483,0.395062,405.71999999999997,160.285,COLUMNA,"Estribo sintético de columna, 23 por columna; L = 2(A+B)+20db"
+M003,12,00,4200,,4200,4.2,128,0.888889,537.6,477.867,VIGA,"Barras longitudinales de viga, 4 por viga; longitud de ensayo incluye 2 anclajes de 300 mm"
+M004,8,51,170,270,1040,1.04,800,0.395062,832.0,328.692,VIGA,"Estribo sintético de viga, 25 por viga; L = 2(A+B)+20db"
+M005,12,00,1120,,1120,1.12,378,0.888889,423.36,376.32,ZAPATA,"Parrilla inferior sintética, 9 barras por dirección y zapata"
+M006,10,00,3520,,3520,3.52,228,0.617284,802.5600000000001,495.407,LOSA,"Refuerzo de cubierta dirección X, 19 por panel"
+M007,10,00,3520,,3520,3.52,228,0.617284,802.5600000000001,495.407,LOSA,"Refuerzo de cubierta dirección Y, 19 por panel"

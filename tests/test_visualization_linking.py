@@ -14,6 +14,7 @@ from despiece.models.figures import FigureCode, RebarFigure
 from despiece.models.schedule import Schedule
 from despiece.schedule.builder import build_schedule
 from despiece.validation import mark_schedule_approved, verify_schedule
+from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 from despiece.visualization.api import build_view_model
 from despiece.visualization.linking.index import build_link_index, linked_mark_ratio
 from despiece.visualization.linking.resolve import resolve_selection
@@ -22,7 +23,7 @@ from despiece.visualization.read_only_guard.policy import (
     assert_can_mutate,
     create_draft_revision,
 )
-from despiece.visualization.selection.sync import apply_selection, select_handle, select_mark
+from despiece.visualization.selection.sync import select_handle, select_mark
 
 REAL = Path(__file__).resolve().parents[1] / "examples" / "real"
 SDI = REAL / "1001.SDI"
@@ -111,6 +112,7 @@ def test_read_only_guard_and_draft():
         )
     ]
     schedule = build_schedule(bars, project_name="RO")
+    attach_provenance(schedule, origin_type=ORIGIN_BBS, project_id="RO")
     report = verify_schedule(schedule, acknowledge_warnings=True)
     approved = mark_schedule_approved(
         schedule, reviewed_by="Ing. Pérez", verification=report
@@ -149,11 +151,11 @@ def test_view_model_has_weights_and_svg(uk_schedule_drawing):
 def test_view_model_api_endpoint(uk_schedule_drawing, tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
+    import despiece.web.app as web_app
     from despiece.export.json_export import export_drawing_json, export_schedule_json
     from despiece.web import session_store as session_store_mod
     from despiece.web.app import app
     from despiece.web.session_store import SessionStore
-    import despiece.web.app as web_app
 
     schedule, drawing = uk_schedule_drawing
     root = tmp_path / "web_sessions"

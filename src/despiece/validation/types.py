@@ -8,13 +8,13 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 
-class CheckSeverity(str, Enum):
+class CheckSeverity(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     PASS = "pass"
     WARNING = "warning"
     BLOCKED = "blocked"
 
 
-class VerificationStatus(str, Enum):
+class VerificationStatus(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     """
     Estado agregado de la cartilla tras verificar.
 

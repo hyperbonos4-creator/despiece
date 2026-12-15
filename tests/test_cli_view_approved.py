@@ -6,14 +6,13 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from test_cut_plan_svg import _approved
 from typer.testing import CliRunner
 
 import despiece.web.app as web_app
 from despiece.cli import app as cli_app
 from despiece.web import session_store as session_store_mod
 from despiece.web.session_store import SessionStore
-
-from test_cut_plan_svg import _approved
 
 
 @pytest.fixture()

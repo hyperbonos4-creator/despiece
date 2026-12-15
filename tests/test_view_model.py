@@ -10,6 +10,7 @@ from despiece.geometry.figures_factory import straight
 from despiece.models.bar import BarInstance
 from despiece.models.drawing import DrawingEntity, DrawingSnapshot
 from despiece.schedule.builder import build_schedule
+from despiece.validation.origin import ORIGIN_BBS, attach_provenance
 from despiece.visualization.api import build_view_model
 from despiece.visualization.read_only_guard.policy import (
     ReadOnlyError,
@@ -270,6 +271,7 @@ def test_draft_revision_endpoint(tmp_path, monkeypatch):
         ],
         project_name="Draft API",
     )
+    attach_provenance(schedule, origin_type=ORIGIN_BBS, project_id="Draft API")
     report = verify_schedule(schedule, acknowledge_warnings=True)
     approved = mark_schedule_approved(
         schedule, reviewed_by="Ing. Pérez", verification=report

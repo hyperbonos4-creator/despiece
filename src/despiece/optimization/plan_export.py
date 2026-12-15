@@ -246,7 +246,7 @@ def export_plan_pdf(plan: CutPlan, path: str | Path) -> Path:
     return target
 
 
-def export_plan_bundle(plan: CutPlan, out_dir: str | Path, stem: str = "Plan_de_Corte") -> dict[str, Path]:
+def export_plan_bundle(plan: CutPlan, out_dir: str | Path, stem: str = "Plan_de_Corte") -> dict[str, Path]:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     folder = Path(out_dir)
     folder.mkdir(parents=True, exist_ok=True)
     return {

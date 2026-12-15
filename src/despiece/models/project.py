@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, Field
 
@@ -19,7 +19,7 @@ class Project(BaseModel):
     client: str = ""
     location: str = ""
     units: str = Field(default="m", description="Unidad interna: metros")
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     drawings: list[DrawingSnapshot] = Field(default_factory=list)
     bars: list[BarInstance] = Field(default_factory=list)
     schedules: list[Schedule] = Field(default_factory=list)

@@ -7,7 +7,6 @@ Requieren: uv sync --group dev && uv run playwright install chromium
 from __future__ import annotations
 
 import pytest
-
 from pw_geometry import (
     assert_container_hscroll,
     assert_desktop_no_mobile_priority_sticky,

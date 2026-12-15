@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from despiece.visualization.linking.index import LinkIndex, MarkLink, XY_TOL_DEFAULT
+from despiece.visualization.linking.index import XY_TOL_DEFAULT, LinkIndex, MarkLink
 
 
 def primary_handle(entry: MarkLink | None) -> str | None:

@@ -100,14 +100,22 @@ def test_gold_is_compared_after_interpretation():
     assert len(recognized) == 5
     gold_marks = {row["mark"] for row in gold}
     assert {mark for _element, mark in recognized} <= gold_marks
-    assert not any(item["quantity"] == 23 for proposal in result.proposals for item in proposal.metadata["recognized"])
+    assert not any(item["quantity"] == 23 for proposal in result.proposals for item in proposal.metadata["recognized"])  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
 
 def test_master_schedule_reads_cartilla_sheet_and_csv():
+    from despiece.bbs.convert import schedule_from_rows
+    from despiece.validation.geometry_review import REVIEW_TOKEN
+
     excel = load_bbs_rows(ROOT / "03_DESPIECE" / "cartilla_maestra.xlsx")
     csv_rows = load_bbs_rows(ROOT / "03_DESPIECE" / "cartilla_maestra.csv")
     assert [row.mark for row in excel] == [row.mark for row in csv_rows]
     assert len(excel) == 7
+    schedule = schedule_from_rows(excel, project_name="CASA", project_code="CASA")
+    assert schedule.origin_type == "IMPORTED_BBS"
+    assert {mark.mark for mark in schedule.marks} >= {"M001", "M002", "M004"}
+    flagged = [mark.mark for mark in schedule.marks if REVIEW_TOKEN in (mark.notes or "")]
+    assert flagged == ["M002", "M004"] or set(flagged) == {"M002", "M004"}
     first = excel[0]
     assert first.mark == "M001"
     assert first.size == "12mm"

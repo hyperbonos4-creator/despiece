@@ -89,7 +89,7 @@ def propose_column_despiece(
         warnings.append(
             ProposalWarning(
                 code=WarningCode.MISSING_LENGTH,
-                message="Hay longitudinales en el texto, pero no hay altura medida; no se crea la barra.",
+                message="Hay longitudinales en el texto, pero no hay altura medida; no se crea la barra.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                 field="height_m",
             )
         )
@@ -108,7 +108,7 @@ def propose_column_despiece(
             )
         assumed(
             WarningCode.ASSUMED_HOOKS,
-            f"Ganchos de longitudinales no están en el texto; se sugiere: {cfg.longitudinal_hooks}. "
+            f"Ganchos de longitudinales no están en el texto; se sugiere: {cfg.longitudinal_hooks}. "  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
             "Confirmar.",
             field="hooks",
             assumptions=assumptions,

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC
 from pathlib import Path
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -19,8 +19,15 @@ app = typer.Typer(
     name="despiece",
     help="Motor de despiece de acero de refuerzo: CAD → cartilla → pedido",
     no_args_is_help=True,
+    pretty_exceptions_enable=False,
 )
 console = Console()
+
+
+def _fail(exc: BaseException, code: int = 1) -> None:
+    """Mensaje de una línea y salida. Sin volcado de pila."""
+    console.print(f"[red]{exc.__class__.__name__}:[/red] {exc}")
+    raise typer.Exit(code=code)
 
 
 @app.callback()
@@ -50,10 +57,10 @@ def ui(
 @app.command("view")
 def view_cmd(
     path: Path = typer.Argument(..., exists=True, readable=True, help="DXF/DWG o cartilla JSON"),
-    sdi: Optional[Path] = typer.Option(
+    sdi: Path | None = typer.Option(
         None, "--sdi", help="SDI para completar Element_mark del CAD"
     ),
-    schedule_json: Optional[Path] = typer.Option(
+    schedule_json: Path | None = typer.Option(
         None, "--schedule", help="Cartilla JSON (si se omite, se importa desde path)"
     ),
     host: str = typer.Option("127.0.0.1", "--host", "-h", help="Host"),
@@ -87,7 +94,7 @@ def view_cmd(
             rows = load_bbs_rows(path, sdi_path=sdi)
         except Exception as exc:  # noqa: BLE001
             raise typer.BadParameter(str(exc)) from exc
-        schedule = schedule_from_rows(rows, project_name=path.stem)
+        schedule = schedule_from_rows(rows, project_name=path.stem, source_file=path)
         project = schedule.project_name
         drawing_path = path
         drawing = import_drawing(path)
@@ -142,12 +149,15 @@ def view_cmd(
 @app.command("inspect-cad")
 def inspect_cad(
     path: Path = typer.Argument(..., exists=True, readable=True, help="Archivo DXF/DWG"),
-    out: Optional[Path] = typer.Option(
+    out: Path | None = typer.Option(
         None, "--out", "-o", help="JSON de salida del snapshot"
     ),
 ) -> None:
     """Importa un plano CAD y resume capas, entidades, textos y cotas."""
-    drawing = import_drawing(path)
+    try:
+        drawing = import_drawing(path)
+    except Exception as exc:  # noqa: BLE001
+        _fail(exc)
     summary = drawing.summary()
 
     console.print(f"[bold]Archivo:[/bold] {summary['source_path']}")
@@ -185,10 +195,10 @@ def cartilla(
     input_json: Path = typer.Argument(
         ..., exists=True, readable=True, help="JSON con barras del despiece"
     ),
-    excel: Optional[Path] = typer.Option(
+    excel: Path | None = typer.Option(
         None, "--excel", "-x", help="Ruta Excel de salida"
     ),
-    json_out: Optional[Path] = typer.Option(
+    json_out: Path | None = typer.Option(
         None, "--json", "-j", help="Ruta JSON de cartilla"
     ),
 ) -> None:
@@ -197,8 +207,11 @@ def cartilla(
 
     Útil como flujo asistido mientras se construye la interpretación automática del CAD.
     """
-    meta, bars = load_bars_json(input_json)
-    schedule = build_schedule(bars, **meta)
+    try:
+        meta, bars = load_bars_json(input_json)
+        schedule = build_schedule(bars, **meta)
+    except Exception as exc:  # noqa: BLE001
+        _fail(exc)
 
     table = Table(title=f"Cartilla — {schedule.project_name}")
     table.add_column("Marca")
@@ -238,7 +251,7 @@ def cartilla(
 def interpret(
     path: Path = typer.Argument(..., exists=True, readable=True, help="Archivo DXF/DWG"),
     out_dir: Path = typer.Option(Path("output"), "--out", "-o", help="Carpeta de salida"),
-    project_name: Optional[str] = typer.Option(None, "--name", "-n", help="Nombre del proyecto"),
+    project_name: str | None = typer.Option(None, "--name", "-n", help="Nombre del proyecto"),
 ) -> None:
     """
     Interpreta anotaciones de vigas/columnas en un plano CAD y propone cartilla.
@@ -249,8 +262,11 @@ def interpret(
     from despiece.models.review import session_from_interpretation
     from despiece.review.io import save_interpretation, save_review
 
-    drawing, result = interpret_file(path, project_name=project_name)
-    schedule = schedule_from_interpretation(result)
+    try:
+        drawing, result = interpret_file(path, project_name=project_name)
+        schedule = schedule_from_interpretation(result, source_file=str(path))
+    except Exception as exc:  # noqa: BLE001
+        _fail(exc)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = _slug(result.project_name or path.stem)
@@ -312,7 +328,7 @@ def interpret(
 @app.command("review-init")
 def review_init(
     interpretation: Path = typer.Argument(..., exists=True, help="JSON de interpretación"),
-    out: Optional[Path] = typer.Option(None, "--out", "-o", help="JSON de revisión"),
+    out: Path | None = typer.Option(None, "--out", "-o", help="JSON de revisión"),
     reviewer: str = typer.Option("", "--by", help="Nombre del revisor"),
     auto_accept_high: bool = typer.Option(
         False, "--auto-accept-high", help="Aceptar automáticamente confianza high"
@@ -350,7 +366,7 @@ def review_apply(
     ),
 ) -> None:
     """Aplica la revisión del ingeniero y genera cartilla aprobada."""
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from despiece.intelligence.pipeline import schedule_from_interpretation
     from despiece.models.review import DecisionStatus, ReviewValidationError, apply_review
@@ -360,7 +376,7 @@ def review_apply(
     session = load_review(review)
     if reviewer:
         session.reviewed_by = reviewer
-    session.reviewed_at = datetime.now(timezone.utc)
+    session.reviewed_at = datetime.now(UTC)
 
     pending = [
         f"{d.proposal_id or '?'} ({d.element_id})"
@@ -380,7 +396,6 @@ def review_apply(
 
     from despiece.models.review import ReviewValidationError as GateError
     from despiece.validation import mark_schedule_approved, verify_schedule
-
     from despiece.validation.engine import validate_reviewer_identity
 
     try:
@@ -521,7 +536,10 @@ def export_proveedor(
     if unit not in {"cm", "m"}:
         raise typer.BadParameter("unit debe ser cm o m")
 
-    data = json.loads(cartilla.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(cartilla.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        _fail(exc)
     # Acepta cartilla exportada (con marks) o InterpretationResult no aplica aquí
     if "marks" in data:
         schedule = Schedule.model_validate(data)
@@ -555,7 +573,7 @@ def export_proveedor(
 def plan_corte(
     cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla APPROVED"),
     out_dir: Path = typer.Option(Path("output"), "--out", "-o", help="Carpeta de salida"),
-    profile: Optional[Path] = typer.Option(
+    profile: Path | None = typer.Option(
         None, "--profile", "-p", help="JSON PlantProfile (default 12 m, kerf 3 mm)"
     ),
 ) -> None:
@@ -564,7 +582,10 @@ def plan_corte(
     from despiece.optimization.plan import PlanRejected, build_cut_plan
     from despiece.optimization.plan_export import export_plan_bundle, load_schedule_json
 
-    schedule = load_schedule_json(cartilla)
+    try:
+        schedule = load_schedule_json(cartilla)
+    except Exception as exc:  # noqa: BLE001
+        _fail(exc)
     plant = PlantProfile.from_file(profile) if profile else PlantProfile()
     try:
         plan = build_cut_plan(schedule, plant)
@@ -585,8 +606,8 @@ def plan_corte(
 def review_decide(
     review: Path = typer.Argument(..., exists=True, help="JSON de revisión"),
     proposal_id: str = typer.Argument(..., help="Identidad de la propuesta"),
-    status: str = typer.Option(..., "--status", "-s", help="accepted | rejected | pending | corrected"),
-    out: Optional[Path] = typer.Option(None, "--out", "-o", help="Salida (default: sobrescribe)"),
+    status: str = typer.Option(..., "--status", "-s", help="accepted | rejected | pending | corrected"),  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+    out: Path | None = typer.Option(None, "--out", "-o", help="Salida (default: sobrescribe)"),
     acknowledge_assumptions: bool = typer.Option(
         False,
         "--acknowledge-assumptions",
@@ -622,10 +643,10 @@ def review_decide(
 @app.command("review-accept-all")
 def review_accept_all(
     review: Path = typer.Argument(..., exists=True, help="JSON de revisión"),
-    interpretation: Optional[Path] = typer.Option(
+    interpretation: Path | None = typer.Option(
         None, "--interpretation", "-i", help="JSON interpretación (filtra needs_review)"
     ),
-    out: Optional[Path] = typer.Option(None, "--out", "-o", help="Salida (default: sobrescribe)"),
+    out: Path | None = typer.Option(None, "--out", "-o", help="Salida (default: sobrescribe)"),
     acknowledge_assumptions: bool = typer.Option(
         False,
         "--acknowledge-assumptions",
@@ -672,11 +693,11 @@ def review_accept_all(
 
 @app.command("verificar")
 def verificar(
-    path: Path = typer.Argument(..., exists=True, help="Archivo .SDI / .DXF / .DWG o cartilla JSON"),
-    sdi: Optional[Path] = typer.Option(
+    path: Path = typer.Argument(..., exists=True, help="Archivo .SDI / .DXF / .DWG o cartilla JSON"),  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+    sdi: Path | None = typer.Option(
         None, "--sdi", help="SDI auxiliar si el CAD no trae Element_mark"
     ),
-    out: Optional[Path] = typer.Option(
+    out: Path | None = typer.Option(
         None, "--out", "-o", help="Guardar informe JSON de verificación"
     ),
     project: str = typer.Option("", "--project", "-p", help="Nombre de proyecto"),
@@ -703,14 +724,19 @@ def verificar(
     suffix = path.suffix.lower()
 
     if suffix == ".json":
-        schedule = Schedule.model_validate_json(path.read_text(encoding="utf-8"))
+        try:
+            schedule = Schedule.model_validate_json(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            _fail(exc)
         report = verify_schedule(schedule, acknowledge_warnings=acknowledge_warnings)
     else:
         try:
             rows = load_bbs_rows(path, sdi_path=sdi)
+            schedule = schedule_from_rows(
+                rows, project_name=name, project_code=path.stem, source_file=path
+            )
         except ValueError as exc:
-            raise typer.BadParameter(str(exc)) from exc
-        schedule = schedule_from_rows(rows, project_name=name, project_code=path.stem)
+            _fail(exc)
         report = verify_bbs(
             rows,
             project_name=name,
@@ -781,10 +807,10 @@ def import_bbs(
         ..., exists=True, help="Archivo .SDI / .DXF / .DWG / .XLSX / .XLS / .CSV con BBS"
     ),
     out_dir: Path = typer.Option(Path("output"), "--out", "-o", help="Carpeta de salida"),
-    sdi: Optional[Path] = typer.Option(
+    sdi: Path | None = typer.Option(
         None, "--sdi", help="SDI auxiliar para completar Element_mark desde CAD"
     ),
-    sheet: Optional[str] = typer.Option(
+    sheet: str | None = typer.Option(
         None, "--sheet", help="Hoja Excel cuando hay varias cartillas candidatas"
     ),
     project: str = typer.Option("", "--project", "-p", help="Nombre de proyecto"),
@@ -796,10 +822,11 @@ def import_bbs(
     name = project.strip() or path.stem
     try:
         rows = load_bbs_rows(path, sdi_path=sdi, sheet=sheet)
+        schedule = schedule_from_rows(
+            rows, project_name=name, project_code=path.stem, source_file=path
+        )
     except ValueError as exc:
-        raise typer.BadParameter(str(exc)) from exc
-
-    schedule = schedule_from_rows(rows, project_name=name, project_code=path.stem)
+        _fail(exc)
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = _slug(name)
     excel = out_dir / f"{stem}_bbs.xlsx"
@@ -822,6 +849,16 @@ def import_bbs(
     console.print(f"[green]Excel:[/green] {excel}")
     console.print(f"[green]JSON:[/green] {json_path}")
     console.print(f"[green]Pedido:[/green] {bundle['excel']}")
+    from despiece.validation.geometry_review import pending_geometry_marks
+
+    pending = pending_geometry_marks(schedule)
+    if pending:
+        console.print(
+            "[yellow]REVIEW_REQUIRED:[/yellow] "
+            f"{', '.join(pending)}. Longitud de corte de la cartilla; "
+            "no se inventan tramos. Resuelva con resolver-geometria antes de aprobar."
+        )
+        raise typer.Exit(code=3)
 
 
 @app.command("demo")
@@ -950,5 +987,188 @@ def _slug(name: str) -> str:
     return "".join(ch.lower() if ch.isalnum() else "_" for ch in name).strip("_") or "cartilla"
 
 
+@app.command("resolver-geometria")
+def resolver_geometria(
+    cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla BBS"),
+    mark: str = typer.Option(..., "--mark", "-m", help="Marca con figura incompleta"),
+    row: str = typer.Option(
+        "",
+        "--row",
+        help="Fila (link_id) cuando la misma marca comercial está en más de una fila",
+    ),
+    reviewer: str = typer.Option(..., "--by", help="Ingeniero que resuelve"),
+    reason: str = typer.Option(
+        ...,
+        "--reason",
+        "-r",
+        help="Motivo. Acepta la longitud de corte ya escrita; no inventa tramos",
+    ),
+    out: Path | None = typer.Option(None, "--out", "-o", help="JSON de salida"),
+) -> None:
+    """Acepta la longitud de corte de una figura 51 incompleta. No crea tramos C/D."""
+    from despiece.models.review import ReviewValidationError
+    from despiece.models.schedule import Schedule
+    from despiece.validation.geometry_review import accept_cut_length
+
+    try:
+        schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
+        accept_cut_length(
+            schedule, mark, reviewer=reviewer, reason=reason, row_id=row
+        )
+    except (ReviewValidationError, ValueError) as exc:
+        _fail(exc)
+    target = out or cartilla
+    target.write_text(schedule.model_dump_json(indent=2), encoding="utf-8")
+    console.print(
+        f"[green]Resolución registrada[/green] {mark}: se acepta la longitud de corte "
+        "de la cartilla. Los tramos que faltan no se inventan."
+    )
+    console.print(f"[green]Cartilla:[/green] {target}")
+
+
+@app.command("corregir-geometria")
+def corregir_geometria(
+    cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla BBS"),
+    mark: str = typer.Option("", "--mark", "-m", help="Marca comercial de la fila"),
+    row: str = typer.Option(
+        "",
+        "--row",
+        help="Fila (link_id). Obligatorio si la marca comercial está repetida",
+    ),
+    reviewer: str = typer.Option(..., "--by", help="Responsable de la corrección"),
+    reason: str = typer.Option(..., "--reason", "-r", help="Motivo de la corrección"),
+    evidence: str = typer.Option(
+        ...,
+        "--evidence",
+        "-e",
+        help="Evidencia. No reescribe la geometría importada",
+    ),
+    out: Path | None = typer.Option(None, "--out", "-o", help="JSON de salida"),
+) -> None:
+    """Registra una corrección geométrica. La foto importada no se toca."""
+    from despiece.models.review import ReviewValidationError
+    from despiece.models.schedule import Schedule
+    from despiece.validation.geometry_review import correct_geometry
+
+    try:
+        schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
+        correct_geometry(
+            schedule,
+            mark,
+            reviewer=reviewer,
+            reason=reason,
+            evidence=evidence,
+            row_id=row,
+        )
+    except (ReviewValidationError, ValueError) as exc:
+        _fail(exc)
+    target = out or cartilla
+    target.write_text(schedule.model_dump_json(indent=2), encoding="utf-8")
+    label = row or mark
+    console.print(
+        f"[green]Corrección registrada[/green] {label}. "
+        "La geometría importada sigue en el registro de procedencia."
+    )
+    console.print(f"[green]Cartilla:[/green] {target}")
+
+
+@app.command("aprobar-bbs")
+def aprobar_bbs(
+    cartilla: Path = typer.Argument(..., exists=True, help="JSON de cartilla importada"),
+    reviewer: str = typer.Option(..., "--by", help="Ingeniero que aprueba"),
+    out_dir: Path = typer.Option(Path("output"), "--out", "-o", help="Carpeta de salida"),
+    acknowledge_warnings: bool = typer.Option(
+        False,
+        "--acknowledge-warnings",
+        help="Reconoce WARNING ya revisados. No resuelve una figura incompleta",
+    ),
+) -> None:
+    """Verifica y sella una cartilla IMPORTED_BBS. El plan de corte es otro comando."""
+    from despiece.export.supplier import export_supplier_bundle
+    from despiece.models.review import ReviewValidationError
+    from despiece.models.schedule import Schedule
+    from despiece.validation import mark_schedule_approved, verify_schedule
+    from despiece.validation.artifacts import bind_approval_artifacts
+    from despiece.validation.types import VerificationStatus
+
+    try:
+        schedule = Schedule.model_validate_json(cartilla.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        _fail(exc)
+    if (schedule.origin_type or "") != "IMPORTED_BBS":
+        _fail(
+            ReviewValidationError(
+                "PROVENANCE_REQUIRED: aprobar-bbs solo sella una cartilla "
+                "IMPORTED_BBS con procedencia firmada al importarla. "
+                "Un documento sin ese registro no es un BBS histórico."
+            )
+        )
+    report = verify_schedule(schedule, acknowledge_warnings=acknowledge_warnings)
+    if report.status == VerificationStatus.BLOCKED or not report.approval_eligible:
+        console.print(
+            f"[red]No elegible[/red] status={report.status.value}. "
+            "Una figura incompleta exige resolver-geometria; "
+            "un WARNING, --acknowledge-warnings después de revisarlo."
+        )
+        raise typer.Exit(code=3 if report.status == VerificationStatus.REVIEW_REQUIRED else 2)
+    try:
+        sealed = mark_schedule_approved(
+            schedule, reviewed_by=reviewer, verification=report
+        )
+    except ReviewValidationError as exc:
+        _fail(exc)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = _slug(sealed.project_name or cartilla.stem)
+    excel = out_dir / f"{stem}_aprobada.xlsx"
+    json_path = out_dir / f"{stem}_aprobada.json"
+    try:
+        export_schedule_excel(sealed, excel)
+        export_schedule_json(sealed, json_path)
+        bundle = export_supplier_bundle(sealed, out_dir, stem=stem)
+    except ReviewValidationError as exc:
+        _fail(exc, code=2)
+    bind_approval_artifacts(
+        sealed,
+        {
+            "aprobada_xlsx": excel,
+            "aprobada_json": json_path,
+            "proveedor_xlsx": bundle["excel"],
+            "proveedor_csv": bundle["csv"],
+            "proveedor_json": bundle["json"],
+        },
+    )
+    meta = out_dir / f"{stem}_aprobacion_meta.json"
+    meta.write_text(sealed.model_dump_json(indent=2), encoding="utf-8")
+    console.print(f"[bold green]Cartilla BBS aprobada[/bold green] {sealed.project_name}")
+    console.print(f"[green]JSON:[/green] {json_path}")
+    console.print(f"[green]Excel:[/green] {excel}")
+    console.print(f"[green]Pedido:[/green] {bundle['excel']}")
+    console.print("Siguiente: despiece plan-corte " + str(json_path))
+
+
+def _exit_code(exc: BaseException) -> int:
+    code = getattr(exc, "exit_code", None)
+    if code is None:
+        code = getattr(exc, "code", None)
+    if isinstance(code, int):
+        return code
+    return 1
+
+
+def main() -> None:
+    """Punto de entrada. Los errores de uso no imprimen una traza.
+
+    typer.Exit que escapa de app() no se vuelve a lanzar: eso imprimía
+    una traza que terminaba en typer.exceptions.Exit.
+    """
+    try:
+        app()
+    except (typer.Exit, SystemExit) as exc:
+        raise SystemExit(_exit_code(exc)) from None
+    except Exception as exc:  # noqa: BLE001
+        console.print(f"[red]{exc.__class__.__name__}:[/red] {exc}")
+        raise SystemExit(1) from None
+
+
 if __name__ == "__main__":
-    app()
+    main()

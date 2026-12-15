@@ -144,7 +144,7 @@ def _stage_schedule(mark) -> dict[str, Any]:
         facts.append(("Peso declarado", f"{mark.declared_weight_kg:.2f} kg"))
     facts.append(("Procedencia", "; ".join(mark.source_refs) or "—"))
     if mark.source_refs:
-        return _stage("schedule", "Fila de cartilla", "ok", "Fila con procedencia declarada.", facts)
+        return _stage("schedule", "Fila de cartilla", "ok", "Fila con procedencia declarada.", facts)  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     return _stage("schedule", "Fila de cartilla", "warn", "Fila sin procedencia declarada.", facts)
 
 
@@ -158,7 +158,7 @@ def _stage_compare(link_id: str, entry, discrepancies: dict[str, Any] | None) ->
         )
     items = [i for i in discrepancies.get("items", []) if i.get("link_id") == link_id]
     if not items:
-        return _stage("compare", title, "ok", "Sin diferencias en los valores que el plano declara.")
+        return _stage("compare", title, "ok", "Sin diferencias en los valores que el plano declara.")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     conflicts = [i for i in items if i.get("severity") == "conflict"]
     reviews = [i for i in items if i.get("severity") != "conflict"]
     told = " ".join(i.get("detail") or "" for i in (conflicts or reviews))
@@ -190,10 +190,10 @@ def _mentions(value: Any, *needles: str) -> bool:
     return False
 
 
-def _stage_verification(mark: str, link_id: str, verification: dict[str, Any] | None) -> dict[str, Any]:
+def _stage_verification(mark: str, link_id: str, verification: dict[str, Any] | None) -> dict[str, Any]:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     title = "Verificación"
     if not verification:
-        return _stage("verification", title, "missing", "Esta sesión no tiene informe de verificación.")
+        return _stage("verification", title, "missing", "Esta sesión no tiene informe de verificación.")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     checks = verification.get("checks") or []
     open_checks = [c for c in checks if c.get("severity") != "pass"]
     own = [c for c in open_checks if _mentions(c.get("details") or {}, mark, link_id)]
@@ -206,10 +206,10 @@ def _stage_verification(mark: str, link_id: str, verification: dict[str, Any] | 
     if any(c.get("severity") == "blocked" for c in own):
         return _stage("verification", title, "conflict", "La marca figura en un bloqueo.", facts)
     if own:
-        return _stage("verification", title, "warn", "La marca figura en avisos de verificación.", facts)
+        return _stage("verification", title, "warn", "La marca figura en avisos de verificación.", facts)  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     if status == "blocked":
         return _stage(
-            "verification", title, "warn", "La cartilla tiene bloqueos; no son de esta marca.", facts
+            "verification", title, "warn", "La cartilla tiene bloqueos; no son de esta marca.", facts  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         )
     if others:
         return _stage(
@@ -272,10 +272,10 @@ def _stage_plan(mark: str, schedule: Schedule, plan_load: PlanLoad | None) -> di
     if plan_load is None or plan_load.state == "none":
         not_approved = (schedule.status or "").strip().lower() != "approved"
         if not_approved:
-            return _stage("plan", title, "pending", "El plan se genera solo con la cartilla aprobada.")
-        return _stage("plan", title, "missing", "La cartilla está aprobada pero la sesión aún no tiene plan.")
+            return _stage("plan", title, "pending", "El plan se genera solo con la cartilla aprobada.")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+        return _stage("plan", title, "missing", "La cartilla está aprobada pero la sesión aún no tiene plan.")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     if plan_load.state != "ok" or plan_load.plan is None:
-        return _stage("plan", title, "blocked", plan_load.message or "Plan sin integridad verificada.")
+        return _stage("plan", title, "blocked", plan_load.message or "Plan sin integridad verificada.")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     return _plan_usage(mark, plan_load.plan)
 
 

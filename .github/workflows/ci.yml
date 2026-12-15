@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Instalar proyecto y Chromium
+        run: |
+          uv sync --group dev
+          uv run playwright install --with-deps chromium
+      - name: Ruff
+        run: uv run ruff check src tests scripts
+      - name: Pytest
+        env:
+          PYTHONUTF8: "1"
+          DESPIECE_APPROVAL_SECRET: ci-approval-secret-no-usar
+        run: uv run pytest -q

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, Field, computed_field, model_validator
 
@@ -53,9 +53,34 @@ class Schedule(BaseModel):
     prepared_by: str = ""
     reviewed_by: str = ""
     status: str = Field(default="draft", description="draft | reviewed | approved | sent")
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     marks: list[BarMark] = Field(default_factory=list)
     notes: str = ""
+    origin_type: str = Field(
+        default="",
+        description=(
+            "INTERPRETATION_DERIVED o IMPORTED_BBS, asignado al crear la cartilla. "
+            "Vacío solo en cartillas anteriores a ese registro. No se lee de las notas."
+        ),
+    )
+    provenance: dict = Field(
+        default_factory=dict,
+        description="Registro firmado de procedencia. Vive fuera de las notas.",
+    )
+    geometry_resolutions: list[dict] = Field(
+        default_factory=list,
+        description=(
+            "Resolución explícita del ingeniero para figuras importadas incompletas. "
+            "No inventa tramos. Ata la geometría canónica de esa fila."
+        ),
+    )
+    geometry_corrections: list[dict] = Field(
+        default_factory=list,
+        description=(
+            "Correcciones geométricas firmadas. No reescriben la foto importada. "
+            "Cada una trae responsable, motivo y evidencia."
+        ),
+    )
     reconciliation_manifest: dict = Field(
         default_factory=dict,
         description="Manifiesto canónico de conciliación. Vacío en cartillas anteriores a v3.",

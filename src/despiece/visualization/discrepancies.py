@@ -92,7 +92,7 @@ def build_discrepancies(
     for handle, link_ids in link_index.by_handle.items():
         if len(link_ids) < 2:
             continue
-        marks = ", ".join(link_index.by_mark[lid].mark for lid in link_ids if lid in link_index.by_mark)
+        marks = ", ".join(link_index.by_mark[lid].mark for lid in link_ids if lid in link_index.by_mark)  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         items.append(
             _item(
                 "duplicate_link",

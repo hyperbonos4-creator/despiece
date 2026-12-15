@@ -7,7 +7,7 @@ from enum import Enum
 from pydantic import BaseModel, Field
 
 
-class DiameterCode(str, Enum):
+class DiameterCode(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     """Códigos usuales en planos y cartillas colombianas."""
 
     N2 = "#2"

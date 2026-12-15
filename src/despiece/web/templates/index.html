@@ -48,6 +48,34 @@
       </section>
 
       <section class="panel">
+        <h2>Cartilla BBS</h2>
+        <p class="hint">SDI, Excel, CSV o JSON. El origen queda IMPORTED_BBS. Una figura 51 incompleta no se aprueba sola.</p>
+        <form id="bbsForm" class="upload">
+          <label class="file-drop" id="bbsDrop">
+            <input type="file" id="bbsInput" accept=".sdi,.xls,.xlsx,.csv,.json" />
+            <span id="bbsLabel">Soltar cartilla o elegir archivo</span>
+          </label>
+          <button type="submit" class="btn" id="btnBbs">Cargar cartilla</button>
+        </form>
+        <div id="geometryBox" hidden>
+          <p class="hint">Longitud de corte de la cartilla. No se inventan tramos C/D.</p>
+          <label class="field">
+            <span>Marca</span>
+            <input type="text" id="geomMark" />
+          </label>
+          <label class="field">
+            <span>Motivo</span>
+            <input type="text" id="geomReason" placeholder="Acepto la longitud de corte escrita" />
+          </label>
+          <button type="button" class="btn" id="btnResolve">Aceptar longitud de corte</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btnApproveBbs" hidden>Aprobar cartilla</button>
+          <button type="button" class="btn" id="btnPlan" hidden>Plan de corte</button>
+        </div>
+      </section>
+
+      <section class="panel">
         <h2>2. Revisión</h2>
         <div class="btn-row">
           <button type="button" class="btn" id="btnAcceptSafe" disabled title="Solo sin supuestos">Aceptar seguros</button>
@@ -125,6 +153,6 @@
     <span>El sistema no inventa refuerzo estructural. Toda cartilla requiere validación profesional.</span>
   </footer>
 
-  <script src="/static/app.js?v=ws13"></script>
+  <script src="/static/app.js?v=ws14"></script>
 </body>
 </html>

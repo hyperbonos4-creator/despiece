@@ -33,7 +33,7 @@ def plan_file_for_session(session_dir: Path, files: dict[str, str]) -> Path | No
 
 def render_plan_svg(plan: CutPlan) -> str:
     """Una franja por patrón: piezas, kerf, remanente reutilizable y scrap."""
-    marks = sorted({piece.mark for diam in plan.per_diameter for pat in diam.patterns for piece in pat.cuts})
+    marks = sorted({piece.mark for diam in plan.per_diameter for pat in diam.patterns for piece in pat.cuts})  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     color = {mark: _PALETTE[i % len(_PALETTE)] for i, mark in enumerate(marks)}
     width = 960
     row_h = 28

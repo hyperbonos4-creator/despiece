@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
-
 
 EntityKind = Literal[
     "line",
@@ -62,7 +61,7 @@ class DrawingSnapshot(BaseModel):
 
     source_path: str
     source_format: str = Field(description="dxf | dwg")
-    imported_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    imported_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     units_hint: str = "unknown"
     # Ausente en JSON antiguos: la interpretación lo deriva de units_hint.
     unit_scale: UnitScale | None = None

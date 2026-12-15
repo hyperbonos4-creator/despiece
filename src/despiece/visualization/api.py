@@ -6,11 +6,11 @@ import re
 from typing import Any
 
 from despiece.models.drawing import DrawingSnapshot
-from despiece.models.schedule import Schedule
 from despiece.models.review import ReviewSession
-from despiece.visualization.cad_viewer.zones import build_fit
+from despiece.models.schedule import Schedule
 from despiece.visualization.cad_viewer.layers import layer_payload, layer_visibility
 from despiece.visualization.cad_viewer.renderer import render_svg
+from despiece.visualization.cad_viewer.zones import build_fit
 from despiece.visualization.discrepancies import build_discrepancies
 from despiece.visualization.linking.index import build_link_index
 from despiece.visualization.overlays.highlight import highlight_payload
