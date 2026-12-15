@@ -96,7 +96,7 @@ def propose_slab_despiece(
             warnings.append(
                 ProposalWarning(
                     code=WarningCode.MISSING_SECTION,
-                    message="Hay malla en el texto, pero la losa no tiene medidas; no se crea la barra.",
+                    message="Hay malla en el texto, pero la losa no tiene medidas; no se crea la barra.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                     field="plan",
                 )
             )

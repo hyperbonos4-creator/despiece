@@ -40,9 +40,13 @@ _THICKNESS_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Malla: #4 @20, 1/2" c/15
+# Cantidad solo si está escrita junto al diámetro (4#5, 4 #5).
+# No toma el índice del elemento (Z-1), el espesor (e=15) ni la separación.
+_EXPLICIT_QTY = r"(?<![\w.\-=])(\d+)\s*[x×]?\s*"
+
+# Malla: #4 @20, 1/2" c/15. La separación no es cantidad.
 _MESH_RE = re.compile(
-    rf"(?:(\d+)\s*)?(?:Ø\s*)?({_DIAMETER_TOKEN})\s*(?:@|c\/|cada)\s*"
+    rf"(?:{_EXPLICIT_QTY})?(?:Ø\s*)?({_DIAMETER_TOKEN})\s*(?:@|c\/|cada)\s*"
     rf"(\d+(?:[.,]\d+)?)\s*(cm|mm|m)?",
     re.IGNORECASE,
 )
@@ -51,8 +55,9 @@ _BOTH_WAYS_RE = re.compile(r"\b(AMBOS\s+SENTIDOS|AMBOS|2\s*DIR(?:ECCIONES)?)\b",
 
 # 30x40, 0.30x0.40, 250x250 mm, 1200x1200x300 mm.
 # La unidad, si está escrita, manda. El tramo no se vuelve a leer como barras.
+# No se empieza a mitad de un decimal (2.50 no deja el "50" suelto).
 _SECTION_RE = re.compile(
-    r"(?<!\d)(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)"
+    r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)"
     r"(?:\s*[x×]\s*(\d+(?:[.,]\d+)?))?"
     r"\s*(mm|cm|m)?\b",
     re.IGNORECASE,
@@ -82,7 +87,7 @@ _LENGTH_RE = re.compile(
 )
 
 _BAR_GROUP_RE = re.compile(
-    rf"(?:(\d+)\s*[x×]?\s*)?(?:Ø\s*)?({_DIAMETER_TOKEN})",
+    rf"(?:{_EXPLICIT_QTY})?(?:Ø\s*)?({_DIAMETER_TOKEN})",
     re.IGNORECASE,
 )
 
@@ -195,6 +200,7 @@ def parse_annotation(text: str) -> ParsedAnnotation:
             result.thickness_m = val
         else:
             result.thickness_m = val / 100.0
+        masked = _blank(masked, thickness.span())
 
     length = _LENGTH_RE.search(raw)
     if length:
@@ -478,12 +484,13 @@ def reinforcement_records(parsed: ParsedAnnotation) -> list[dict[str, object]]:
     ]
     for fallback, items in groups:
         for item in items:
+            role = item.role if item.role not in {"", "unknown"} else fallback
             records.append(
                 {
                     "mark": item.mark,
                     "quantity": item.quantity,
                     "diameter_code": item.diameter_code,
-                    "role": item.role or fallback,
+                    "role": role,
                     "spacing_m": item.spacing_m,
                     "per_direction": item.per_direction,
                     "source_text": item.raw,

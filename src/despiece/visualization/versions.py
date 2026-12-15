@@ -11,7 +11,7 @@ Solo hay historial desde que existe el registro: una sesión anterior muestra
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from despiece.models.schedule import Schedule, effective_link_id
@@ -70,7 +70,7 @@ def snapshot(schedule: Schedule, *, event: str, number: int, at: str | None = No
     return {
         "version": number,
         "event": event,
-        "at": at or datetime.now(timezone.utc).isoformat(),
+        "at": at or datetime.now(UTC).isoformat(),
         "status": (schedule.status or "").strip().lower(),
         "content_hash": schedule.approval_content_hash or "",
         "marks": marks,

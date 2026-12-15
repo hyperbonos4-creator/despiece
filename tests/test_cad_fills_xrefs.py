@@ -6,10 +6,10 @@ import ezdxf
 
 from despiece.cad.importer import import_drawing
 from despiece.models.drawing import DrawingEntity, DrawingSnapshot
+from despiece.models.schedule import Schedule
 from despiece.visualization.api import build_view_model
 from despiece.visualization.cad_viewer.camera import fit_bbox
 from despiece.visualization.cad_viewer.renderer import render_svg
-from despiece.models.schedule import Schedule
 
 
 def _dxf(tmp_path):
@@ -46,7 +46,7 @@ def test_import_reads_solid_hatch_and_declares_xrefs(tmp_path):
     assert len(hatch.attributes["paths"][0]) >= 4
 
     assert [x["name"] for x in drawing.xrefs] == ["PLANTA_EXT"]
-    assert drawing.xrefs[0]["path"] == "C:/otros/planta.dxf" or "planta.dwg" in drawing.xrefs[0]["path"]
+    assert drawing.xrefs[0]["path"] == "C:/otros/planta.dxf" or "planta.dwg" in drawing.xrefs[0]["path"]  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     assert drawing.xrefs[0]["inserts"] == 1
     assert drawing.xrefs[0]["resolved"] is False
     ref = next(e for e in by_kind["block_ref"] if e.attributes.get("name") == "PLANTA_EXT")

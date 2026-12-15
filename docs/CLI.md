@@ -26,7 +26,9 @@ DWG: hace falta ODA File Converter (`ODAFC_PATH` o la ruta de instalación). Si 
 | `ui` | 1 | UI web (FastAPI) |
 | `view` | 2 | Visualizador CAD ↔ cartilla (`/view?session=`) |
 | `inspect-cad` | 1 | Snapshot DXF/DWG → JSON |
-| `import-bbs` | 1 | Importa `.sdi` / `.dxf` / `.dwg` / `.xlsx` / `.xls` / `.csv` (+ `--sdi`, `--sheet`) → cartilla |
+| `import-bbs` | 1 | Importa `.sdi` / `.dxf` / `.dwg` / `.xlsx` / `.xls` / `.csv` / `.json` (+ `--sdi`, `--sheet`) → cartilla `IMPORTED_BBS`. Sin filas, sale con error. Figura 51 incompleta: exit 3, archivos escritos, `REVIEW_REQUIRED` |
+| `resolver-geometria` | 1 | Acepta la longitud de corte ya escrita de una marca. No inventa tramos |
+| `aprobar-bbs` | 1 | Verifica y sella una cartilla `IMPORTED_BBS`. Mismas reglas que el sello directo |
 | `verificar` | 1 | **Verificar cartilla** (PASS / REVIEW_REQUIRED / BLOCKED) |
 | `cartilla` | 1 | Cartilla desde JSON de barras |
 | `interpret` | 1 | Asistente estructural (anotaciones) |

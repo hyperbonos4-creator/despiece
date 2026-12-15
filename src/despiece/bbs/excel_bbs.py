@@ -21,13 +21,63 @@ def load_bbs_excel(path: str | Path, *, sheet: str | None = None) -> list[BbsRow
     """
     file_path = Path(path)
     suffix = file_path.suffix.lower()
-    if suffix == ".xlsx":
-        return _load_xlsx(file_path, sheet=sheet)
-    if suffix == ".csv":
-        return load_bbs_csv(file_path)
-    if suffix == ".xls":
-        return _load_xls_uk_form(file_path)
+    try:
+        if suffix == ".xlsx":
+            return _load_xlsx(file_path, sheet=sheet)
+        if suffix == ".csv":
+            return load_bbs_csv(file_path)
+        if suffix == ".xls":
+            return _load_xls_uk_form(file_path)
+    except ValueError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise ValueError(f"No se pudo leer el Excel: {exc}") from exc
     raise ValueError(f"Excel no soportado: {suffix}")
+
+
+def load_bbs_json(path: str | Path) -> list[BbsRow]:
+    """Lee una lista de marcas (cartilla_maestra.json), no un Schedule exportado."""
+    import json
+
+    file_path = Path(path)
+    try:
+        payload = json.loads(file_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"JSON de cartilla ilegible: {exc}") from exc
+    if isinstance(payload, dict):
+        raise ValueError("El JSON debe ser una lista de marcas, no una cartilla Schedule.")
+    if not isinstance(payload, list) or not payload:
+        raise ValueError("El JSON no contiene filas de cartilla.")
+    rows: list[BbsRow] = []
+    for item in payload:
+        if not isinstance(item, dict) or not item.get("mark"):
+            raise ValueError("Cada fila JSON necesita marca, figura, corte y cantidad.")
+        dims = item.get("dims_mm") or {}
+        diameter = item.get("diameter_mm")
+        size = f"{int(diameter)}mm" if isinstance(diameter, (int, float)) else str(item.get("size") or "")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+        rows.append(
+            BbsRow(
+                mark=str(item["mark"]),
+                element=str(item.get("element_type") or item.get("element") or ""),
+                size=size,
+                total=int(item.get("quantity") or item.get("total") or 0),
+                cut_mm=float(item.get("cut_length_mm") or 0),
+                shape=str(item.get("figure") or item.get("shape") or ""),
+                A=_num(dims.get("A")),
+                B=_num(dims.get("B")),
+                C=_num(dims.get("C")),
+                D=_num(dims.get("D")),
+                E=_num(dims.get("E")),
+                F=_num(dims.get("F")),
+                G=_num(dims.get("G")),
+                H=_num(dims.get("H")),
+                J=_num(dims.get("J")),
+                K=_num(dims.get("K")),
+                source="json",
+                raw={"source_file": str(file_path)},
+            )
+        )
+    return rows
 
 
 def load_bbs_csv(path: str | Path) -> list[BbsRow]:
@@ -91,7 +141,7 @@ def _rows_from_table(rows_raw, header_idx, mapping, units, path: Path) -> list[B
         cut = _num(_cell(raw, mapping.get("cut")))
         cut_mm = _to_mm(cut, units.get("cut")) or 0.0
 
-        def leg(key: str) -> float | None:
+        def leg(key: str, raw: tuple = raw) -> float | None:
             return _to_mm(_num(_cell(raw, mapping.get(key))), units.get(key))
 
         qty = int(_num(_cell(raw, mapping.get("qty"))) or 0)
@@ -147,7 +197,7 @@ def _load_xls_uk_form(path: Path) -> list[BbsRow]:
             continue
         mark_n = mark.zfill(2) if mark.isdigit() else mark
 
-        def col_num(c: int) -> float | None:
+        def col_num(c: int, r: int = r) -> float | None:
             val = sheet.cell_value(r, c)
             if val is None or val == "":
                 return None

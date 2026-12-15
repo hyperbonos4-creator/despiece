@@ -22,7 +22,7 @@ from despiece.visualization.read_only_guard.policy import (
     assert_can_mutate,
     create_draft_revision,
 )
-from despiece.visualization.selection.sync import apply_selection, select_handle, select_mark
+from despiece.visualization.selection.sync import select_handle, select_mark
 
 REAL = Path(__file__).resolve().parents[1] / "examples" / "real"
 SDI = REAL / "1001.SDI"
@@ -149,11 +149,11 @@ def test_view_model_has_weights_and_svg(uk_schedule_drawing):
 def test_view_model_api_endpoint(uk_schedule_drawing, tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
+    import despiece.web.app as web_app
     from despiece.export.json_export import export_drawing_json, export_schedule_json
     from despiece.web import session_store as session_store_mod
     from despiece.web.app import app
     from despiece.web.session_store import SessionStore
-    import despiece.web.app as web_app
 
     schedule, drawing = uk_schedule_drawing
     root = tmp_path / "web_sessions"

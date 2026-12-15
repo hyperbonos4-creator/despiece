@@ -52,7 +52,7 @@ def propose_footing_despiece(
         suggested_b = cfg.default_side_m
         assumed(
             WarningCode.MISSING_SECTION,
-            f"Faltan dimensiones de zapata; se sugiere {suggested_a}x{suggested_b} m como borrador. "
+            f"Faltan dimensiones de zapata; se sugiere {suggested_a}x{suggested_b} m como borrador. "  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
             "No se crea malla con esa medida.",
             field="plan",
             assumptions=assumptions,
@@ -105,7 +105,7 @@ def propose_footing_despiece(
                 warnings.append(
                     ProposalWarning(
                         code=WarningCode.MISSING_SECTION,
-                        message="Hay malla en el texto, pero la planta no está medida; no se crea la barra.",
+                        message="Hay malla en el texto, pero la planta no está medida; no se crea la barra.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                         field="plan",
                     )
                 )

@@ -148,7 +148,7 @@ def test_four_declared_units_share_one_normalized_geometry(tmp_path: Path):
 
     reference = geometries["mm"]
     for name, item in geometries.items():
-        for left, right in zip(item["points"], reference["points"]):
+        for left, right in zip(item["points"], reference["points"], strict=False):
             assert _near(left[0], right[0]) and _near(left[1], right[1]), name
         assert _near(item["length_mm"], reference["length_mm"]), name
         assert _near(spans[name] * 1000.0, spans["mm"] * 1000.0), name

@@ -118,6 +118,10 @@ def assert_approval_seal_valid(schedule: Schedule, *, secret: str | None = None)
     if secret is None:
         require_approval_secret()
 
+    from despiece.validation.origin import assert_provenance
+
+    assert_provenance(schedule)
+
     stored = (schedule.approval_seal or "").strip().lower()
     if not stored:
         raise ReviewValidationError(
@@ -171,6 +175,9 @@ def assert_approved_export_integrity(schedule: Schedule) -> str:
             "approval_verification_hash deben ser SHA-256 hex (64)."
         )
 
+    from despiece.validation.origin import assert_provenance
+
+    assert_provenance(schedule)
     content_hash = schedule_content_hash(schedule)
     if content_hash != approval_content:
         raise ReviewValidationError(

@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from test_cut_plan_svg import _approved, _sample_plan
 
 import despiece.web.app as web_app
 from despiece.geometry.figures_factory import straight
@@ -16,8 +17,6 @@ from despiece.visualization.api import build_view_model
 from despiece.visualization.session_plan import PlanLoad
 from despiece.web import session_store as session_store_mod
 from despiece.web.session_store import SessionStore
-
-from test_cut_plan_svg import _approved, _sample_plan
 
 
 def _bar(mark: str, element: str, handle: str = "") -> BarInstance:
@@ -92,7 +91,7 @@ def test_trace_marks_each_stage_without_filling_gaps():
                 "message": "figura dudosa",
                 "details": {"marks": ["N1"]},
             },
-            {"code": "other", "severity": "warning", "message": "otra", "details": {"marks": ["N3"]}},
+            {"code": "other", "severity": "warning", "message": "otra", "details": {"marks": ["N3"]}},  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
         ],
     }
     plan = PlanLoad("ok", plan=_sample_plan())

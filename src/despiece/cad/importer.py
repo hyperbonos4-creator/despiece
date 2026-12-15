@@ -13,7 +13,6 @@ from ezdxf.entities import DXFEntity
 from despiece.cad.units import attach_normalized_lengths, scale_from_insunits, units_hint_for
 from despiece.models.drawing import DrawingEntity, DrawingLayer, DrawingSnapshot, EntityKind
 
-
 SUPPORTED = {".dxf", ".dwg"}
 # Tope por bloque o cota. Evita que un bloque enorme hinche el SVG.
 _MAX_PRIMITIVES = 64
@@ -130,6 +129,7 @@ def _collect_xrefs(doc: Drawing, entities: list[DrawingEntity]) -> list[dict[str
 def _configure_odafc() -> None:
     """Apunta ezdxf al ODA File Converter (Program Files o instalación por usuario)."""
     import os
+
     from ezdxf import options
 
     candidates = [

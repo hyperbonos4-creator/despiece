@@ -31,6 +31,15 @@
     statElements: document.getElementById("statElements"),
     statBars: document.getElementById("statBars"),
     statWeight: document.getElementById("statWeight"),
+    bbsForm: document.getElementById("bbsForm"),
+    bbsInput: document.getElementById("bbsInput"),
+    bbsLabel: document.getElementById("bbsLabel"),
+    geometryBox: document.getElementById("geometryBox"),
+    geomMark: document.getElementById("geomMark"),
+    geomReason: document.getElementById("geomReason"),
+    btnResolve: document.getElementById("btnResolve"),
+    btnApproveBbs: document.getElementById("btnApproveBbs"),
+    btnPlan: document.getElementById("btnPlan"),
   };
 
   els.fileInput.addEventListener("change", () => {
@@ -270,6 +279,16 @@
     renderProposals(data.proposals || []);
     renderCartilla(data.cartilla_rows || []);
     renderDownloads(data);
+    const reviews = data.geometry_reviews || [];
+    if (els.geometryBox) {
+      els.geometryBox.hidden = reviews.length === 0;
+      if (reviews.length && els.geomMark && !els.geomMark.value) {
+        els.geomMark.value = reviews[0].mark;
+      }
+    }
+    const imported = data.origin_type === "IMPORTED_BBS";
+    if (els.btnApproveBbs) els.btnApproveBbs.hidden = !imported || data.has_approved;
+    if (els.btnPlan) els.btnPlan.hidden = !data.has_approved;
   }
 
   function renderProposals(proposals) {
@@ -369,6 +388,106 @@
     els.btnAcceptSafe.disabled = busy || !state.sessionId;
     els.btnAcceptAll.disabled = busy || !state.sessionId;
     els.btnApply.disabled = busy || !state.sessionId;
+  }
+
+  if (els.bbsInput) {
+    els.bbsInput.addEventListener("change", () => {
+      const file = els.bbsInput.files?.[0];
+      els.bbsLabel.textContent = file ? file.name : "Soltar cartilla o elegir archivo";
+    });
+  }
+
+  if (els.bbsForm) {
+    els.bbsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = els.bbsInput.files?.[0];
+      if (!file) {
+        setStatus("Seleccione una cartilla.", true);
+        return;
+      }
+      const body = new FormData();
+      body.append("file", file);
+      body.append("project_name", els.projectName.value.trim());
+      setBusy(true);
+      setStatus("Cargando cartilla…");
+      try {
+        const res = await fetch("/api/sessions/import-bbs", { method: "POST", body });
+        const data = await res.json();
+        if (!res.ok) throw new Error(formatDetail(data.detail) || "No se pudo cargar la cartilla");
+        state.sessionId = data.id;
+        state.data = data;
+        render(data);
+        const pending = (data.geometry_reviews || []).map((item) => item.mark);
+        setStatus(
+          pending.length
+            ? `Cartilla cargada. REVIEW_REQUIRED en ${pending.join(", ")}. Acepte la longitud de corte; no se inventan tramos.`
+            : "Cartilla cargada. Puede aprobarla.",
+          false
+        );
+      } catch (err) {
+        setStatus(err.message || String(err), true);
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+
+  if (els.btnResolve) {
+    els.btnResolve.addEventListener("click", async () => {
+      if (!state.sessionId) return;
+      const res = await fetch(`/api/sessions/${state.sessionId}/resolve-geometry`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mark: els.geomMark.value.trim(),
+          reviewer: els.reviewer.value.trim(),
+          reason: els.geomReason.value.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus(formatDetail(data.detail) || "No se registró la resolución", true);
+        return;
+      }
+      state.data = data;
+      if (els.geomMark) els.geomMark.value = "";
+      render(data);
+      setStatus("Resolución registrada. La figura sigue sin los tramos que la cartilla no trae.");
+    });
+  }
+
+  if (els.btnApproveBbs) {
+    els.btnApproveBbs.addEventListener("click", async () => {
+      if (!state.sessionId) return;
+      const body = new FormData();
+      body.append("reviewed_by", els.reviewer.value.trim());
+      body.append("acknowledge_warnings", "true");
+      const res = await fetch(`/api/sessions/${state.sessionId}/approve-bbs`, { method: "POST", body });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus(formatDetail(data.detail) || "Aprobación bloqueada", true);
+        return;
+      }
+      state.data = data;
+      render(data);
+      setStatus("Cartilla BBS sellada. Puede generar el plan de corte.");
+    });
+  }
+
+  if (els.btnPlan) {
+    els.btnPlan.addEventListener("click", async () => {
+      if (!state.sessionId) return;
+      const res = await fetch(`/api/sessions/${state.sessionId}/plan-corte`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus(formatDetail(data.detail) || "Plan de corte rechazado", true);
+        return;
+      }
+      state.data = data;
+      render(data);
+      setStatus("Plan de corte guardado en la sesión.");
+      window.location.href = `/corte?session=${encodeURIComponent(state.sessionId)}`;
+    });
   }
 
   function formatDetail(detail) {

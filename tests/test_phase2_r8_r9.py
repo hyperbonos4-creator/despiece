@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+import despiece.web.app as web_app
 from despiece.export.excel import export_schedule_excel
 from despiece.export.json_export import export_schedule_json
 from despiece.export.supplier import export_supplier_bundle
@@ -25,7 +26,6 @@ from despiece.validation import (
 from despiece.visualization.linking.index import build_link_index
 from despiece.web import session_store as session_store_mod
 from despiece.web.app import app
-import despiece.web.app as web_app
 from despiece.web.session_store import SessionStore
 
 

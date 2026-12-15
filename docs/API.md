@@ -106,6 +106,15 @@ Si se **omite** `acknowledge_assumptions` en una decision, el servidor **conserv
 ### `POST /api/sessions/{session_id}/accept-all?acknowledge_assumptions=false`
 Acepta pendientes por `proposal_id`. Omite `needs_review` salvo `acknowledge_assumptions=true` (marca ack en esas decisiones). `accept_all_skipped` lista `proposal_id`, no el rótulo del plano.
 
+### `POST /api/sessions/import-bbs`
+Form multipart: `file` (`.sdi`, `.xls`, `.xlsx`, `.csv`, `.json`) y `project_name`. Crea una sesión con cartilla `IMPORTED_BBS`. Una figura 51 con solo A y B queda en `geometry_reviews` y no se aprueba sola. El id de sesión no acepta `..` ni separadores.
+
+### `POST /api/sessions/{session_id}/resolve-geometry`
+JSON: `mark`, `reviewer`, `reason`. Registra que el ingeniero acepta la longitud de corte de la cartilla. No añade tramos.
+
+### `POST /api/sessions/{session_id}/approve-bbs`
+Form: `reviewed_by`, `acknowledge_warnings`. Sella la cartilla importada. **400** si falta la resolución de geometría, el revisor o el sello. **409** si la verificación sigue en revisión. El plan de corte de esa sesión es `POST /api/sessions/{session_id}/plan-corte`.
+
 ### `POST /api/sessions/{session_id}/apply`
 Form: `reviewed_by` (identidad con formato; **no** es login) · `acknowledge_warnings` (default `false`).  
 Orden: valida secreto HMAC → `apply_review` → conciliación de todo el acero reconocido → `verify_schedule` → si la conciliación no es aprobable **409** `RECONCILIATION_UNRESOLVED` o `RECONCILIATION_TAMPERED` → si la verificación no es elegible **409** (`requires_acknowledge_warnings` / BLOCKED) → `mark_schedule_approved` + exports.  

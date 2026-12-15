@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -34,7 +34,7 @@ class VerificationReport(BaseModel):
     """Resultado de «Verificar cartilla»: qué se pudo verificar y qué falta."""
 
     project_name: str = ""
-    verified_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    verified_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     engine_version: str = __version__
     profile_name: str = "default"
     checks: list[CheckResult] = Field(default_factory=list)
@@ -362,6 +362,11 @@ def schedule_content_hash(schedule: Schedule) -> str:
         ],
         "source_file_weight_kg": schedule.source_file_weight_kg,
     }
+    if schedule.origin_type or schedule.provenance:
+        payload["origin_type"] = schedule.origin_type or ""
+        payload["provenance"] = schedule.provenance or {}
+    if schedule.geometry_resolutions:
+        payload["geometry_resolutions"] = list(schedule.geometry_resolutions)
     if schedule.reconciliation_manifest:
         payload["reconciliation_manifest"] = schedule.reconciliation_manifest
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
@@ -504,8 +509,10 @@ def mark_schedule_approved(
             "Verifique de nuevo el documento exacto que va a aprobar."
         )
 
+    from despiece.validation.geometry_review import assert_geometry_resolved
     from despiece.validation.reconciliation import assert_can_seal
 
+    assert_geometry_resolved(schedule)
     assert_can_seal(
         schedule,
         reconciliation=reconciliation,
@@ -519,7 +526,7 @@ def mark_schedule_approved(
     copy = schedule.model_copy(deep=True)
     copy.status = "approved"
     copy.reviewed_by = reviewer
-    copy.approved_at = datetime.now(timezone.utc)
+    copy.approved_at = datetime.now(UTC)
     copy.approval_engine_version = __version__
     # Congela el documento aprobado (incluye reviewed_by).
     copy.approval_content_hash = schedule_content_hash(copy)

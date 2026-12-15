@@ -1,0 +1,390 @@
+{
+ "run_at": "2026-12-15T04:49:29+00:00",
+ "version": "0.1.0",
+ "commit": "fdf38505fcd042b4cb09ccf20774067e75329cd1",
+ "python": "3.12.3",
+ "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+ "originals_untouched": true,
+ "blind": {
+  "inputs": {
+   "01_ARQUITECTURA/planta_arquitectonica.png": "2944ca5fd43816feeeb18046da9052870f8dec7d6381afe6e620203cc284549c",
+   "01_ARQUITECTURA/planta_arquitectonica_m.dxf": "bbd2618100c7e3c6bd3f461b58a0086725a0e561a62c0e75ae61d9fa12a7ddc2",
+   "02_ESTRUCTURA/detalles_refuerzo_sinteticos_mm.dxf": "b0f20eded0f93feafae327817c4f2681779ffb642aa4a51d1df7604ce1f0ea0c",
+   "02_ESTRUCTURA/planta_estructural.png": "d1edbadcd67621f2acfd22b07532dc21a154cb69a118aaef624774ae970bff29",
+   "02_ESTRUCTURA/planta_estructural_mm.dxf": "22eabe60970fd60d7f4852de870c183bfa13f7e3538a2001d5b5c6a09e4f1afe",
+   "03_DESPIECE/cartilla_maestra.csv": "b932f81e2d58a3bad6339dc2bbbd0ffbf04dc42a51fc16e79565fb7a7a277534",
+   "03_DESPIECE/cartilla_maestra.json": "fed7aabf46ad21b2fb3c18bed47fcadb4706de734a2889550419368534a64f8b",
+   "03_DESPIECE/cartilla_maestra.xlsx": "b4897dac2d92d1047d5edb7d9c6f6157cc293ae9b5f13b49104a54598cb3b518",
+   "04_FABRICACION/resumen_materiales_sintetico.json": "e9283609b4bb8072d783502d1d68bfd2b2c92c631845b5ea80214b72d0ea6a20",
+   "06_VARIANTES_UNIDADES/test_units_cm.dxf": "b0f0b6dd92f86d11ec2fc024760cb87ce3d3e5a5d370411c73eb2cf9ee04cf0c",
+   "06_VARIANTES_UNIDADES/test_units_in.dxf": "d8679a8cf5ad771a0225af6c43315ea6888fce8d13ea15489940c3b3bf76afb0",
+   "06_VARIANTES_UNIDADES/test_units_m.dxf": "4106d5beb106280c42cb4babdcd51b3213311d18590e045a4243e72e5ef87e67",
+   "06_VARIANTES_UNIDADES/test_units_mm.dxf": "1216f16750655bc85ca1b087fa14c3cb6e8f83b64147524df91454e52566841f",
+   "06_VARIANTES_UNIDADES/test_units_sin_unidades.dxf": "3a44368bc8647921d8c5f163907a5ec4045f90e413cfb25b034730e42fb419e7",
+   "07_ASOCIACION/AS-01.dxf": "586a8bdcb4e66b7503f525ad315c8d63b4f5cb80fc3b0b0b79348d611a915b94",
+   "07_ASOCIACION/AS-02.dxf": "d87de727591ead8fb1ce013631974d5dc19cc6e685d207c28a17d64fb9205703",
+   "07_ASOCIACION/AS-03.dxf": "84e6981b63c501163c047ddb8db6239abe979de9fde89f9396a531e31dcd087b",
+   "CASA_DESPIECE_TEST_001_planos_y_ficha.pdf": "5227e2589449c8d077b961c627d1c1576164698005e3053336cba01e2e8197bb",
+   "README.md": "8f2d90a47d91b41c382d4cb8acda84774f3999cea0e32b72b5271fb76bcdf2f8",
+   "REGISTRO_DEFECTOS_INTEGRIDAD.md": "ae78e8caf55b30baba10c0c503a30c308b49dbe248f344d62e6ef5c9bf64e527",
+   "RESULTADO_INTEGRIDAD_INTERPRETACION_FABRICACION.md": "ff2098d50acbdecf4f3a23c792b232c0a222e5025232776f724d5de556e4e61b",
+   "RESULTADO_INTEGRIDAD_TECNICA_CONCILIACION.md": "adbd5a0b8ffcb9cadf8824cf10d7afa16d661d47b4047db6f89dbbe2182d433f",
+   "RESULTADO_PRUEBA_DESPIECE.md": "cc26d150a5d66919a57f3e97fde0ab48fd46fae9b08119364f381fe10b7761e6",
+   "RESULTADO_SEGUNDA_PRUEBA_CASA.md": "007242e766e5db1ca57c3cea791a4bac8bcd8412eee1308723bbd6f3457e6e58",
+   "capturas/01_arquitectura_estacion.png": "20ef09a6b1747d2c0124d4f73fd2d0ba45e49665621c4bc8487d063091d90954",
+   "capturas/01_arquitectura_visor.png": "1bd2202b90b8b5133676a85d8adac95952a5c39952538b2a6d5338faeb412249",
+   "capturas/02_estructural_estacion.png": "6e8e34a4ee6bca416754935a79fdae1be97c95a436664f2d38d3d943f4333ca3",
+   "capturas/02_estructural_visor.png": "419776613b3966a4e96b0b155e9585dc0bb3290fe5894ee1724e8f215ec027ea",
+   "capturas/03_detalles_estacion.png": "8357a4585d304f787a7cc27829450af5941226560c6c7c06a1afca9386378bcf",
+   "capturas/04_segunda_detalles_estacion.png": "755c3108cfa5ea515cb3f44387b691014cfdd9dbc91f633df37aa18257437144",
+   "capturas/04_segunda_detalles_visor.png": "1105f88b34dc63b96e255729751c73d1d3f6b71cb114620508f31d43822706c1",
+   "capturas/05_segunda_estructural_estacion.png": "9a65faeb17da9b7823baac3c356e840571f537cc8ce8fe4d8606fdcd47ec9849",
+   "project.json": "088c4a5e58fc4092adc82b7af54204d11f121a127c740cf5b8fe768824a2ecfd",
+   "salida_despiece/arq.log": "301bab766b075262dae048363402d7020e7d6619b9bf46cbed868dcfaccb0e55",
+   "salida_despiece/casa_detalles_refuerzo_CARTILLA_NO_GENERADA.txt": "daf17acdb8ff26643fe3e255b6daf4f89a4e30d7b7cd07d4bccba437b20da151",
+   "salida_despiece/casa_detalles_refuerzo_drawing.json": "610ad4aef8f0dba863eae9ef0d648ecaee8d7f8a12aed1d93001a70e3064ebd8",
+   "salida_despiece/casa_detalles_refuerzo_interpretacion.json": "ea12eb00b4c8284c868a87b2de6a301d953e37f1582eeaf23a81e5595939677f",
+   "salida_despiece/casa_planta_arquitectonica_drawing.json": "098c7de9d3da8f5b559281fe7af6987a96174e3a930a09595bb04d95a120fb18",
+   "salida_despiece/casa_planta_arquitectonica_interpretacion.json": "0f791b6a92f6fc229b9a1ff55d3e372cbb96f80cecd552b4cdbd3ace5f4ac1da",
+   "salida_despiece/casa_planta_arquitectonica_propuesta.json": "74ff3432ae3baa886c1d87b36ac64268f4cca86771d8e043c6bb80d7b6616134",
+   "salida_despiece/casa_planta_arquitectonica_revision.json": "3683816e5f5026bfad9106857061f1d267ea4695923180cabd9ec78c013ec363",
+   "salida_despiece/casa_planta_estructural_drawing.json": "2b5326462f2456f5c7e7340f1d697d67543bbf62fa0c68536da17f203478c39d",
+   "salida_despiece/casa_planta_estructural_interpretacion.json": "3a87d669cef6282b9467204ee8be35ccbf2bf4c45ed414408fcf46c545f4fa05",
+   "salida_despiece/casa_planta_estructural_propuesta.json": "6f0187e43e6cd8032b8ea45b6e1f4b3c3147c02dafcf6864456df4ff84958c3d",
+   "salida_despiece/casa_planta_estructural_revision.json": "37d24784a975794cdc2941a22696e8ea638cb1e4c809f6d5dcc06f68533509a5",
+   "salida_despiece/det.log": "3586682a6aa2fe20437e6fea9aa4b0e898ca4fc362312cca6d4bfbe674171925",
+   "salida_despiece/est.log": "262f4569fb5c65dbec299387a6317017d34f071c31890785387f1cf049050e9a",
+   "salida_segunda/arq.log": "a903b2f390151125112a16b340c4efc2080288d3771ee150616c63fc36c3a7b0",
+   "salida_segunda/casa_arquitectura_segunda_drawing.json": "ea8a1f781e22d65c7d7d7f493bceaa317c72695c008d851d09d9cc4298af3a25",
+   "salida_segunda/casa_arquitectura_segunda_interpretacion.json": "77df6b58cb90865c76f0ee32a5e120e86ad491c5a16d0fddc94483f02e6d1cd2",
+   "salida_segunda/casa_arquitectura_segunda_propuesta.json": "222adcd8637d28eb9528c79bbc28848a82201952eebf49da4b4d784f50f0b6ad",
+   "salida_segunda/casa_arquitectura_segunda_revision.json": "74360fde6d6ea1767ef86f404af1bde29c8ac365e9cd2288c8c50a5d899cfcc5",
+   "salida_segunda/casa_detalles_segunda_drawing.json": "9fe91282e90127f7848b250612ff100618f66d142c44d43899de76ceb7dcbc28",
+   "salida_segunda/casa_detalles_segunda_interpretacion.json": "d349081133fa43a18e4e3b070c14093b4cf5425f4cb457905d41d1060662dee6",
+   "salida_segunda/casa_detalles_segunda_propuesta.json": "fc6302243d307e2839205878415936f40dfbab3e18c2bb2a7e03b0931145656c",
+   "salida_segunda/casa_detalles_segunda_revision.json": "bee031422e9ff6e7d873d8f8b24a30feef3cf08966c7d076208a01f16a0d1ca1",
+   "salida_segunda/casa_estructural_segunda_drawing.json": "db771dc7c40964699e43b72527a8c62920a9059f3c967a26e344b75bf5b9c4e8",
+   "salida_segunda/casa_estructural_segunda_interpretacion.json": "1fd9d9ca80cf0b886bd3f892e66da10a5b958aa7b4d3b3c9039bb5845485d784",
+   "salida_segunda/casa_estructural_segunda_propuesta.json": "8442f4d556dc29b59d74d34226e2f38afd03850ae9743839839738262d3a7361",
+   "salida_segunda/casa_estructural_segunda_revision.json": "7c72433343d594a6c9a19c8ceba374607da172d6a293ca9cc5a405544ae540dc",
+   "salida_segunda/det.log": "af656784631ed7b33255018cfb888b8461be921d80baf6446ba74b2f0d2d7cb7",
+   "salida_segunda/est.log": "634f244c2bf4e3eba0f3b00ebe5d4190448f0922d33e75cb5803e01bba2efff3"
+  },
+  "interpret": {
+   "01_ARQUITECTURA/planta_arquitectonica_m.dxf": {
+    "elements": [],
+    "types": {},
+    "bars": 0,
+    "recognized_marks": [],
+    "needs_review": 0
+   },
+   "02_ESTRUCTURA/planta_estructural_mm.dxf": {
+    "elements": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C20",
+     "C21",
+     "L01",
+     "L02",
+     "L03",
+     "L04",
+     "L05",
+     "L06",
+     "L07",
+     "L08",
+     "L09",
+     "L10",
+     "L11",
+     "L12",
+     "V01",
+     "V02",
+     "V03",
+     "V04",
+     "V05",
+     "V06",
+     "V07",
+     "V08",
+     "V09",
+     "V10",
+     "V11",
+     "V12",
+     "V13",
+     "V14",
+     "V15",
+     "V16",
+     "V17",
+     "V18",
+     "V19",
+     "V20",
+     "V21",
+     "V22",
+     "V23",
+     "V24",
+     "V25",
+     "V26",
+     "V27",
+     "V28",
+     "V29",
+     "V30",
+     "V31",
+     "V32",
+     "Z01",
+     "Z02",
+     "Z03",
+     "Z04",
+     "Z05",
+     "Z06",
+     "Z07",
+     "Z08",
+     "Z09",
+     "Z10",
+     "Z11",
+     "Z12",
+     "Z13",
+     "Z14",
+     "Z15",
+     "Z16",
+     "Z17",
+     "Z18",
+     "Z19",
+     "Z20",
+     "Z21"
+    ],
+    "types": {
+     "viga": 32,
+     "columna": 21,
+     "zapata": 21,
+     "losa": 12
+    },
+    "bars": 0,
+    "recognized_marks": [],
+    "needs_review": 86
+   },
+   "02_ESTRUCTURA/detalles_refuerzo_sinteticos_mm.dxf": {
+    "elements": [
+     "C1",
+     "V1",
+     "Z1"
+    ],
+    "types": {
+     "columna": 1,
+     "viga": 1,
+     "zapata": 1
+    },
+    "bars": 0,
+    "recognized_marks": [
+     "M001",
+     "M002",
+     "M003",
+     "M004",
+     "M005"
+    ],
+    "needs_review": 3
+   }
+  },
+  "units": {
+   "test_units_cm.dxf": {
+    "unit": "cm",
+    "reliable": true,
+    "line_mm": [
+     5800.0
+    ]
+   },
+   "test_units_in.dxf": {
+    "unit": "inches",
+    "reliable": true,
+    "line_mm": [
+     5800.0
+    ]
+   },
+   "test_units_m.dxf": {
+    "unit": "m",
+    "reliable": true,
+    "line_mm": [
+     5800.0
+    ]
+   },
+   "test_units_mm.dxf": {
+    "unit": "mm",
+    "reliable": true,
+    "line_mm": [
+     5800.0
+    ]
+   },
+   "test_units_sin_unidades.dxf": {
+    "unit": "unitless",
+    "reliable": false,
+    "line_mm": []
+   }
+  },
+  "cartilla": {
+   "xlsx": {
+    "ok": true,
+    "marks": 7,
+    "bars": 2329,
+    "kg": 2601.12,
+    "review": [
+     "M002",
+     "M004"
+    ]
+   },
+   "csv": {
+    "ok": true,
+    "marks": 7,
+    "bars": 2329,
+    "kg": 2601.12,
+    "review": [
+     "M002",
+     "M004"
+    ]
+   },
+   "json": {
+    "ok": true,
+    "marks": 7,
+    "bars": 2329,
+    "kg": 2601.12,
+    "review": [
+     "M002",
+     "M004"
+    ]
+   }
+  },
+  "association": {
+   "AS-01.dxf": {
+    "element_id": "V-9",
+    "length_source": "candidate",
+    "length_link": "candidate",
+    "adopted_length_m": null,
+    "needs_review": true
+   },
+   "AS-02.dxf": {
+    "element_id": "V-9",
+    "length_source": "ambiguous",
+    "length_link": "none",
+    "adopted_length_m": null,
+    "needs_review": true
+   },
+   "AS-03.dxf": {
+    "element_id": "V-9",
+    "length_source": "geometry",
+    "length_link": "linked",
+    "adopted_length_m": 5.8,
+    "needs_review": true
+   }
+  }
+ },
+ "compare": {
+  "elements": {
+   "gold": 86,
+   "found_structural": 86,
+   "same_ids": true
+  },
+  "bars": {
+   "gold": 2329,
+   "program": 0,
+   "detail": 0,
+   "structural": 0
+  },
+  "kg": {
+   "gold": 2602.778,
+   "program": 0.0
+  },
+  "marks": {
+   "gold": [
+    "M001",
+    "M002",
+    "M003",
+    "M004",
+    "M005",
+    "M006",
+    "M007"
+   ],
+   "detail_recognized": [
+    "M001",
+    "M002",
+    "M003",
+    "M004",
+    "M005"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "UT-01",
+   "result": "PASS",
+   "evidence": "test_units_mm.dxf: [5800.0] mm (mm)",
+   "cause": ""
+  },
+  {
+   "id": "UT-02",
+   "result": "PASS",
+   "evidence": "test_units_cm.dxf: [5800.0] mm (cm)",
+   "cause": ""
+  },
+  {
+   "id": "UT-03",
+   "result": "PASS",
+   "evidence": "test_units_m.dxf: [5800.0] mm (m)",
+   "cause": ""
+  },
+  {
+   "id": "UT-04",
+   "result": "PASS",
+   "evidence": "test_units_in.dxf: [5800.0] mm (inches)",
+   "cause": ""
+  },
+  {
+   "id": "UT-05",
+   "result": "PASS",
+   "evidence": "{'unit': 'unitless', 'reliable': False, 'line_mm': []}",
+   "cause": ""
+  },
+  {
+   "id": "AS-01",
+   "result": "PASS",
+   "evidence": "{'element_id': 'V-9', 'length_source': 'candidate', 'length_link': 'candidate', 'adopted_length_m': None, 'needs_review': True}",
+   "cause": ""
+  },
+  {
+   "id": "AS-02",
+   "result": "PASS",
+   "evidence": "{'element_id': 'V-9', 'length_source': 'ambiguous', 'length_link': 'none', 'adopted_length_m': None, 'needs_review': True}",
+   "cause": ""
+  },
+  {
+   "id": "AS-03",
+   "result": "PASS",
+   "evidence": "{'element_id': 'V-9', 'length_source': 'geometry', 'length_link': 'linked', 'adopted_length_m': 5.8, 'needs_review': True}",
+   "cause": ""
+  },
+  {
+   "id": "TR-01",
+   "result": "PASS",
+   "evidence": "{'ok': True, 'marks': 7, 'bars': 2329, 'kg': 2601.12, 'review': ['M002', 'M004']}",
+   "cause": ""
+  },
+  {
+   "id": "TR-02",
+   "result": "N/A",
+   "evidence": "sin fixture de cartilla histórica aprobada en el expediente",
+   "cause": "cubierto por las pruebas de sello del proyecto"
+  }
+ ]
+}

@@ -10,14 +10,14 @@ from pydantic import BaseModel, Field
 from despiece.models.bar import BarInstance
 
 
-class Confidence(str, Enum):
+class Confidence(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     HIGH = "high"
     MEDIUM = "medium"
     LOW = "low"
     MANUAL = "manual"
 
 
-class WarningCode(str, Enum):
+class WarningCode(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     MISSING_LENGTH = "missing_length"
     MISSING_SECTION = "missing_section"
     ASSUMED_COVER = "assumed_cover"

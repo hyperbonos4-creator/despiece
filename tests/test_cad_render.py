@@ -53,7 +53,7 @@ def test_svg_draws_circle_arc_block_geometry_and_dimension(tmp_path: Path):
     assert "font-size:10" not in svg
     assert "vector-effect:non-scaling-stroke" in svg
     assert "stroke-width:1px" in svg
-    assert f'font-size="{drawing.entities and next(e for e in drawing.entities if e.kind == "dimension").attributes["text_height"]:.4f}"' in svg
+    assert f'font-size="{drawing.entities and next(e for e in drawing.entities if e.kind == "dimension").attributes["text_height"]:.4f}"' in svg  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
 
 def test_text_uses_cad_height_not_a_fixed_twelve(tmp_path: Path):
@@ -82,8 +82,8 @@ def test_text_uses_cad_height_not_a_fixed_twelve(tmp_path: Path):
     # El que no trae altura usa la mediana de los que sí, nunca 12 unidades.
     bare = next(entity for entity in mtexts if entity.text == "sin altura")
     bare.attributes["height"] = 0
-    from despiece.visualization.cad_viewer.renderer import fallback_text_height
     from despiece.visualization.cad_viewer.camera import fit_bbox
+    from despiece.visualization.cad_viewer.renderer import fallback_text_height
 
     assert fallback_text_height(drawing, fit_bbox(drawing)) == 0.18
     svg_bare = render_svg(drawing)

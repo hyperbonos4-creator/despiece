@@ -7,8 +7,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+import despiece.web.app as web_app
 from despiece.bbs.convert import load_bbs_rows, schedule_from_rows
 from despiece.cad.importer import import_drawing
+from despiece.export.json_export import export_drawing_json
 from despiece.geometry.figures_factory import straight
 from despiece.models.bar import BarInstance, BarMark
 from despiece.models.drawing import DrawingEntity, DrawingSnapshot
@@ -22,8 +24,6 @@ from despiece.visualization.selection.sync import apply_selection
 from despiece.web import session_store as session_store_mod
 from despiece.web.app import app
 from despiece.web.session_store import SessionStore
-import despiece.web.app as web_app
-from despiece.export.json_export import export_drawing_json, export_schedule_json
 
 REAL = Path(__file__).resolve().parents[1] / "examples" / "real"
 SDI = REAL / "1001.SDI"

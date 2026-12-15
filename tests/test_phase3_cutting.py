@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -11,13 +12,11 @@ from despiece.bbs.convert import schedule_from_rows
 from despiece.bbs.sdi import load_sdi
 from despiece.geometry.figures_factory import straight
 from despiece.models.bar import BarMark
+from despiece.models.review import ReviewValidationError
 from despiece.models.schedule import Schedule
 from despiece.optimization.constraints import PlantProfile
 from despiece.optimization.plan import PlanRejected, build_cut_plan
 from despiece.optimization.plan_export import export_plan_bundle, export_plan_excel
-from datetime import datetime, timezone
-
-from despiece.models.review import ReviewValidationError
 from despiece.validation.approval_seal import (
     assert_approval_seal_valid,
     sign_approval_evidence,
@@ -42,7 +41,7 @@ def _approve(schedule: Schedule) -> Schedule:
     """Aprobación con sello HMAC real (no basta recalcular el hash público)."""
     schedule.status = "approved"
     schedule.reviewed_by = "Ing. Pérez"
-    schedule.approved_at = datetime.now(timezone.utc)
+    schedule.approved_at = datetime.now(UTC)
     schedule.approval_engine_version = "test"
     schedule.approval_verification_status = "pass"
     schedule.approval_verification_hash = "ab" * 32
@@ -125,7 +124,7 @@ def test_uk_approved_schedule_smoke():
 def test_hmac_required_for_cut_plan():
     bare = Schedule(project_name="Fake", status="approved", marks=[_mark("A", 2.0, 1)])
     bare.reviewed_by = "Ing. Pérez"
-    bare.approved_at = datetime.now(timezone.utc)
+    bare.approved_at = datetime.now(UTC)
     bare.approval_verification_hash = "cd" * 32
     bare.approval_verification_status = "pass"
     bare.approval_content_hash = schedule_content_hash(bare)

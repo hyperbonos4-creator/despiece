@@ -65,6 +65,44 @@ def bars_from_rows(rows: list[BbsRow]) -> list[BarInstance]:
         is_straight = shape_key in _STRAIGHT_SHAPES
         min_legs = SHAPE_MIN_LEGS.get(shape_key)
 
+        # Figura 51 con solo A y B y longitud de corte declarada: se importa
+        # para revisión. No se inventan C ni D. El resto de figuras sigue estricto.
+        if (
+            shape_key == "51"
+            and cut_m > 0
+            and set(leg_kwargs) == {"A", "B"}
+            and min_legs is not None
+            and len(leg_kwargs) < min_legs
+        ):
+            from despiece.validation.geometry_review import REVIEW_TOKEN
+
+            figure = make_figure(
+                shape_key,
+                description="BBS shape 51 incompleta",
+                **leg_kwargs,
+            )
+            bars.append(
+                BarInstance(
+                    diameter_code=diameter_from_uk(row.size),
+                    figure=figure,
+                    quantity=total,
+                    element_id=row.element or "UNKNOWN",
+                    element_type="bbs",
+                    source_ref=f"mark:{row.mark}|shape:{shape_key}|src:{row.source}",
+                    notes=(
+                        f"{REVIEW_TOKEN}: figura 51 con tramos A y B; "
+                        "longitud de corte tomada de la cartilla; no se inventan C ni D"
+                    ),
+                    cut_length_m=cut_m,
+                    original_mark=row.mark,
+                    original_shape=shape_key,
+                    weight_cut_kg=row.weight_cut_kg,
+                    cad_handle=row.cad_handle,
+                    location_xy=row.location_xy,
+                )
+            )
+            continue
+
         if not leg_kwargs:
             if is_straight:
                 leg_kwargs = {"A": cut_m}
@@ -138,6 +176,15 @@ def schedule_from_rows(
             file_weight = float(row.raw["file_weight_kg"])
             break
     schedule.source_file_weight_kg = file_weight
+    from despiece.validation.origin import ORIGIN_BBS, attach_provenance
+
+    attach_provenance(
+        schedule,
+        origin_type=ORIGIN_BBS,
+        project_id=project_code or project_name,
+        cad_refs=sorted({row.source for row in rows if row.source}),
+        reconciliation_required=False,
+    )
 
     recon = schedule.weight_reconciliation()
     notes = [
@@ -227,18 +274,27 @@ def load_bbs_rows(
     file_path = Path(path)
     suffix = file_path.suffix.lower()
     if suffix == ".sdi":
-        return load_sdi(file_path)
-    if suffix == ".csv":
+        rows = load_sdi(file_path)
+    elif suffix == ".csv":
         from despiece.bbs.excel_bbs import load_bbs_csv
 
-        return load_bbs_csv(file_path)
-    if suffix in {".xlsx", ".xls"}:
-        return load_bbs_excel(file_path, sheet=sheet)
-    if suffix in {".dxf", ".dwg"}:
+        rows = load_bbs_csv(file_path)
+    elif suffix in {".xlsx", ".xls"}:
+        rows = load_bbs_excel(file_path, sheet=sheet)
+    elif suffix == ".json":
+        from despiece.bbs.excel_bbs import load_bbs_json
+
+        rows = load_bbs_json(file_path)
+    elif suffix in {".dxf", ".dwg"}:
         rows = extract_bbs_from_cad(file_path)
         if sdi_path is not None:
-            return merge_cad_with_sdi(rows, load_sdi(sdi_path))
-        return rows
-    raise ValueError(
-        f"Formato BBS no soportado: {suffix}. Use .sdi, .dxf, .dwg, .xlsx, .xls o .csv"
-    )
+            rows = merge_cad_with_sdi(rows, load_sdi(sdi_path))
+    else:
+        raise ValueError(
+            f"Formato BBS no soportado: {suffix}. Use .sdi, .dxf, .dwg, .xlsx, .xls, .csv o .json"
+        )
+    if not rows:
+        raise ValueError(
+            f"El archivo no contiene filas de cartilla: {file_path.name}."
+        )
+    return rows

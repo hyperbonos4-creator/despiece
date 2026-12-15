@@ -32,7 +32,6 @@ from despiece.intelligence.safety import resolve_confidence
 from despiece.intelligence.slab import SlabDefaults, propose_slab_despiece
 from despiece.models.drawing import DrawingEntity, DrawingSnapshot, UnitScale
 from despiece.models.identity import assign_identities, stamp_proposal
-from despiece.models.reconciliation import stamp_inventory_hash
 from despiece.models.proposal import (
     Confidence,
     ElementProposal,
@@ -40,6 +39,7 @@ from despiece.models.proposal import (
     ProposalWarning,
     WarningCode,
 )
+from despiece.models.reconciliation import stamp_inventory_hash
 from despiece.models.schedule import Schedule
 from despiece.schedule.builder import build_schedule
 
@@ -307,6 +307,21 @@ def schedule_from_interpretation(
         raise ScheduleBuildError(str(exc)) from exc
     schedule.status = status
     schedule.notes = result.notes
+    from despiece.models.reconciliation import inventory_hash
+    from despiece.validation.origin import ORIGIN_DERIVED, attach_provenance
+
+    cad_refs: list[str] = []
+    for proposal in result.proposals:
+        cad_refs.extend(str(item) for item in proposal.source_handles if item)
+        cad_refs.extend(str(item) for item in proposal.source_refs if item)
+    attach_provenance(
+        schedule,
+        origin_type=ORIGIN_DERIVED,
+        source_interpretation_id=result.spec_inventory_hash or inventory_hash(result),
+        project_id=project_code or result.project_name or "",
+        cad_refs=cad_refs,
+        reconciliation_required=True,
+    )
     return schedule
 
 
@@ -837,8 +852,8 @@ def _geometry_gap(
     right: list[tuple[float, float, float]],
 ) -> float:
     best = float("inf")
-    left_segments = list(zip(left, left[1:])) or [(left[0], left[0])] if left else []
-    right_segments = list(zip(right, right[1:])) or [(right[0], right[0])] if right else []
+    left_segments = list(zip(left, left[1:], strict=False)) or [(left[0], left[0])] if left else []
+    right_segments = list(zip(right, right[1:], strict=False)) or [(right[0], right[0])] if right else []  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     for a, b in left_segments[:32]:
         for c, d in right_segments[:32]:
             best = min(best, _segment_distance(a, b, c, d))

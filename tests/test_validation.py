@@ -204,7 +204,7 @@ def test_change_after_approval_requires_new_review():
     approved.marks[0].quantity += 1
     report = verify_schedule(approved)
     assert report.status == VerificationStatus.BLOCKED
-    assert any(c.code == "approval.stale" and c.severity == CheckSeverity.BLOCKED for c in report.checks)
+    assert any(c.code == "approval.stale" and c.severity == CheckSeverity.BLOCKED for c in report.checks)  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
 
 def test_content_hash_stable_without_mutation():

@@ -92,6 +92,8 @@ Contrato de cada unidad: **función**, **entradas**, **salidas**, **dependencias
 - `weight_reconciliation()`, huellas de aprobación:
   - `approval_content_hash`, `approval_verification_hash`
   - `approval_seal` (HMAC-SHA256). Sin manifiesto sigue `despiece.approval_seal.v2`. Con manifiesto, `despiece.approval_seal.v3`
+  - `origin_type` y `provenance`: registro firmado de procedencia, fuera de las notas
+  - `geometry_resolutions`: aceptación explícita de una longitud de corte ya escrita
   - `reconciliation_manifest`, `approval_seal_schema`
   - `reviewed_by`, `approved_at`, `approval_engine_version`
 - **Estados de cartilla (`status` string):** `draft` \| `reviewed` \| `approved` \| `sent` — **distinto** del estado de verificación.
@@ -150,7 +152,9 @@ Contrato de cada unidad: **función**, **entradas**, **salidas**, **dependencias
 |---------|-----------------|-------------|
 | `quantities.py` | `qty.zero_total`, `qty.members_x_each` | PASS/BLOCKED |
 | `dimensions.py` | `dim.cut_length`, `dim.negative_legs`, `dim.shaped_without_legs` | PASS/WARNING/BLOCKED |
-| `geometry.py` | `geom.figure_compat`, `geom.cut_vs_legs` | PASS/WARNING/BLOCKED |
+| `geometry.py` | `geom.figure_compat`, `geom.cut_vs_legs`, `geom.shape51_review` | PASS/WARNING/BLOCKED. La 51 con solo A,B y corte es WARNING, no un bloqueo del archivo |
+| `geometry_review.py` | `GEOMETRY_REVIEW_REQUIRED`, `accept_cut_length` | No inventa tramos. Sin resolución no hay sello |
+| `origin.py` | `attach_provenance`, `assert_provenance` | HMAC del origen. No se infiere de las notas |
 | `marks.py` | `marks.duplicates`, `marks.missing_element`, `marks.missing_shape` | PASS/WARNING/BLOCKED |
 | `weights.py` | `weight.per_mark`, `weight.declared_vs_calculated`, `weight.file_vs_calculated`, `weight.declared_vs_file` | PASS/WARNING/BLOCKED |
 | `provenance.py` | `prov.source` | PASS/WARNING |

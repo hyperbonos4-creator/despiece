@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-
 ENGINE_VERSION = "3.0.0-mvp"
 
 

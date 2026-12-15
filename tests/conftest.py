@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import socket
 import threading
 import time
@@ -11,6 +12,12 @@ import pytest
 from despiece.validation.approval_seal import APPROVAL_SECRET_ENV
 
 TEST_APPROVAL_SECRET = "despiece-test-approval-secret-do-not-use-in-prod"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _approval_secret_for_session() -> None:
+    """Visible antes de los fixtures de módulo, que ya arman cartillas."""
+    os.environ.setdefault(APPROVAL_SECRET_ENV, TEST_APPROVAL_SECRET)
 
 
 @pytest.fixture(autouse=True)
@@ -31,8 +38,9 @@ def browser_server():
     from playwright.sync_api import sync_playwright
 
     try:
-        from despiece.web.app import app
         import uvicorn
+
+        from despiece.web.app import app
     except ImportError as exc:
         pytest.skip(f"deps: {exc}")
 

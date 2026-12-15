@@ -12,7 +12,7 @@ from despiece.visualization.discrepancies import build_discrepancies
 from despiece.visualization.linking.index import build_link_index
 
 
-def _bar(mark: str, element: str, handle: str, *, diameter: str = "#4", quantity: int = 4) -> BarInstance:
+def _bar(mark: str, element: str, handle: str, *, diameter: str = "#4", quantity: int = 4) -> BarInstance:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     return BarInstance(
         diameter_code=diameter,
         figure=straight(1.2),
@@ -110,7 +110,7 @@ def test_discrepancies_compare_only_stated_cad_values():
     assert report["conflicts"] == 9
     assert report["to_review"] == 2
     assert "no tiene decisiones" in report["review_note"]
-    assert "N2" not in {item["subject"] for item in report["items"] if item["code"] != "unlinked_mark"}
+    assert "N2" not in {item["subject"] for item in report["items"] if item["code"] != "unlinked_mark"}  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
     reviewed = build_discrepancies(
         schedule,

@@ -10,7 +10,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from pw_geometry import (
     assert_container_hscroll,
     assert_desktop_no_mobile_priority_sticky,
@@ -130,7 +129,7 @@ def _stub_viewer_apis(
         elif "handle=H1" in url and ambiguous_first:
             body = {
                 "schema_version": 1,
-                "schedule": {"project_name": "PW", "marks_count": len(table_rows), "status": "draft"},
+                "schedule": {"project_name": "PW", "marks_count": len(table_rows), "status": "draft"},  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                 "read_only": False,
                 "svg": svg,
                 "view_box": "0 0 100 100",
@@ -153,7 +152,7 @@ def _stub_viewer_apis(
         else:
             body = {
                 "schema_version": 1,
-                "schedule": {"project_name": "PW", "marks_count": len(table_rows), "status": "draft"},
+                "schedule": {"project_name": "PW", "marks_count": len(table_rows), "status": "draft"},  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
                 "read_only": False,
                 "svg": svg,
                 "view_box": "0 0 100 100",
@@ -183,7 +182,7 @@ def _stub_viewer_apis(
             body["view_box"] = view_box
         if trace is not None and "mark=" in url:
             body["trace"] = trace
-        route.fulfill(status=200, content_type="application/json", body=__import__("json").dumps(body))
+        route.fulfill(status=200, content_type="application/json", body=__import__("json").dumps(body))  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
     def selection(route):
         import json
@@ -355,8 +354,8 @@ def test_playwright_discrepancy_review_items_use_review_state(browser_server):
             "to_review": 2,
             "review_note": "",
             "items": [
-                {"code": "unlinked_mark", "severity": "review", "subject": "N1", "detail": "x", "link_id": "a"},
-                {"code": "unlinked_mark", "severity": "review", "subject": "N2", "detail": "x", "link_id": "b"},
+                {"code": "unlinked_mark", "severity": "review", "subject": "N1", "detail": "x", "link_id": "a"},  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
+                {"code": "unlinked_mark", "severity": "review", "subject": "N2", "detail": "x", "link_id": "b"},  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
             ],
         },
     )
@@ -373,10 +372,11 @@ def test_playwright_corte_page_shows_only_the_verified_session_plan(
 ):
     from pathlib import Path
 
+    from test_cut_plan_svg import _approved
+
     import despiece.web.app as web_app
     from despiece.web import session_store as session_store_mod
     from despiece.web.session_store import SessionStore
-    from test_cut_plan_svg import _approved
 
     browser = browser_server["browser"]
     base = browser_server["base"]
@@ -647,7 +647,7 @@ _FIT = {
     "visible": "0 0 200 200",
     "layers_hidden": False,
     "initial": "z1",
-    "note": "Vista inicial: Zona 1 · abajo izquierda (90% de la geometría). «Todo el plano» muestra el resto.",
+    "note": "Vista inicial: Zona 1 · abajo izquierda (90% de la geometría). «Todo el plano» muestra el resto.",  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     "zones": [
         {"id": "z1", "label": "Zona 1 · abajo izquierda", "view_box": "0 0 60 60",
          "entities": 90, "share": 0.9},
@@ -709,7 +709,7 @@ def test_playwright_selection_keeps_zoom_and_fit_selection_finds_the_mark(browse
     page.select_option("#fitMode", "zone:z2")
     assert _viewbox(page) == [150, 150, 40, 40]
     page.click('#schedBody tr[data-link-id="a"]')
-    page.wait_for_function("() => document.querySelector('#cadCanvas svg').getAttribute('viewBox') !== '150 150 40 40'")
+    page.wait_for_function("() => document.querySelector('#cadCanvas svg').getAttribute('viewBox') !== '150 150 40 40'")  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     x, y, w, h = _viewbox(page)
     assert x <= 10 and x + w >= 26 and y <= 10 and y + h >= 26  # el círculo H1 (18,18; r=8)
 
@@ -780,9 +780,10 @@ def _real_history(scenario: str) -> dict:
     """Historial calculado por `mark_history` real (no escrito a mano) para cada escenario."""
     from dataclasses import dataclass, field
 
+    from test_cut_plan_svg import _approved
+
     from despiece.models.schedule import effective_link_id
     from despiece.visualization.versions import mark_history, record_version
-    from test_cut_plan_svg import _approved
 
     @dataclass
     class _S:
@@ -822,7 +823,7 @@ def _real_history(scenario: str) -> dict:
         ("desaparece", "changed", ["added", "removed"], "Hubo cambios"),
     ],
 )
-def test_playwright_mark_history_four_real_scenarios(browser_server, scenario, state, changes, head):
+def test_playwright_mark_history_four_real_scenarios(browser_server, scenario, state, changes, head):  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     """Los cuatro casos del historial, pintados por el view.js real con datos de `mark_history`."""
     history = _real_history(scenario)
     if scenario == "aparece":

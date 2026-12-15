@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+import despiece.web.app as web_app
 from despiece.export.json_export import export_drawing_json
 from despiece.geometry.figures_factory import straight
 from despiece.models.bar import BarInstance, BarMark
@@ -21,7 +22,6 @@ from despiece.visualization.linking.resolve import resolve_selection
 from despiece.web import session_store as session_store_mod
 from despiece.web.app import app
 from despiece.web.session_store import SessionStore
-import despiece.web.app as web_app
 
 ROOT = Path(__file__).resolve().parents[1]
 

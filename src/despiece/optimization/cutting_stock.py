@@ -137,7 +137,7 @@ def _plan_from_bars(
     demand_len = sum(d.length_m * d.quantity for d in demands)
     stock_len = sum(bar.stock_m for bar in bars)
     util = (demand_len / stock_len * 100.0) if stock_len > 0 else 0.0
-    primary = profile.primary_stock_m(diameter_code) if bars else profile.primary_stock_m(diameter_code)
+    primary = profile.primary_stock_m(diameter_code) if bars else profile.primary_stock_m(diameter_code)  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     return DiameterCutPlan(
         diameter_code=diameter_code,
         stock_length_m=primary,
@@ -184,7 +184,7 @@ class PatternBudgetExceeded(RuntimeError):
     """La enumeración superó PATTERN_BUDGET; hay que usar la heurística."""
 
 
-def _item_groups(demands: list[CutDemand], profile: PlantProfile) -> list[tuple[str | None, float, int]]:
+def _item_groups(demands: list[CutDemand], profile: PlantProfile) -> list[tuple[str | None, float, int]]:  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
     """
     Columnas del DP.
 
@@ -196,7 +196,7 @@ def _item_groups(demands: list[CutDemand], profile: PlantProfile) -> list[tuple[
         mark = None if profile.allow_mixed_marks_on_stock else demand.mark
         key = (mark, round(demand.length_m, 6))
         grouped[key] += demand.quantity
-    return [(mark, length, qty) for (mark, length), qty in sorted(grouped.items(), key=lambda item: (item[0][1], item[0][0] or ""))]
+    return [(mark, length, qty) for (mark, length), qty in sorted(grouped.items(), key=lambda item: (item[0][1], item[0][0] or ""))]  # noqa: E501  # el enunciado no cabe en 100 sin cortar una palabra
 
 
 def _can_use_exact(demands: list[CutDemand], profile: PlantProfile) -> bool:

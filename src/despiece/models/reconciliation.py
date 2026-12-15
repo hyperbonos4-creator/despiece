@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field, model_validator
 from despiece.models.proposal import ElementProposal, InterpretationResult
 
 
-class ReconciliationState(str, Enum):
+class ReconciliationState(str, Enum):  # noqa: UP042  # el JSON guarda el valor, no el nombre de StrEnum
     MATERIALIZED = "MATERIALIZED"
     CORRECTED = "CORRECTED"
     EXCLUDED = "EXCLUDED"
@@ -41,6 +41,9 @@ class SpecCorrection(BaseModel):
     reason: str = ""
     timestamp: str = ""
     source_evidence: str = ""
+    evidence: str = ""
+    status: str = "active"
+    supersedes: str = ""
 
     @model_validator(mode="after")
     def _align_values(self) -> SpecCorrection:
@@ -52,6 +55,12 @@ class SpecCorrection(BaseModel):
             self.original_value = self.previous
         if not self.previous and self.original_value:
             self.previous = self.original_value
+        if not self.evidence and self.source_evidence:
+            self.evidence = self.source_evidence
+        if not self.source_evidence and self.evidence:
+            self.source_evidence = self.evidence
+        if not (self.status or "").strip():
+            self.status = "active"
         if not self.correction_id:
             raw = "|".join(
                 [

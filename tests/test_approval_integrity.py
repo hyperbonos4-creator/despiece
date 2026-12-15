@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC
 from pathlib import Path
 
 import pytest
@@ -9,8 +10,8 @@ import pytest
 from despiece.bbs.convert import BbsGeometryError, bars_from_rows, schedule_from_rows
 from despiece.bbs.rows import BbsRow
 from despiece.bbs.sdi import load_sdi
-from despiece.models.review import ReviewValidationError
 from despiece.models.figures import RebarFigure
+from despiece.models.review import ReviewValidationError
 from despiece.validation import (
     mark_schedule_approved,
     schedule_content_hash,
@@ -68,7 +69,7 @@ def test_mark_notes_change_invalidates_hash_and_stale():
 
 
 def test_verified_at_is_in_report_hash():
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
     from despiece.validation import (
         assert_verification_integrity,
@@ -78,7 +79,7 @@ def test_verified_at_is_in_report_hash():
     a, _ = _two_schedules()
     report = verify_schedule(a, acknowledge_warnings=True)
     original = report.report_hash
-    report.verified_at = datetime.now(timezone.utc) - timedelta(days=365)
+    report.verified_at = datetime.now(UTC) - timedelta(days=365)
     assert verification_report_hash(report) != original
     with pytest.raises(ReviewValidationError, match="Integridad|report_hash"):
         assert_verification_integrity(report)
